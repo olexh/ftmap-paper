@@ -1,0 +1,141 @@
+{
+ "_about": "Header terms for identifying the endpoints of FollowTheMoney relations.",
+ "_spellings_policy": "The lists include inflected and abbreviated forms.",
+ "_order": "Earlier entries resolve ties when more than one relation matches.",
+ "_levels": [
+  "в/ч",
+  "войсковая часть",
+  "військова частина",
+  "підрозділ",
+  "подразделение",
+  "подр",
+  "батальон",
+  "батальйон",
+  "рота",
+  "роты",
+  "взвод",
+  "взвода",
+  "отделение",
+  "відділення",
+  "отд"
+ ],
+ "_levels_about": "Organisation levels ordered from broadest to most specific.",
+ "Ownership": {
+  "source": [
+   "власник",
+   "власники",
+   "судновласник",
+   "owner",
+   "owners",
+   "балансоутримувач",
+   "суб'єкт управління",
+   "суб'єкта управління"
+  ]
+ },
+ "Directorship": {
+  "source": [
+   "керівник",
+   "директор",
+   "chief",
+   "director"
+  ]
+ },
+ "ContractAward": {
+  "target": [
+   "учасник",
+   "постачальник",
+   "supplier",
+   "з ким укладено договір",
+   "переможець"
+  ]
+ },
+ "Representation": {
+  "source": [
+   "provider",
+   "service_provider",
+   "посередник",
+   "представник"
+  ]
+ },
+ "CourtCaseParty": {
+  "source": [
+   "judge",
+   "суддя"
+  ]
+ },
+ "Organization:parent": {
+  "source": [
+   "філія",
+   "філії",
+   "підрозділ",
+   "підрозділу",
+   "branch",
+   "subunit",
+   "subdivision",
+   "подразделение",
+   "рота",
+   "отделение",
+   "войсковая часть",
+   "роты",
+   "взвода",
+   "отд",
+   "подр",
+   "в/ч",
+   "действительное подр"
+  ]
+ },
+ "Membership": {
+  "target": [
+   "партія",
+   "партії",
+   "фракція",
+   "фракції",
+   "комісія",
+   "комісії",
+   "party",
+   "faction",
+   "commission",
+   "member_of",
+   "членство",
+   "підрозділ",
+   "подразделение",
+   "рота",
+   "отделение",
+   "войсковая часть",
+   "роты",
+   "взвода",
+   "отд",
+   "подр",
+   "в/ч"
+  ]
+ },
+ "Employment": {
+  "source": [
+   "employee",
+   "emp_",
+   "працівник",
+   "співробітник"
+  ],
+  "target": [
+   "місце роботи",
+   "work_place",
+   "workplace",
+   "роботодавець",
+   "employer",
+   "действительное подр"
+  ]
+ },
+ "Vessel:operator": {
+  "target": [
+   "фрахтувальник",
+   "фрактувальник",
+   "charterer"
+  ]
+ },
+ "Vehicle:operator": {
+  "target": [
+   "експлуатант",
+   "operator"
+  ]
+ }
+}
