@@ -186,7 +186,7 @@ def compare(arms):
 
 
 def historical(arms):
-    """Reproduce the three September comparisons from the retained paired data."""
+    """Compute the initial A–E comparison for columns, roles and relations."""
     need_arms = {"A", "E", "F"}
     require(set(arms) == need_arms, "Expected archived configurations A, E and F")
     tests = {layer: paired(arms["A"], arms["E"], layer) for layer in LAYERS}
@@ -199,8 +199,8 @@ def historical(arms):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("items",type=Path,help="The exported items.json")
-    parser.add_argument("--september", action="store_true", help="Use the historical A versus E format")
+    parser.add_argument("--initial", action="store_true", help="Compare A and E in the initial analysis")
     args=parser.parse_args()
-    summarize_run = historical if args.september else compare
+    summarize_run = historical if args.initial else compare
     result=summarize_run(json.loads(args.items.read_bytes()))
     print(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True))

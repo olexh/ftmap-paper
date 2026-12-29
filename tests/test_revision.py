@@ -18,8 +18,8 @@ finally:
     sys.path.pop(0)
 
 
-def test_archived_september_records_and_discordances():
-    folder = ROOT / "evidence/september"
+def test_initial_records_and_discordances():
+    folder = ROOT / "evidence/initial"
     arms = json.loads((folder / "items.json").read_bytes())
     report = stats.historical(arms)
     assert report == json.loads((folder / "paired.json").read_bytes())
@@ -36,7 +36,7 @@ def test_archived_september_records_and_discordances():
 
 
 def test_availability_is_conditioned_on_what_was_offered():
-    arms = json.loads((ROOT / "evidence/september/items.json").read_bytes())
+    arms = json.loads((ROOT / "evidence/initial/items.json").read_bytes())
     supported = {}
     for k, expected in (("A", (149, 173)), ("E", (62, 87))):
         supported[k] = {(s, c): r["columns"][c] for s, r in arms[k].items()
@@ -130,7 +130,7 @@ def test_no_downstream_cache_leakage(tmp_path, arm, size):
 
 
 def test_excluding_failed_sheet_preserves_the_correct_denominators():
-    folder = ROOT / "evidence/september"
+    folder = ROOT / "evidence/initial"
     history = json.loads((folder / "ablations.json").read_bytes())
     removed = history["common_AB"]["excluded"]
     records = json.loads((folder / "items.json").read_bytes())["A"]
@@ -145,7 +145,7 @@ def test_excluding_failed_sheet_preserves_the_correct_denominators():
 
 
 def test_table_two_examples_refer_to_the_archived_run():
-    archive = json.loads((ROOT / "evidence/september/items.json").read_bytes())["A"]
+    archive = json.loads((ROOT / "evidence/initial/items.json").read_bytes())["A"]
     docs = documents(Catalogue.load())
 
     def find(pattern, headers):
@@ -212,7 +212,7 @@ def test_all_repeat_pairs_and_margins_recompute_from_distributed_items():
     assert subset["excluded"] == runs["B"]["failed"]
     assert [subset["cells"][k]["n"] for k in stats.LAYERS] == [192, 57, 37]
     assert [subset["cells"]["columns"][k] for k in ("A_only", "other_only")] == [12, 11]
-    assert scores["E"] == _evidence("september", "score")["E"]
+    assert scores["E"] == _evidence("initial", "score")["E"]
 
 
 def test_repeat_identifiers_connect_the_pilot_and_shortlist_experiments():

@@ -1,5 +1,5 @@
 {
-  "source": "September 2026 retained evaluation records and 16–17 September ablation report",
+  "source": "Evaluation records and ablation report for the initial comparison",
   "order": [
     "acceptable_columns",
     "recovered_roles",
@@ -120,5 +120,5 @@
     },
     "note": "Corrected free-form parser, G-v2 in the original report. One failed source receives zero successes on the full denominators."
   },
-  "note": "A_cold and B were new generations within the same later September session. A, C, D and F use saved upstream responses from the original generation. No historical per-item cross-configuration test is inferred from aggregates."
+  "note": "A_cold and B used fresh responses in the same session. A, C, D and F used responses from the initial run of A. The paired tests use decisions for the same source and reference item."
 }

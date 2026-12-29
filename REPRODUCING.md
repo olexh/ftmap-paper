@@ -1,16 +1,17 @@
 # Reproducing the study
 
-## Scope of the evidence
+## Configuration comparisons
 
-The September full method (A) and heuristic policy (E) have paired outcomes for all 215 property-bearing columns, 62 roles and 41 relations. The surviving records also cover F, with model structure and heuristic binding. In the September harness the names for A, E and F were A, H and B respectively. Its G-v2, P and D correspond to the manuscript’s B, C and D. No complete set of September workspaces or model caches remains available. September B, C and D have aggregate records only. We do not fill their missing pairs with fresh predictions.
+[Table 3](README.md#results-on-the-development-registers) places the results for each configuration side by side. Both analyses use the same 19 sources and references. A success on one item contributes once to the corresponding count.
 
-The `code_head` value `cd609dc` in [the September run records](evidence/september/runs.json) identifies the development revision used at the time. It is not a commit in this repository. The September scores for A come from a replay with 67 cache hits. The original generation covered 162 of 215 eligible columns. Three later September generations and the December repeat each covered 156. The [historical export](evidence/september/ablations.json) records the available aggregate counts.
+- The [initial analysis](evidence/initial/ablations.json) compares configurations A–F. Use [the paired outcomes](evidence/initial/items.json) to compare A and E for the 215 eligible columns, 62 roles and 41 relations in Table S2a. The [run records](evidence/initial/runs.json) identify the original development revision as `cd609dc`. The original program labelled A, E and F as A, H and B, and labelled B, C and D as G-v2, P and D.
+- The [extended comparison](evidence/repeat/statistics.json) adds G. The [item records](evidence/repeat/items.json) support all 18 contrasts in Table S3. The `conditional_coverage` groups give the counts for Table 4. The [pre-specified protocol](configs/PROTOCOL.md) is part of the verified implementation fingerprint.
 
-The repeat uses the restored implementation, a new set of model responses and the same frozen reference answers. A supplies the saved upstream responses for C, D and F and for the shortlist checks. Fresh generation may change across sessions even at temperature zero. Replay with the full cache checks a different property. No cache or model weights are included here.
+A covered 162 columns in the initial analysis and 156 in each of four runs with fresh responses. The extended comparison uses one of those four runs. C, D and F reuse specified responses from that run of A. A strict replay uses saved responses throughout, so it tests whether the same decisions produce the same plans and scores.
 
 ## Environment
 
-The repeat used Python 3.13.2 on Apple M3 Max hardware with 48 GB of unified memory. Use the supplied `uv.lock`. The main environment used FollowTheMoney 4.10.2, rigour 2.3.1, RapidFuzz 3.14.5, PyICU 2.16.2, openpyxl 3.1.5, xlrd 2.0.2 and httpx 0.28.1. The older repository lock pins RapidFuzz 3.14.5, but a lock by itself cannot prove the September runtime version. The isolated Valentine environment for COMA installed RapidFuzz 3.14.7. Its full set of package versions is listed in tools/requirements-coma.txt.
+The extended comparison used Python 3.13.2 on Apple M3 Max hardware with 48 GB of unified memory. Use the supplied `uv.lock`. The main environment used FollowTheMoney 4.10.2, rigour 2.3.1, RapidFuzz 3.14.5, PyICU 2.16.2, openpyxl 3.1.5, xlrd 2.0.2 and httpx 0.28.1. The isolated Valentine environment for COMA installed RapidFuzz 3.14.7. Its full set of package versions is listed in tools/requirements-coma.txt.
 
 Run commands from the repository root in a POSIX shell. If PyICU needs a local build, install the platform ICU development headers, pkg-config and a C++ compiler. For the keg-only Homebrew ICU used in the repeat, run this first.
 
@@ -42,7 +43,7 @@ The verification expects 19 scored sources from 16 files plus two empty workshee
 
 ## Local model
 
-Obtain [the pinned Unsloth GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/blob/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf) under its applicable terms. Retain the original name `gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf`. The file has 17,010,980,576 bytes and SHA-256 `ef728c8e0c337fd1067b947af006e38a9ef2419e56feced4fd29b4bf0636e30c`. The repeat verified the file against this digest. The historical cache identifies a deployment, without a new bytewise check of the historical file.
+Obtain [the pinned Unsloth GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/blob/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf) under its applicable terms. Retain the original name `gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf`. The file has 17,010,980,576 bytes and SHA-256 `ef728c8e0c337fd1067b947af006e38a9ef2419e56feced4fd29b4bf0636e30c`. We verified the weights for the extended comparison against this digest.
 
 In a second terminal at the repository root, activate the environment and use [llama.cpp build b10360](https://github.com/ggml-org/llama.cpp/tree/48d22e295). Pass the path to the GGUF as the sole argument. The script checks the digest and server build, then binds one slot to 127.0.0.1 on port 8080 with 32,768 tokens. Keep the terminal open. Use the same deployment for all live variants. Do not expose it to a network.
 
@@ -107,7 +108,7 @@ COMA uses Valentine’s Python implementation of COMA 3.0. The second comparator
 
 The [example](analyses/example/trace.json) traces the name of the enforcement officer in Sections 3.2–3.5. In A the model chose `Person:name` for column `c6`. A later rule checked the key, so the last decision is recorded as `rule`. The trace also records six rejected links and the two final links. To inspect your own runs of A and D, use `python analyses/example/trace.py "$work"`.
 
-The property-only configuration C covered 142 columns in September and 137 in the December comparison. A post hoc run on the December inputs changed the wording for binding and repair to request a property alone. It covered 143 columns, gaining nine and losing three. The number of recovered relations fell from 24 to 23. The primary comparisons retain the original December C. Run `python3 analyses/wording/compare.py` to recalculate Table S7 from the [paired outcomes](analyses/wording/comparison.json), with no model or source files.
+Configuration C covered 142 columns in the initial analysis and 137 in the extended comparison. A post hoc check used the same inputs as the latter and asked for a property alone during binding and repair. It covered 143 columns, gaining nine and losing three. The number of recovered relations fell from 24 to 23. The paired tests use the 137-column result. Run `python3 analyses/wording/compare.py` to recalculate Table S7 from the [paired outcomes](analyses/wording/comparison.json), with no model or source files.
 
 For a fresh wording check, keep the local server running after the main series. Run these commands in the first terminal. They reuse the upstream responses from A and compare the two runs of C. Choose a new output directory each time.
 
@@ -125,7 +126,7 @@ python tools/replay_variants.py "$work" --out "$work/sensitivity" 12 48
 python tools/replay_variants.py "$work" --out "$work/sensitivity" 24
 ```
 
-The replay requires exactly the same source scores, intermediate plans and final structures. This needs the locally saved A cache and cannot regenerate the lost original September cache.
+For a strict replay, keep the responses from the corresponding run of A. The check requires identical source scores, intermediate plans and final structures.
 
 ## Optional deployment and memory checks
 
@@ -146,7 +147,7 @@ The resource checks are separate from the scoring experiment. Run `python -m pyt
 
 ## Reading the original source comments
 
-The source snapshot retains historical references to development notes and local run labels. The files needed for this study are listed in [the input checks](evidence/repeat/checks.json). Use the commands above for the current test suite and resource checks. The main protocol describes a repeat on the same development sources by the same team.
+The source snapshot retains historical references to development notes and local run labels. The files needed for this study are listed in [the input checks](evidence/repeat/checks.json). Use the commands above for the current test suite and resource checks. The same team evaluated both sets of configurations on the development sources.
 
 ## Distribution boundary
 

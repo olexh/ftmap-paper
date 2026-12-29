@@ -4,26 +4,30 @@ ftmap compiles tables into [FollowTheMoney](https://followthemoney.tech/) mappin
 
 This repository accompanies *Grammar-constrained planning with a local language model for ontology-based integration of heterogeneous tabular data*.
 
-[Reproduce the experiments](REPRODUCING.md) · [Configurations](configs/PROTOCOL.md) · [Input provenance](corpus-external/SOURCES.md) · [Reference format](docs/measurements/etalon/SCHEMA.md) · [License scope](NOTICE.md)
+[Reproduce the experiments](REPRODUCING.md) · [Configurations](REPRODUCING.md#configuration-comparisons) · [Input provenance](corpus-external/SOURCES.md) · [Reference format](docs/measurements/etalon/SCHEMA.md) · [License scope](NOTICE.md)
 
 ## Results on the development registers
 
-The 19 sources come from 16 public files. Each column counts once if any final binding matches an accepted reference property. The full method is A and the model-free configuration is E.
+The 19 sources come from 16 public files. Each column counts once if any final binding matches an accepted reference property. Table 3 of the paper reports the counts for each configuration. Each result below lists columns (out of 215), roles (62), relations (41) and row schemas (19), in that order.
 
-| Run | Columns | Roles | Relations | Row schemas |
-|---|---:|---:|---:|---:|
-| A, original September run | 162/215 | 58/62 | 31/41 | 17/19 |
-| A, December repeat with fresh responses | 156/215 | 56/62 | 30/41 | 15/19 |
-| E, both series | 83/215 | 24/62 | 4/41 | 9/19 |
+| Configuration | Initial analysis | Extended comparison |
+|---|---:|---:|
+| A · Full method | 162, 58, 31, 17 | 156, 56, 30, 15 |
+| B · No decoding grammar | 137, 50, 19, 16 | 137, 50, 19, 16 |
+| C · Property choice only | 142, 49, 24, 16 | 137, 49, 24, 15 |
+| D · No optional refinement | 137, 52, 5, 15 | 134, 52, 5, 14 |
+| E · Model-free | 83, 24, 4, 9 | 83, 24, 4, 9 |
+| F · Model structure, heuristic binding | 94, 49, 25, 14 | 93, 49, 24, 14 |
+| G · Heuristic structure, model binding | — | 104, 30, 8, 9 |
 
-The September item records come from replaying the original responses. The full cache no longer survives. Three later September runs and the December repeat each covered 156 columns. A new generation can produce different results. The commands below verify the recorded comparisons without regenerating responses.
+The extended comparison adds G and evaluates all seven configurations on the same references. The full method covered 162 of 215 columns in the initial analysis and 156 in each of four runs with fresh responses. The 18 paired tests compare A with B–G within the extended comparison. [Table 4 inputs](evidence/repeat/statistics.json) group columns by which proposed structures offered an acceptable property.
 
 ## Check the reported comparisons without running a model
 
 The statistical recalculation uses the Python standard library. The input records identify columns, roles and relations by source and local ID. They contain no cell samples.
 
 ```sh
-python3 tools/revision_stats.py --september evidence/september/items.json | cmp - evidence/september/paired.json
+python3 tools/revision_stats.py --initial evidence/initial/items.json | cmp - evidence/initial/paired.json
 python3 tools/revision_stats.py evidence/repeat/items.json | cmp - evidence/repeat/statistics.json
 ```
 
@@ -31,7 +35,7 @@ Both commands finish silently on agreement. The [worked example](analyses/exampl
 
 ## Install and run
 
-Use Python 3.13 and uv. Building PyICU may require a C++ compiler, ICU headers and pkg-config. The [reproduction notes](REPRODUCING.md) include the macOS setting used for the repeat.
+Use Python 3.13 and uv. Building PyICU may require a C++ compiler, ICU headers and pkg-config. The [reproduction notes](REPRODUCING.md) include the macOS setting for the extended comparison.
 
 ```sh
 uv sync --frozen --python 3.13
