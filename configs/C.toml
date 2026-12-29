@@ -1,0 +1,11 @@
+[model]
+revision = "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295"
+identity = "gemma-4-26B-A4B"
+grammar = true
+live_stages = ["binding","repair"]
+
+[plan]
+structure_mode = "model"
+binding_mode = "property"
+refinement = "rules"
+shortlist_size = 24

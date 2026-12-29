@@ -1,0 +1,19 @@
+{
+  "protocol": "pilot-1",
+  "created": "2026-12-27T18:49:10Z",
+  "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+  "basis": "Small purposive, Ukrainian-language out-of-registry pilot. Not a probability sample. No tuning, no held-out claim for prior language model training.",
+  "queries": [
+    "бібліотек",
+    "музеїв",
+    "закладів культури",
+    "закладів освіти",
+    "спортивних закладів",
+    "комунальних підприємств",
+    "туристичних об’єктів",
+    "закладів дошкільної освіти"
+  ],
+  "selection": "For each term in order, take the first usable dataset among the first 30 results of the Ukrainian government open data portal ordered by name ascending, breaking ties on id. Use the title and description for relevance. Require a different publisher and register type per selection. End at three selections. Order resources by preference CSV, XLSX, XLS, then name and id. Prefer actual records over metadata. Skip mirrors, substantially repeated templates and registries represented in development materials. Log selected dataset IDs and rejection reasons.",
+  "eligibility": "Public, direct-access, openly licensed table of civilian institutions or amenities; at most 5 MB, 5 to 5000 data rows, 3 to 25 columns, one unambiguous single table. Must have an independently identifiable subject, a name, and at least one other intelligible field. Exclude confidential or operational topics, person-level or sensitive records. Do not select on expected model output. No showing cells to remote services.",
+  "evaluation": "Freeze dataset hashes and all provisional gold labels before running. Record all failures. Human review pending if annotations are AI-assisted. Report separately, with no tuning or population inference. Do not combine with the development corpus."
+}

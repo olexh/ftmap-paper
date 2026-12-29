@@ -1,0 +1,3997 @@
+{
+  "config_sha256": "147dcde3ee26a206543f4190cea62208105df38d73c741ee43d0133a710d08fd",
+  "failed": [],
+  "generated": 32,
+  "hits": 36,
+  "items": {
+    "corpus-external/person-graph/ua_aircraft_register_2026-08-20.xls#Sheet1": {
+      "columns": {
+        "c1": true,
+        "c10": true,
+        "c11": true,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c6": true,
+        "c7": false
+      },
+      "counts": {
+        "among_bound": 7,
+        "bound": 7,
+        "extra_relations": 0,
+        "extra_roles": 1,
+        "extra_sibling_claims": 0,
+        "keys": 3,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 4,
+        "nonproperty": 4,
+        "other_assigned": 1,
+        "other_wrong": 1,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "held_by": "EDGE-AGREE",
+        "operated_by": "EDGE-AGREE",
+        "ownership": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "Airplane:model"
+          ],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [
+            "Company:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c11": {
+          "properties": [
+            "LegalEntity:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [
+            "Airplane:registrationNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "Airplane:serialNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Airplane:buildDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [
+            "Identification:number"
+          ],
+          "verdict": "AGREE"
+        },
+        "c7": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c8": {
+          "properties": [
+            "PublicBody:name"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c9": {
+          "properties": [],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "held_by": true,
+        "operated_by": true,
+        "ownership": true
+      },
+      "retrieval": {
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c10": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c11": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "airplane": [
+          "ENTITY-GENERALISED",
+          "KEYS-DIFFER"
+        ],
+        "certificate": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "operator": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "owner": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "airplane": true,
+        "certificate": true,
+        "operator": true,
+        "owner": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_annual_procurement_plan_2023q3.xlsx#Лист1": {
+      "columns": {
+        "c0": false,
+        "c1": true,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c5": true
+      },
+      "counts": {
+        "among_bound": 5,
+        "bound": 5,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 2,
+        "nonproperty": 0,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "award": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c1": {
+          "properties": [
+            "Contract:procedure"
+          ],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [
+            "Contract:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "ContractAward:cpvCode"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Contract:amount"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [
+            "LegalEntity:name"
+          ],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "award": true
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c5": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "contract": [
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ],
+        "supplier": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "contract": true,
+        "supplier": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_court_decisions_2026_every250th.csv": {
+      "columns": {
+        "c1": true,
+        "c11": true,
+        "c3": false,
+        "c4": true,
+        "c5": true,
+        "c6": false,
+        "c7": false,
+        "c8": true,
+        "c9": true
+      },
+      "counts": {
+        "among_bound": 6,
+        "bound": 6,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 2,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 3,
+        "nonproperty": 3,
+        "other_assigned": 2,
+        "other_wrong": 1,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "documents_case": "EDGE-AGREE",
+        "judge_of_case": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [
+            "Documentation:publisher"
+          ],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c1": {
+          "properties": [
+            "CourtCase:court"
+          ],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [
+            "CourtCase:status"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c11": {
+          "properties": [
+            "Document:publishedAt"
+          ],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c4": {
+          "properties": [
+            "CourtCase:category"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [
+            "CourtCase:caseNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c7": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c8": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c9": {
+          "properties": [
+            "Document:sourceUrl"
+          ],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "documents_case": true,
+        "judge_of_case": true
+      },
+      "retrieval": {
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c11": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c5": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c8": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "case": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "decision": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "judge": [
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ]
+      },
+      "roles": {
+        "case": true,
+        "decision": true,
+        "judge": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_court_procurement_2020-12.csv": {
+      "columns": {
+        "c0": true,
+        "c1": true,
+        "c15": true,
+        "c16": false,
+        "c17": false,
+        "c18": false,
+        "c19": false,
+        "c2": true,
+        "c3": true,
+        "c5": true,
+        "c6": false,
+        "c7": false,
+        "c8": false
+      },
+      "counts": {
+        "among_bound": 6,
+        "bound": 6,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 2,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 2,
+        "nonproperty": 7,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "authority_of": "EDGE-MISSING",
+        "award": "EDGE-MISSING"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [
+            "PublicBody:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "PublicBody:registrationNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c11": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c12": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c13": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c14": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c15": {
+          "properties": [
+            "LegalEntity:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c16": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c17": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c18": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c19": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c2": {
+          "properties": [
+            "PublicBody:website"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "PublicBody:address"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [
+            "PublicBody:classification"
+          ],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c7": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c8": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c9": {
+          "properties": [],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "authority_of": false,
+        "award": false
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c15": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c16": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c17": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c18": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c19": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c5": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c7": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c8": {
+          "chooser_ok": false,
+          "group": "reachable"
+        }
+      },
+      "role_verdicts": {
+        "authority": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "contract": [
+          "ENTITY-MISSING",
+          null
+        ],
+        "supplier": [
+          "ENTITY-GENERALISED",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "authority": true,
+        "contract": false,
+        "supplier": true
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_courts_register.csv": {
+      "columns": {
+        "c0": true,
+        "c1": true,
+        "c2": false
+      },
+      "counts": {
+        "among_bound": 2,
+        "bound": 2,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 1,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 1,
+        "nonproperty": 1,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {},
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [
+            "PublicBody:registrationNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "PublicBody:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c3": {
+          "properties": [],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {},
+      "retrieval": {
+        "c0": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": false,
+          "group": "reachable"
+        }
+      },
+      "role_verdicts": {
+        "court": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "court": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_enforcement_debtors_2026-09-02_every200th.csv": {
+      "columns": {
+        "c0": true,
+        "c1": true,
+        "c10": false,
+        "c2": true,
+        "c3": false,
+        "c4": true,
+        "c5": true,
+        "c6": true,
+        "c7": true,
+        "c8": true,
+        "c9": false
+      },
+      "counts": {
+        "among_bound": 8,
+        "bound": 10,
+        "extra_relations": 0,
+        "extra_roles": 1,
+        "extra_sibling_claims": 0,
+        "keys": 4,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 4,
+        "nonproperty": 0,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "employment": "EDGE-AGREE",
+        "owes": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "Person:birthDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [
+            "Document:description"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c2": {
+          "properties": [
+            "Person:registrationNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "PublicBody:publisher"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c4": {
+          "properties": [
+            "PublicBody:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [
+            "PublicBody:phone"
+          ],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c7": {
+          "properties": [
+            "Person:phone"
+          ],
+          "verdict": "AGREE"
+        },
+        "c8": {
+          "properties": [
+            "PublicBody:email"
+          ],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c9": {
+          "properties": [],
+          "verdict": "KEY-ONLY"
+        }
+      },
+      "relations": {
+        "employment": true,
+        "owes": true
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c10": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c2": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c5": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c8": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        }
+      },
+      "role_verdicts": {
+        "debtor": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "issuer": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "office": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "officer": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "proceeding": [
+          "ENTITY-MISSING",
+          null
+        ]
+      },
+      "roles": {
+        "debtor": true,
+        "issuer": true,
+        "office": true,
+        "officer": true,
+        "proceeding": false
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_land_valuers_register.csv": {
+      "columns": {
+        "c1": true,
+        "c2": false,
+        "c3": true,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "c8": true,
+        "c9": true
+      },
+      "counts": {
+        "among_bound": 4,
+        "bound": 5,
+        "extra_relations": 0,
+        "extra_roles": 1,
+        "extra_sibling_claims": 0,
+        "keys": 3,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 3,
+        "nonproperty": 1,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "held_by": "EDGE-AGREE",
+        "works_at": "EDGE-MISSING"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c3": {
+          "properties": [
+            "Identification:number"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Organization:name"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c5": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c6": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c7": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c8": {
+          "properties": [
+            "Address:city"
+          ],
+          "verdict": "AGREE"
+        },
+        "c9": {
+          "properties": [
+            "Address:region"
+          ],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "held_by": true,
+        "works_at": false
+      },
+      "retrieval": {
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c3": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c5": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c8": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "certificate": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "valuer": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "workplace": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "certificate": true,
+        "valuer": true,
+        "workplace": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_local_deputies_boiarka.csv": {
+      "columns": {
+        "c1": false,
+        "c11": true,
+        "c12": true,
+        "c15": true,
+        "c16": true,
+        "c17": true,
+        "c18": true,
+        "c2": true,
+        "c21": true,
+        "c22": true,
+        "c23": true,
+        "c26": true,
+        "c27": true,
+        "c28": true,
+        "c3": true,
+        "c30": true,
+        "c4": true,
+        "c5": true,
+        "c6": true,
+        "c8": false,
+        "c9": true
+      },
+      "counts": {
+        "among_bound": 19,
+        "bound": 21,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 4,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 5,
+        "nonproperty": 12,
+        "other_assigned": 1,
+        "other_wrong": 1,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "commission_member": "EDGE-AGREE",
+        "faction_member": "EDGE-AGREE",
+        "party_member": "EDGE-AGREE",
+        "receives_at": "EDGE-AGREE",
+        "seat": "EDGE-MISSING"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c1": {
+          "properties": [
+            "Person:vatCode"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c10": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c11": {
+          "properties": [
+            "Person:email"
+          ],
+          "verdict": "AGREE"
+        },
+        "c12": {
+          "properties": [
+            "Person:phone"
+          ],
+          "verdict": "AGREE"
+        },
+        "c13": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c14": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c15": {
+          "properties": [
+            "Organization:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c16": {
+          "properties": [
+            "Membership:role"
+          ],
+          "verdict": "AGREE"
+        },
+        "c17": {
+          "properties": [
+            "PublicBody:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c18": {
+          "properties": [
+            "Membership:role"
+          ],
+          "verdict": "AGREE"
+        },
+        "c19": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [
+            "Person:lastName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c20": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c21": {
+          "properties": [
+            "Address:postalCode"
+          ],
+          "verdict": "AGREE"
+        },
+        "c22": {
+          "properties": [
+            "Address:country"
+          ],
+          "verdict": "AGREE"
+        },
+        "c23": {
+          "properties": [
+            "Address:region"
+          ],
+          "verdict": "AGREE"
+        },
+        "c24": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c25": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c26": {
+          "properties": [
+            "Address:city"
+          ],
+          "verdict": "AGREE"
+        },
+        "c27": {
+          "properties": [
+            "Address:street"
+          ],
+          "verdict": "AGREE"
+        },
+        "c28": {
+          "properties": [
+            "Address:full"
+          ],
+          "verdict": "AGREE"
+        },
+        "c29": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "Person:firstName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c30": {
+          "properties": [
+            "Address:summary"
+          ],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c31": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c32": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Person:fatherName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [
+            "Person:gender"
+          ],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [
+            "Person:birthDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c7": {
+          "properties": [
+            "Person:website"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c8": {
+          "properties": [
+            "Person:biography"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c9": {
+          "properties": [
+            "Organization:name"
+          ],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "commission_member": true,
+        "faction_member": true,
+        "party_member": true,
+        "receives_at": true,
+        "seat": false
+      },
+      "retrieval": {
+        "c1": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c11": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c12": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c15": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c16": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c17": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c18": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c2": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c21": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c22": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c23": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c26": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c27": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c28": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c30": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c5": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c8": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "commission": [
+          "ENTITY-GENERALISED",
+          "KEYS-AGREE"
+        ],
+        "council": [
+          "ENTITY-MISSING",
+          null
+        ],
+        "deputy": [
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ],
+        "faction": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "party": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "reception": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "commission": true,
+        "council": false,
+        "deputy": true,
+        "faction": true,
+        "party": true,
+        "reception": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_local_deputies_ivano-frankivsk.csv": {
+      "columns": {
+        "c10": true,
+        "c12": true,
+        "c13": true,
+        "c14": true,
+        "c15": false,
+        "c16": true,
+        "c17": false,
+        "c18": false,
+        "c2": true,
+        "c23": true,
+        "c24": true,
+        "c27": true,
+        "c28": true,
+        "c29": true,
+        "c3": true,
+        "c31": true,
+        "c4": true,
+        "c6": true,
+        "c7": true,
+        "c9": true
+      },
+      "counts": {
+        "among_bound": 17,
+        "bound": 20,
+        "extra_relations": 0,
+        "extra_roles": 3,
+        "extra_sibling_claims": 0,
+        "keys": 4,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 4,
+        "nonproperty": 14,
+        "other_assigned": 2,
+        "other_wrong": 2,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "commission_member": "EDGE-MISSING",
+        "faction_member": "EDGE-AGREE",
+        "party_member": "EDGE-AGREE",
+        "receives_at": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [
+            "Organization:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c11": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c12": {
+          "properties": [
+            "Person:email"
+          ],
+          "verdict": "AGREE"
+        },
+        "c13": {
+          "properties": [
+            "Person:phone"
+          ],
+          "verdict": "AGREE"
+        },
+        "c14": {
+          "properties": [
+            "Person:website"
+          ],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c15": {
+          "properties": [
+            "UserAccount:sourceUrl"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c16": {
+          "properties": [
+            "Organization:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c17": {
+          "properties": [
+            "Position:name"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c18": {
+          "properties": [
+            "Position:name"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c19": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [
+            "Person:lastName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c20": {
+          "properties": [
+            "Position:subnationalArea"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c21": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c22": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c23": {
+          "properties": [
+            "Address:country"
+          ],
+          "verdict": "AGREE"
+        },
+        "c24": {
+          "properties": [
+            "Address:region"
+          ],
+          "verdict": "AGREE"
+        },
+        "c25": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c26": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c27": {
+          "properties": [
+            "Address:city"
+          ],
+          "verdict": "AGREE"
+        },
+        "c28": {
+          "properties": [
+            "Address:street"
+          ],
+          "verdict": "AGREE"
+        },
+        "c29": {
+          "properties": [
+            "Address:full"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "Person:firstName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c30": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c31": {
+          "properties": [
+            "Address:summary"
+          ],
+          "verdict": "AGREE"
+        },
+        "c32": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c33": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Person:fatherName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [
+            "Person:gender"
+          ],
+          "verdict": "AGREE"
+        },
+        "c7": {
+          "properties": [
+            "Person:birthDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c8": {
+          "properties": [
+            "Person:website"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c9": {
+          "properties": [
+            "Person:biography"
+          ],
+          "verdict": "BOTH-DEFENSIBLE"
+        }
+      },
+      "relations": {
+        "commission_member": false,
+        "faction_member": true,
+        "party_member": true,
+        "receives_at": true
+      },
+      "retrieval": {
+        "c10": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c12": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c13": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c14": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c15": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c16": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c17": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c18": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c23": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c24": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c27": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c28": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c29": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c31": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "commission": [
+          "ENTITY-MISSING",
+          null
+        ],
+        "deputy": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "faction": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "party": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "reception": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "commission": false,
+        "deputy": true,
+        "faction": true,
+        "party": true,
+        "reception": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#COURT_SENTENCE": {
+      "columns": {
+        "c0": true,
+        "c1": true,
+        "c10": true,
+        "c11": false,
+        "c13": false,
+        "c14": true,
+        "c2": false,
+        "c3": true,
+        "c4": true,
+        "c6": true,
+        "c7": true,
+        "c8": true,
+        "c9": false
+      },
+      "counts": {
+        "among_bound": 9,
+        "bound": 11,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 3,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 3,
+        "nonproperty": 2,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "employment": "EDGE-AGREE",
+        "party": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [
+            "Person:lastName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "Person:firstName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [
+            "CourtCase:caseNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c11": {
+          "properties": [
+            "CourtCase:retrievedAt"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c12": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c13": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c14": {
+          "properties": [
+            "CourtCase:type"
+          ],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [],
+          "verdict": "KEY-ONLY"
+        },
+        "c3": {
+          "properties": [
+            "Organization:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Employment:role"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [
+            "CourtCase:description"
+          ],
+          "verdict": "AGREE"
+        },
+        "c7": {
+          "properties": [
+            "CourtCase:status"
+          ],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c8": {
+          "properties": [
+            "CourtCase:court"
+          ],
+          "verdict": "AGREE"
+        },
+        "c9": {
+          "properties": [
+            "CourtCase:createdAt"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        }
+      },
+      "relations": {
+        "employment": true,
+        "party": true
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c10": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c11": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c13": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c14": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c8": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": false,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "case": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "employer": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "person": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "case": true,
+        "employer": true,
+        "person": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#DISCIPLINARY_P": {
+      "columns": {
+        "c0": true,
+        "c1": true,
+        "c2": false,
+        "c3": true,
+        "c4": true,
+        "c6": false,
+        "c7": false,
+        "c8": true,
+        "c9": true
+      },
+      "counts": {
+        "among_bound": 6,
+        "bound": 8,
+        "extra_relations": 1,
+        "extra_roles": 2,
+        "extra_sibling_claims": 0,
+        "keys": 2,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 2,
+        "nonproperty": 1,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "employment": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [
+            "Person:lastName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "Person:firstName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [],
+          "verdict": "KEY-ONLY"
+        },
+        "c3": {
+          "properties": [
+            "PublicBody:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Employment:role"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [
+            "Risk:description"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c7": {
+          "properties": [
+            "Sanction:status"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c8": {
+          "properties": [
+            "Employment:date"
+          ],
+          "verdict": "AGREE"
+        },
+        "c9": {
+          "properties": [
+            "Employment:recordId"
+          ],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "employment": true
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c8": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": false,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "employer": [
+          "ENTITY-GENERALISED",
+          "KEYS-AGREE"
+        ],
+        "person": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "employer": true,
+        "person": true
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_rada_mps_ix_2026-09-03.csv": {
+      "columns": {
+        "c0": false,
+        "c10": false,
+        "c11": false,
+        "c17": false,
+        "c18": false,
+        "c19": true,
+        "c21": false,
+        "c22": true,
+        "c25": true,
+        "c26": true,
+        "c27": true,
+        "c28": false,
+        "c30": false,
+        "c34": false,
+        "c4": true,
+        "c5": true,
+        "c6": false,
+        "c7": true,
+        "c9": false
+      },
+      "counts": {
+        "among_bound": 8,
+        "bound": 15,
+        "extra_relations": 0,
+        "extra_roles": 1,
+        "extra_sibling_claims": 0,
+        "keys": 2,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 2,
+        "nonproperty": 16,
+        "other_assigned": 6,
+        "other_wrong": 6,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "member_of": "EDGE-AGREE",
+        "nominated_by": "EDGE-MISSING"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [
+            "Person:brightQueryId"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c1": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [
+            "Position:inceptionDate"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c11": {
+          "properties": [
+            "Position:dissolutionDate"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c12": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c13": {
+          "properties": [
+            "Position:name"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c14": {
+          "properties": [
+            "Position:numberOfSeats"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c15": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c16": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c17": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c18": {
+          "properties": [],
+          "verdict": "KEY-ONLY"
+        },
+        "c19": {
+          "properties": [
+            "Organization:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c20": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c21": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c22": {
+          "properties": [
+            "Person:sourceUrl"
+          ],
+          "verdict": "AGREE"
+        },
+        "c23": {
+          "properties": [
+            "Person:sourceUrl"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c24": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c25": {
+          "properties": [
+            "Person:gender"
+          ],
+          "verdict": "AGREE"
+        },
+        "c26": {
+          "properties": [
+            "Person:birthDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c27": {
+          "properties": [
+            "Person:education"
+          ],
+          "verdict": "AGREE"
+        },
+        "c28": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c29": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "Position:program"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c30": {
+          "properties": [
+            "Person:profession"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c31": {
+          "properties": [
+            "Position:name"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c32": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c33": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c34": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c4": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [
+            "Person:firstName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [
+            "Person:secondName"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c7": {
+          "properties": [
+            "Person:lastName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c8": {
+          "properties": [
+            "Person:alias"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c9": {
+          "properties": [
+            "Person:previousName"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        }
+      },
+      "relations": {
+        "member_of": true,
+        "nominated_by": false
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c10": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c11": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c17": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c18": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c19": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c21": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c22": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c25": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c26": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c27": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c28": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c30": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c34": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c5": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c7": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": false,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "mp": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "nominator": [
+          "ENTITY-MISSING",
+          null
+        ],
+        "party": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "mp": true,
+        "nominator": false,
+        "party": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_state_owned_enterprises_2026-04-01.csv": {
+      "columns": {
+        "c1": true,
+        "c2": true,
+        "c3": true,
+        "c4": true
+      },
+      "counts": {
+        "among_bound": 4,
+        "bound": 4,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 2,
+        "nonproperty": 1,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "state_control": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "Company:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [
+            "PublicBody:registrationNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "PublicBody:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Company:legalForm"
+          ],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "state_control": true
+      },
+      "retrieval": {
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "enterprise": [
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ],
+        "manager": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      },
+      "roles": {
+        "enterprise": true,
+        "manager": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_tax_debtors_2022-02-23_every40th.csv": {
+      "columns": {
+        "c0": false,
+        "c1": true,
+        "c10": false,
+        "c11": false,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c5": true,
+        "c6": false,
+        "c7": true,
+        "c8": true
+      },
+      "counts": {
+        "among_bound": 7,
+        "bound": 9,
+        "extra_relations": 0,
+        "extra_roles": 2,
+        "extra_sibling_claims": 0,
+        "keys": 3,
+        "keys_differ": 3,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 6,
+        "nonproperty": 3,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "debt_org": "EDGE-MISSING",
+        "debt_person": "EDGE-MISSING",
+        "directorship": "EDGE-AGREE",
+        "office_directorship": "EDGE-AGREE",
+        "subunit_parent": "EDGE-MISSING"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c1": {
+          "properties": [
+            "LegalEntity:registrationNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [
+            "Asset:name"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c11": {
+          "properties": [
+            "Asset:amount"
+          ],
+          "verdict": "PIPELINE-WRONG"
+        },
+        "c12": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c13": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [
+            "LegalEntity:name",
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "LegalEntity:registrationNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "LegalEntity:name",
+            "LegalEntity:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c7": {
+          "properties": [
+            "PublicBody:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c8": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c9": {
+          "properties": [],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "debt_org": false,
+        "debt_person": false,
+        "directorship": true,
+        "office_directorship": true,
+        "subunit_parent": false
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c10": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c11": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c2": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c5": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c8": {
+          "chooser_ok": false,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "chief": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "debtor_org": [
+          "ENTITY-GENERALISED",
+          "KEYS-DIFFER"
+        ],
+        "debtor_person": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "office_chief": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "subunit": [
+          "ENTITY-GENERALISED",
+          "KEYS-DIFFER"
+        ],
+        "tax_office": [
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ]
+      },
+      "roles": {
+        "chief": true,
+        "debtor_org": true,
+        "debtor_person": true,
+        "office_chief": true,
+        "subunit": true,
+        "tax_office": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_transport_licences_2024-08-02.xlsx#Аркуш1": {
+      "columns": {
+        "c0": true,
+        "c1": true,
+        "c2": false,
+        "c3": true
+      },
+      "counts": {
+        "among_bound": 3,
+        "bound": 3,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 2,
+        "nonproperty": 0,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "holding": "EDGE-MISSING"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [
+            "LegalEntity:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "License:contractDate"
+          ],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c2": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c3": {
+          "properties": [
+            "License:status"
+          ],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "holding": false
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c2": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "carrier": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "licence": [
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ]
+      },
+      "roles": {
+        "carrier": true,
+        "licence": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ": {
+      "columns": {
+        "c0": true,
+        "c1": true,
+        "c10": true,
+        "c11": true,
+        "c13": true,
+        "c14": true,
+        "c15": true,
+        "c16": true,
+        "c17": true,
+        "c21": true,
+        "c29": true,
+        "c3": true,
+        "c30": true,
+        "c34": false,
+        "c35": true,
+        "c36": false,
+        "c38": false,
+        "c39": true,
+        "c4": true,
+        "c5": true,
+        "c7": false,
+        "c8": true,
+        "c9": false
+      },
+      "counts": {
+        "among_bound": 18,
+        "bound": 18,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 4,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 5,
+        "nonproperty": 20,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "chartered_by": "EDGE-AGREE",
+        "chartered_by_person": "EDGE-AGREE",
+        "ownership_legal": "EDGE-AGREE",
+        "ownership_person": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [
+            "Vessel:registrationNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [
+            "Vessel:registrationDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [
+            "Vessel:country"
+          ],
+          "verdict": "AGREE"
+        },
+        "c11": {
+          "properties": [
+            "Vessel:buildDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c12": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c13": {
+          "properties": [
+            "Vessel:imoNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c14": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c15": {
+          "properties": [
+            "LegalEntity:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c16": {
+          "properties": [
+            "LegalEntity:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c17": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c18": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c19": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c20": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c21": {
+          "properties": [
+            "Vessel:grossRegisteredTonnage"
+          ],
+          "verdict": "AGREE"
+        },
+        "c22": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c23": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c24": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c25": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c26": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c27": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c28": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c29": {
+          "properties": [
+            "Vessel:deadweightTonnage"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "Vessel:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c30": {
+          "properties": [
+            "Vessel:tonnage"
+          ],
+          "verdict": "AGREE"
+        },
+        "c31": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c32": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c33": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c34": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c35": {
+          "properties": [
+            "Vessel:deregistrationDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c36": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c37": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c38": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c39": {
+          "properties": [
+            "Vessel:notes"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Vessel:previousName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c40": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c41": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c42": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [
+            "Vessel:model"
+          ],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c7": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c8": {
+          "properties": [
+            "Vessel:type"
+          ],
+          "verdict": "AGREE"
+        },
+        "c9": {
+          "properties": [],
+          "verdict": "MISSED"
+        }
+      },
+      "relations": {
+        "chartered_by": true,
+        "chartered_by_person": true,
+        "ownership_legal": true,
+        "ownership_person": true
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c10": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c11": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c13": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c14": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c15": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c16": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c17": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c21": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c29": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c30": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c34": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c35": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c36": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c38": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c39": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c5": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c8": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": false,
+          "group": "reachable"
+        }
+      },
+      "role_verdicts": {
+        "charterer_legal": [
+          "ENTITY-GENERALISED",
+          "KEYS-AGREE"
+        ],
+        "charterer_person": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "owner_legal": [
+          "ENTITY-GENERALISED",
+          "KEYS-AGREE"
+        ],
+        "owner_person": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "vessel": [
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ]
+      },
+      "roles": {
+        "charterer_legal": true,
+        "charterer_person": true,
+        "owner_legal": true,
+        "owner_person": true,
+        "vessel": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ 2020": {
+      "columns": {
+        "c0": false,
+        "c1": true,
+        "c10": true,
+        "c12": true,
+        "c13": true,
+        "c14": true,
+        "c16": true,
+        "c20": true,
+        "c28": true,
+        "c29": true,
+        "c3": true,
+        "c4": true,
+        "c45": false,
+        "c46": true,
+        "c47": false,
+        "c5": true,
+        "c6": true,
+        "c7": false,
+        "c8": true,
+        "c9": true
+      },
+      "counts": {
+        "among_bound": 16,
+        "bound": 16,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 3,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 4,
+        "nonproperty": 28,
+        "other_assigned": 1,
+        "other_wrong": 1,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "chartered_to": "EDGE-AGREE",
+        "ownership_legal": "EDGE-AGREE",
+        "ownership_person": "EDGE-AGREE"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c1": {
+          "properties": [
+            "Vessel:registrationDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c10": {
+          "properties": [
+            "Vessel:buildDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c11": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c12": {
+          "properties": [
+            "Vessel:imoNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c13": {
+          "properties": [
+            "Person:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c14": {
+          "properties": [
+            "LegalEntity:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c15": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c16": {
+          "properties": [
+            "LegalEntity:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c17": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c18": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c19": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c20": {
+          "properties": [
+            "Vessel:grossRegisteredTonnage"
+          ],
+          "verdict": "AGREE"
+        },
+        "c21": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c22": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c23": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c24": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c25": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c26": {
+          "properties": [
+            "Vessel:amount"
+          ],
+          "verdict": "STRETCHED"
+        },
+        "c27": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c28": {
+          "properties": [
+            "Vessel:deadweightTonnage"
+          ],
+          "verdict": "AGREE"
+        },
+        "c29": {
+          "properties": [
+            "Vessel:tonnage"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "Vessel:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c30": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c31": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c32": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c33": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c34": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c35": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c36": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c37": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c38": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c39": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Vessel:previousName"
+          ],
+          "verdict": "AGREE"
+        },
+        "c40": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c41": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c42": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c43": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c44": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c45": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c46": {
+          "properties": [
+            "Vessel:deregistrationDate"
+          ],
+          "verdict": "AGREE"
+        },
+        "c47": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c5": {
+          "properties": [
+            "Vessel:model"
+          ],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [
+            "Vessel:type"
+          ],
+          "verdict": "AGREE"
+        },
+        "c7": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c8": {
+          "properties": [
+            "Vessel:registrationPort"
+          ],
+          "verdict": "AGREE"
+        },
+        "c9": {
+          "properties": [
+            "Vessel:country"
+          ],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "chartered_to": true,
+        "ownership_legal": true,
+        "ownership_person": true
+      },
+      "retrieval": {
+        "c0": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c1": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c10": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c12": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c13": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c14": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c16": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c20": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c28": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c29": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c45": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c46": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c47": {
+          "chooser_ok": false,
+          "group": "unreachable"
+        },
+        "c5": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c7": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c8": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "charterer": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "owner_legal": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "owner_person": [
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        "vessel": [
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ]
+      },
+      "roles": {
+        "charterer": true,
+        "owner_legal": true,
+        "owner_person": true,
+        "vessel": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#Значення": {
+      "columns": {},
+      "counts": {
+        "among_bound": 0,
+        "bound": 0,
+        "extra_relations": 0,
+        "extra_roles": 0,
+        "extra_sibling_claims": 0,
+        "keys": 0,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 0,
+        "nonproperty": 2,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {},
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {},
+      "retrieval": {},
+      "role_verdicts": {},
+      "roles": {},
+      "schema_ok": false
+    },
+    "corpus-external/shape-stress/ua_state_property_for_lease_2020-01-31.csv": {
+      "columns": {
+        "c1": false,
+        "c11": false,
+        "c12": true,
+        "c13": true,
+        "c14": false,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c5": true,
+        "c6": false,
+        "c8": true,
+        "c9": true
+      },
+      "counts": {
+        "among_bound": 8,
+        "bound": 8,
+        "extra_relations": 0,
+        "extra_roles": 1,
+        "extra_sibling_claims": 0,
+        "keys": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 2,
+        "nonproperty": 7,
+        "other_assigned": 0,
+        "other_wrong": 0,
+        "wrong_endpoints": 0
+      },
+      "edge_verdicts": {
+        "balance": "EDGE-MISSING"
+      },
+      "failed": false,
+      "property_decisions": {
+        "c0": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c1": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c10": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c11": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c12": {
+          "properties": [
+            "RealEstate:description"
+          ],
+          "verdict": "AGREE"
+        },
+        "c13": {
+          "properties": [
+            "RealEstate:area"
+          ],
+          "verdict": "AGREE"
+        },
+        "c14": {
+          "properties": [],
+          "verdict": "BOTH-DEFENSIBLE"
+        },
+        "c15": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c16": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c17": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c18": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c2": {
+          "properties": [
+            "PublicBody:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c3": {
+          "properties": [
+            "PublicBody:registrationNumber"
+          ],
+          "verdict": "AGREE"
+        },
+        "c4": {
+          "properties": [
+            "Organization:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c5": {
+          "properties": [
+            "Organization:address"
+          ],
+          "verdict": "AGREE"
+        },
+        "c6": {
+          "properties": [],
+          "verdict": "MISSED"
+        },
+        "c7": {
+          "properties": [],
+          "verdict": "AGREE"
+        },
+        "c8": {
+          "properties": [
+            "RealEstate:name"
+          ],
+          "verdict": "AGREE"
+        },
+        "c9": {
+          "properties": [
+            "RealEstate:address"
+          ],
+          "verdict": "AGREE"
+        }
+      },
+      "relations": {
+        "balance": false
+      },
+      "retrieval": {
+        "c1": {
+          "chooser_ok": false,
+          "group": "offered"
+        },
+        "c11": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c12": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c13": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c14": {
+          "chooser_ok": false,
+          "group": "reachable"
+        },
+        "c2": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c3": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c4": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c5": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c6": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c8": {
+          "chooser_ok": true,
+          "group": "offered"
+        },
+        "c9": {
+          "chooser_ok": true,
+          "group": "offered"
+        }
+      },
+      "role_verdicts": {
+        "holder": [
+          "ENTITY-GENERALISED",
+          "KEYS-AGREE"
+        ],
+        "manager": [
+          "ENTITY-MISSING",
+          null
+        ],
+        "object": [
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ]
+      },
+      "roles": {
+        "holder": true,
+        "manager": false,
+        "object": true
+      },
+      "schema_ok": true
+    }
+  },
+  "k": 12,
+  "parent": "corpus-external-20261227T185605Z-3b3adb90",
+  "run_id": "corpus-external-20261227T200045Z-284743b3",
+  "score_sha256": "8206bd8038e2ccc1c7becc8362c53ef1d56f24599966246429b0cd6d6ddaef77",
+  "script_sha256": "e0c16c946003eae14d433a0574253211d584df72ca70bc062fc8c9ee8eaf1330",
+  "server": "9dca3f451643136f",
+  "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+  "sources_scored": 19,
+  "stages": {
+    "binding": {
+      "attempts": 25,
+      "completion_tokens": 16645,
+      "discarded": 0,
+      "failures": 0,
+      "generated": 25,
+      "hits": 0,
+      "prompt_tokens": 140611
+    },
+    "edge": {
+      "attempts": 17,
+      "completion_tokens": 0,
+      "discarded": 0,
+      "failures": 0,
+      "generated": 0,
+      "hits": 17,
+      "prompt_tokens": 0
+    },
+    "other": {
+      "attempts": 0,
+      "completion_tokens": 0,
+      "discarded": 0,
+      "failures": 0,
+      "generated": 0,
+      "hits": 0,
+      "prompt_tokens": 0
+    },
+    "repair": {
+      "attempts": 7,
+      "completion_tokens": 949,
+      "discarded": 0,
+      "failures": 0,
+      "generated": 7,
+      "hits": 0,
+      "prompt_tokens": 4176
+    },
+    "split": {
+      "attempts": 0,
+      "completion_tokens": 0,
+      "discarded": 0,
+      "failures": 0,
+      "generated": 0,
+      "hits": 0,
+      "prompt_tokens": 0
+    },
+    "structure": {
+      "attempts": 19,
+      "completion_tokens": 0,
+      "discarded": 0,
+      "failures": 0,
+      "generated": 0,
+      "hits": 19,
+      "prompt_tokens": 0
+    }
+  },
+  "started_utc": "2026-12-27T20:00:44.588448+00:00",
+  "summary": {
+    "among_bound": {
+      "n": 174,
+      "wilson_95": [
+        0.8225428866472483,
+        0.9196912407340782
+      ],
+      "x": 153
+    },
+    "columns": {
+      "n": 215,
+      "wilson_95": [
+        0.6477795445324633,
+        0.7680465996103613
+      ],
+      "x": 153
+    },
+    "counts": {
+      "among_bound": 153,
+      "bound": 174,
+      "extra_relations": 1,
+      "extra_roles": 12,
+      "extra_sibling_claims": 0,
+      "keys": 44,
+      "keys_differ": 12,
+      "keys_empty": 0,
+      "keys_not_emitted": 0,
+      "matched": 56,
+      "nonproperty": 122,
+      "other_assigned": 13,
+      "other_wrong": 12,
+      "wrong_endpoints": 0
+    },
+    "failed": [],
+    "keys": {
+      "n": 56,
+      "wilson_95": [
+        0.6618053643659488,
+        0.8729409575090435
+      ],
+      "x": 44
+    },
+    "other_assigned": {
+      "n": 122,
+      "wilson_95": [
+        0.06333699612142842,
+        0.17379835736500793
+      ],
+      "x": 13
+    },
+    "other_wrong": {
+      "n": 122,
+      "wilson_95": [
+        0.05716502073361096,
+        0.1640773192837928
+      ],
+      "x": 12
+    },
+    "relations": {
+      "n": 41,
+      "wilson_95": [
+        0.5806646689292336,
+        0.8430503595218832
+      ],
+      "x": 30
+    },
+    "retrieval": {
+      "added_after_choice": 21,
+      "offered_correct": 143,
+      "offered_lost": 25,
+      "reachable_correct": 2,
+      "reachable_lost": 23,
+      "removed_or_replaced": 12,
+      "unreachable_correct": 8,
+      "unreachable_lost": 14
+    },
+    "roles": {
+      "n": 62,
+      "wilson_95": [
+        0.8045118138769257,
+        0.9548881279768061
+      ],
+      "x": 56
+    },
+    "schemas": {
+      "n": 19,
+      "wilson_95": [
+        0.5666572155618583,
+        0.9149232336708375
+      ],
+      "x": 15
+    }
+  },
+  "upstream_inputs_equal": true,
+  "variant": "k12"
+}

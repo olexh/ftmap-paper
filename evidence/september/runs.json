@@ -1,0 +1,32 @@
+{
+  "A": {
+    "accounting_valid_run": true,
+    "cache_hits": 67,
+    "code_head": "cd609dc",
+    "failed": 0,
+    "model_calls": 0,
+    "model_id": "gemma-4-26B-A4B",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "run_id": "corpus-external-20260911T162610Z-24a56057"
+  },
+  "E": {
+    "accounting_valid_run": true,
+    "cache_hits": 0,
+    "code_head": "cd609dc",
+    "failed": 0,
+    "model_calls": 0,
+    "model_id": "unknown",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "run_id": "corpus-external-20260911T163347Z-e7b3669b"
+  },
+  "F": {
+    "accounting_valid_run": true,
+    "cache_hits": 35,
+    "code_head": "cd609dc",
+    "failed": 0,
+    "model_calls": 0,
+    "model_id": "gemma-4-26B-A4B",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "run_id": "corpus-external-20260911T162917Z-d3c95a10"
+  }
+}

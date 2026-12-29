@@ -1,0 +1,254 @@
+[
+  {
+    "query": 0,
+    "zero_based_rank": 0,
+    "dataset": "007",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 0,
+    "zero_based_rank": 1,
+    "dataset": "01012019",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 0,
+    "zero_based_rank": 2,
+    "dataset": "05c4692b-c516-4dc5-a6c2-24cae49b615e",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 0,
+    "zero_based_rank": 3,
+    "dataset": "07-20-3",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 0,
+    "zero_based_rank": 4,
+    "dataset": "0a476f06-935e-4c08-9845-94684e72168d",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 0,
+    "zero_based_rank": 5,
+    "dataset": "0bc48d70-9f5c-4c1c-99ec-1d183a545f62",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 0,
+    "zero_based_rank": 6,
+    "dataset": "0fdc00c4-baba-47ea-99b2-762e819862f0",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 0,
+    "zero_based_rank": 7,
+    "dataset": "19f7ea33-209f-42e7-a91a-5552e0622a13",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 0,
+    "zero_based_rank": 8,
+    "dataset": "1f3bc8b0-8acc-4dfa-80c9-e37998272d05",
+    "reason": "Selected. The statistics file includes one named library and record ID per row."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 0,
+    "dataset": "007",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 1,
+    "dataset": "014aba3a-63ed-4edf-b6b1-b26f1ad29953",
+    "reason": "Museum objects rather than institutions."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 2,
+    "dataset": "05c4692b-c516-4dc5-a6c2-24cae49b615e",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 3,
+    "dataset": "0a476f06-935e-4c08-9845-94684e72168d",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 4,
+    "dataset": "0bc48d70-9f5c-4c1c-99ec-1d183a545f62",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 5,
+    "dataset": "0fdc00c4-baba-47ea-99b2-762e819862f0",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 6,
+    "dataset": "2557343c-b7a2-4278-bd84-d2b4a29cfb79",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 7,
+    "dataset": "2fff2e9e-b606-4409-a9a7-7a94091c54bf",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 8,
+    "dataset": "3b9fa26a-7579-4284-bc3d-00acce03d219",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 9,
+    "dataset": "3bit-npo-bnkopnctahhr-6iodxethnx-kowtib-ynpabjiihhr-kyjibtypn",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 10,
+    "dataset": "4857f746-e933-4653-b18c-69c7198ef891",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 11,
+    "dataset": "4a340a04-0a50-4479-bf30-00e385d3afb7",
+    "reason": "Unsupported JSON resource."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 12,
+    "dataset": "4ca3bb12-f52c-4ba4-8feb-dcaa3f763d37",
+    "reason": "Aggregate counts by community."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 13,
+    "dataset": "5390a7f3-dda4-451c-ad0c-bfd6150484ab",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 14,
+    "dataset": "5a97a8ac-1f0e-4d7e-9f14-63523c01799e",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 15,
+    "dataset": "5dee84cb-98cf-4a50-bdb0-226c70d4d9c3",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 16,
+    "dataset": "77b1e286-0711-4eac-ada9-1fbf5096bd21",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 17,
+    "dataset": "7a7b86df-b78f-44d9-bc33-98825385ee2b",
+    "reason": "DOCX, outside the format rule."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 18,
+    "dataset": "7d22f135-a547-4fa6-abfe-ecc72132f062",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 19,
+    "dataset": "__307",
+    "reason": "Monthly visitor statistics."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 20,
+    "dataset": "c2154983-3a7e-4b06-996e-526bbe11a094",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 21,
+    "dataset": "cbfe48d4-d1a8-487e-a09f-06055c0e7d95",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 22,
+    "dataset": "d368d1c2-2f26-4fa0-b912-3aaa5c0327dc",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 23,
+    "dataset": "e6147d36-5331-4e57-8cef-e62446c37eb4",
+    "reason": "Regulatory acts."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 24,
+    "dataset": "finansova-zvitnist-upravlinnya-kulturi-vikonkomu-krivorizkoi-miskoi-radi-22-07-2019-16-39-41",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 25,
+    "dataset": "muzei",
+    "reason": "Direct CSV and XLSX URLs both returned HTTP 403."
+  },
+  {
+    "query": 1,
+    "zero_based_rank": 26,
+    "dataset": "ttacnoptn-6iodxethnx-nporpam-upravlinya_kultury_-na-2020-pik",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 2,
+    "zero_based_rank": 0,
+    "dataset": "007",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 2,
+    "zero_based_rank": 1,
+    "dataset": "0197dfc8-9fd3-4bc3-aa32-bc6040799b6a",
+    "reason": "Selected. One populated sheet and two empty sheets."
+  },
+  {
+    "query": 3,
+    "zero_based_rank": 0,
+    "dataset": "0-4032-0",
+    "reason": "Individual staff records excluded."
+  },
+  {
+    "query": 3,
+    "zero_based_rank": 1,
+    "dataset": "0013",
+    "reason": "Individual staff records excluded."
+  },
+  {
+    "query": 3,
+    "zero_based_rank": 2,
+    "dataset": "007",
+    "reason": "Budget or financial document."
+  },
+  {
+    "query": 3,
+    "zero_based_rank": 3,
+    "dataset": "014b1b2a-80d0-46b8-8060-f052e0df07d0",
+    "reason": "Selected. One row per institution."
+  }
+]

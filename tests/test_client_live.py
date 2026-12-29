@@ -1,19 +1,8 @@
-"""One real exchange with the local server.
+"""Exercise the production binding prompt and grammar against the local deployment.
 
-THE PROMPT SHAPE IS PART OF WHAT IS BEING TESTED. Measured on this machine:
-the same column, the same three-value enum and the same grammar return
-`unmapped` when the user message is a bare header-and-values line, and
-`Person:birthDate` when it is shaped the way `binding_prompt` shapes it —
-subject, declared entities, fill rate, generalized shape, detector verdict,
-samples, and candidates carrying their ontology labels. The system prompt makes
-no difference either way; the structure does.
-
-So this test sends the production shape — and builds it with `binding_prompt`
-itself rather than a pasted copy, because a pasted copy already drifted once:
-when the roster grew its `identified by` line, this file kept sending the
-retired single-line dialect and silently stopped measuring what production
-sends. A smoke test built on a toy prompt would measure a prompt nobody sends,
-and would fail for a reason that has nothing to do with the client.
+The prompt and response schema must describe the same closed choices. An older
+test requested an entity–property pair in the prompt but constrained the answer
+to a bare property, leaving only abstention common to both vocabularies.
 """
 
 import dataclasses
@@ -26,6 +15,7 @@ from ftmap.io.layout import build_frame
 from ftmap.io.tabular import Grid
 from ftmap.plan.client import LlamaClient, ModelError
 from ftmap.plan.prompt import BINDING_SYSTEM, binding_prompt
+from ftmap.plan.response_schema import binding_schema, valid_pairs
 from ftmap.profile.columns import profile_frame
 from ftmap.vocab.catalogue import Catalogue
 
@@ -34,27 +24,17 @@ pytestmark = pytest.mark.live
 
 @pytest.fixture(scope="module")
 def cfg():
-    """The configuration a REAL run would use, resolved the way a run resolves it.
-
-    `Config.load(None)` reads the packaged defaults, where `[model] revision`
-    is deliberately blank — so a live test built on it could never pass, and
-    for four days did not: it failed on the missing revision before it ever
-    opened a socket. The offline suite is right to use the defaults and this
-    test is wrong to, because the thing under test is the deployment.
-
-    So it resolves through `cli._resolve`, which is what `ftmap run` calls, and
-    states the precondition as a precondition rather than as a stack trace.
-    """
+    """Use the deployment selected by the CLI in the current directory."""
     cfg = Config.load(_resolve(None))
     if not cfg.model_revision:
         pytest.fail(
-            "no deployment declared: write an `ftmap.toml` in the run "
-            "directory with [model] revision and identity. The live gate "
-            "measures a deployment, and an undeclared one is not a deployment. "
-            "See docs/measurements/2026-08-25-live-model-contract.md.")
+            "No model deployment configured. Copy configs/A.toml to ftmap.toml "
+            "in the live test directory. See REPRODUCING.md under "
+            "'Optional deployment and memory checks'.")
     return cfg
 
-def _production_user() -> str:
+
+def _production_request() -> tuple[str, str, dict]:
     """One birth-date column, shaped by the production prompt builder."""
     offline = Config.load(None)
     frame = build_frame(
@@ -63,30 +43,26 @@ def _production_user() -> str:
         "/x.csv", "0" * 64, "sid/s", offline)
     profiles = profile_frame(frame, offline)
     column = profiles[0].id
-    return binding_prompt(
-        profiles,
-        {column: ["person|Person:birthDate", "person|Person:name"]},
-        "Person", {"person": "Person"}, Catalogue.load(),
+    declared = {"person": "Person"}
+    cat = Catalogue.load()
+    shortlists = {column: ["Person:birthDate", "Person:name"]}
+    pairs = {column: valid_pairs(shortlists[column], declared, cat)}
+    prompt = binding_prompt(
+        profiles, pairs, "Person", declared, cat,
         entities=[{"key": "person", "schema": "Person", "keys": [column]}])
+    schema = binding_schema([column], shortlists, declared, cat, pairs)
+    return column, prompt, schema
 
 
-USER = _production_user()
-
-
-SCHEMA = {
-    "type": "object",
-    "properties": {"prop": {"type": "string",
-                            "enum": ["Person:name", "Person:birthDate",
-                                     "unmapped"]}},
-    "required": ["prop"],
-    "additionalProperties": False,
-}
+COLUMN, USER, SCHEMA = _production_request()
 
 
 def test_real_server_honours_the_grammar_and_answers(cfg, tmp_path):
     with LlamaClient(cfg, cache_path=str(tmp_path / "c.jsonl")) as c:
         out = c.complete(BINDING_SYSTEM, USER, SCHEMA, max_tokens=120)
-    assert out["prop"] == "Person:birthDate"
+    answer, = out["bindings"]
+    assert answer["column"] == COLUMN
+    assert answer["binding"] == "person|Person:birthDate"
 
 
 def test_a_live_answer_carries_the_producing_model_into_provenance(cfg, tmp_path):

@@ -1,0 +1,3078 @@
+{
+  "item_order": [
+    "resolved_spellings",
+    "ontology_name_or_label"
+  ],
+  "items": {
+    "corpus-external/person-graph/ua_aircraft_register_2026-08-20.xls#Sheet1": {
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c10": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c11": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          true
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_annual_procurement_plan_2023q3.xlsx#Лист1": {
+      "c0": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_court_decisions_2026_every250th.csv": {
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c11": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_court_procurement_2020-12.csv": {
+      "c0": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c15": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c16": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c17": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c18": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c19": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_courts_register.csv": {
+      "c0": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          false,
+          true
+        ],
+        "observed_header_or_label": [
+          false,
+          true
+        ],
+        "reference_header": [
+          false,
+          true
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_enforcement_debtors_2026-09-02_every200th.csv": {
+      "c0": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c10": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_land_valuers_register.csv": {
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_local_deputies_boiarka.csv": {
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c11": {
+        "observed_header": [
+          true,
+          true
+        ],
+        "observed_header_or_label": [
+          true,
+          true
+        ],
+        "reference_header": [
+          true,
+          true
+        ]
+      },
+      "c12": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c15": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c16": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c17": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c18": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c21": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c22": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c23": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c26": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c27": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c28": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c30": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          true,
+          true
+        ],
+        "observed_header_or_label": [
+          true,
+          true
+        ],
+        "reference_header": [
+          true,
+          true
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          false,
+          true
+        ],
+        "observed_header_or_label": [
+          false,
+          true
+        ],
+        "reference_header": [
+          false,
+          true
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_local_deputies_ivano-frankivsk.csv": {
+      "c10": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c12": {
+        "observed_header": [
+          true,
+          true
+        ],
+        "observed_header_or_label": [
+          true,
+          true
+        ],
+        "reference_header": [
+          true,
+          true
+        ]
+      },
+      "c13": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c14": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c15": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c16": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c17": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c18": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c23": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c24": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c27": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c28": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c29": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c31": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          true,
+          true
+        ],
+        "observed_header_or_label": [
+          true,
+          true
+        ],
+        "reference_header": [
+          true,
+          true
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          false,
+          true
+        ],
+        "observed_header_or_label": [
+          false,
+          true
+        ],
+        "reference_header": [
+          false,
+          true
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          false,
+          true
+        ],
+        "observed_header_or_label": [
+          false,
+          true
+        ],
+        "reference_header": [
+          false,
+          true
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#COURT_SENTENCE": {
+      "c0": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c10": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c11": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c13": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c14": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#DISCIPLINARY_P": {
+      "c0": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_rada_mps_ix_2026-09-03.csv": {
+      "c0": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c10": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c11": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c17": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c18": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c19": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c21": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c22": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c25": {
+        "observed_header": [
+          true,
+          true
+        ],
+        "observed_header_or_label": [
+          true,
+          true
+        ],
+        "reference_header": [
+          true,
+          true
+        ]
+      },
+      "c26": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c27": {
+        "observed_header": [
+          false,
+          true
+        ],
+        "observed_header_or_label": [
+          false,
+          true
+        ],
+        "reference_header": [
+          false,
+          true
+        ]
+      },
+      "c28": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c30": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c34": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          false,
+          true
+        ],
+        "observed_header_or_label": [
+          false,
+          true
+        ],
+        "reference_header": [
+          false,
+          true
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          false,
+          true
+        ],
+        "observed_header_or_label": [
+          false,
+          true
+        ],
+        "reference_header": [
+          false,
+          true
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_state_owned_enterprises_2026-04-01.csv": {
+      "c1": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_tax_debtors_2022-02-23_every40th.csv": {
+      "c0": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c10": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c11": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          true
+        ],
+        "observed_header_or_label": [
+          false,
+          true
+        ],
+        "reference_header": [
+          false,
+          true
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/person-graph/ua_transport_licences_2024-08-02.xlsx#Аркуш1": {
+      "c0": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ": {
+      "c0": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c10": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c11": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c13": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c14": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c15": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c16": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c17": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c21": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c29": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c30": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c34": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c35": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c36": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c38": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c39": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ 2020": {
+      "c0": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c1": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c10": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c12": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c13": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c14": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c16": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c20": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c28": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c29": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c45": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c46": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c47": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c7": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#Значення": {},
+    "corpus-external/shape-stress/ua_state_property_for_lease_2020-01-31.csv": {
+      "c1": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c11": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c12": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c13": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c14": {
+        "observed_header": [
+          false,
+          false
+        ],
+        "observed_header_or_label": [
+          false,
+          false
+        ],
+        "reference_header": [
+          false,
+          false
+        ]
+      },
+      "c2": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c3": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c4": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c5": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c6": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c8": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      },
+      "c9": {
+        "observed_header": [
+          true,
+          false
+        ],
+        "observed_header_or_label": [
+          true,
+          false
+        ],
+        "reference_header": [
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "totals": {
+    "observed_header": {
+      "both": 5,
+      "n": 215,
+      "ontology_name_or_label": 13,
+      "resolved_spellings": 62,
+      "union": 70
+    },
+    "observed_header_or_label": {
+      "both": 5,
+      "n": 215,
+      "ontology_name_or_label": 14,
+      "resolved_spellings": 62,
+      "union": 71
+    },
+    "reference_header": {
+      "both": 5,
+      "n": 215,
+      "ontology_name_or_label": 13,
+      "resolved_spellings": 63,
+      "union": 71
+    }
+  }
+}

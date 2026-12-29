@@ -1,0 +1,124 @@
+{
+  "source": "September 2026 retained evaluation records and 16–17 September ablation report",
+  "order": [
+    "acceptable_columns",
+    "recovered_roles",
+    "recovered_relations",
+    "effective_schemas"
+  ],
+  "denominators": [
+    215,
+    62,
+    41,
+    19
+  ],
+  "all": {
+    "A": [
+      162,
+      58,
+      31,
+      17
+    ],
+    "A_cold": [
+      156,
+      56,
+      30,
+      15
+    ],
+    "B": [
+      137,
+      50,
+      19,
+      16
+    ],
+    "C": [
+      142,
+      49,
+      24,
+      16
+    ],
+    "D": [
+      137,
+      52,
+      5,
+      15
+    ],
+    "E": [
+      83,
+      24,
+      4,
+      9
+    ],
+    "F": [
+      94,
+      49,
+      25,
+      14
+    ]
+  },
+  "with_items": [
+    "A",
+    "E",
+    "F"
+  ],
+  "without_items": [
+    "A_cold",
+    "B",
+    "C",
+    "D"
+  ],
+  "common_AB": {
+    "excluded": "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ",
+    "denominators": [
+      192,
+      57,
+      37,
+      18
+    ],
+    "A": [
+      144,
+      53,
+      27,
+      16
+    ],
+    "A_cold": [
+      138,
+      51,
+      26,
+      14
+    ],
+    "B": [
+      137,
+      50,
+      19,
+      16
+    ]
+  },
+  "cold": {
+    "same_totals_across_seeds": [
+      20260810,
+      20260916,
+      20260917
+    ],
+    "requests": 68,
+    "edge_requests": 17,
+    "prompt_tokens": 251039,
+    "completion_tokens": 22123,
+    "shared_requests_with_original": 50,
+    "different_responses_on_shared_requests": 22
+  },
+  "original": {
+    "requests": 67,
+    "edge_requests": 16
+  },
+  "B": {
+    "whole_source_failures": 1,
+    "discarded": {
+      "structure": 1,
+      "edge": 6,
+      "binding": 24
+    },
+    "note": "Corrected free-form parser, G-v2 in the original report. One failed source receives zero successes on the full denominators."
+  },
+  "note": "A_cold and B were new generations within the same later September session. A, C, D and F use saved upstream responses from the original generation. No historical per-item cross-configuration test is inferred from aggregates."
+}

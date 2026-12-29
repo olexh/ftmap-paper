@@ -1,0 +1,19 @@
+{
+  "frozen_utc": "2026-12-27T19:00:16.544176+00:00",
+  "selection_written_utc": "2026-12-27T18:49:32.413154+00:00",
+  "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+  "prior_to_pilot_predictions": true,
+  "human_review": false,
+  "hashes": {
+    "freeze.py": "909f0227f37c9f3707e5a8a34693535ddf04e5bbced4a7dcf7503cc0aa4ba35e",
+    "inputs/culture_accessibility.xlsx": "59feb95114fb257c6256b52b9729f3e04563f61572f5390bcdd19a11f0973bf2",
+    "inputs/dnipro_preschools.csv": "02f200ed758e2f5767f5f8ace6e5aae2b4b95b7d49055fed998c82b0dce67423",
+    "inputs/odesa_libraries.csv": "04b7902937cabf4539192e8e1960b86be31ff4e5a5e2ff1dc29fa967d6da37d7",
+    "reference/culture_accessibility.etalon.yaml": "d85b4f2f691e5e18d3848a9ffe6c29d830b27701da58eef7bc0c157ff763dd8c",
+    "reference/dnipro_preschools.etalon.yaml": "d60e12ebcfa66af2658caa23b91666d026081d152618f5ae5e87f8ac247edef4",
+    "reference/odesa_libraries.etalon.yaml": "1743e621f6e0f264a16eb9d605d628ff0d4bd6ae54ce4e753e864755db244851",
+    "screening.json": "b3e92b16b1943a18ed949aa3272cdbdd546bd1375705f9377937da248499b6a8",
+    "selection.json": "8aad3b5eda94ccaec19c6f2b5c6430616f01c6a9863477204c8794d444a70405",
+    "sources.json": "0c5a591ae78a9c535db3ddcf7211afed9abc0ba8965beb5800f70d4338307fa8"
+  }
+}

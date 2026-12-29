@@ -1,0 +1,3200 @@
+{
+  "A": {
+    "corpus-external/person-graph/ua_aircraft_register_2026-08-20.xls#Sheet1": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.875,
+        "bindings_produced": 8,
+        "bound": 7,
+        "correct": 7,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 1,
+        "total": 12,
+        "with_a_property_home": 8,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 3,
+        "extra": 0,
+        "found": 3,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 4,
+        "extra": 1,
+        "instances_agree": 2,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 4,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 3,
+        "specificity": 0.75,
+        "stretched": 1,
+        "total": 4
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-ACCEPTABLE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_annual_procurement_plan_2023q3.xlsx#Лист1": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.8333,
+        "bindings_produced": 5,
+        "bound": 5,
+        "correct": 5,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 6,
+        "with_a_property_home": 6,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 1,
+        "missing": 0,
+        "unproducible": 1
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 0,
+        "unproducible": 1
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": null,
+        "stretched": 0,
+        "total": 0
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_court_decisions_2026_every250th.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.875,
+        "acceptable_of_mappable": 0.7778,
+        "bindings_produced": 10,
+        "bound": 8,
+        "correct": 7,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 12,
+        "with_a_property_home": 9,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 2,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 0,
+        "instances_agree": 3,
+        "instances_checked": 3,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 2,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 3,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 2,
+        "specificity": 0.6667,
+        "stretched": 1,
+        "total": 3
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-ACCEPTABLE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_court_procurement_2020-12.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.7778,
+        "acceptable_of_mappable": 0.5385,
+        "bindings_produced": 10,
+        "bound": 9,
+        "correct": 7,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 3,
+        "total": 20,
+        "with_a_property_home": 13,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 1,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 2,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 2,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 3,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 6,
+        "specificity": 0.8571,
+        "stretched": 1,
+        "total": 7
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_courts_register.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.6667,
+        "bindings_produced": 2,
+        "bound": 2,
+        "correct": 2,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 4,
+        "with_a_property_home": 3,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 0,
+        "extra": 0,
+        "found": 0,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 1,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_enforcement_debtors_2026-09-02_every200th.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 1.0,
+        "bindings_produced": 11,
+        "bound": 11,
+        "correct": 11,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 11,
+        "with_a_property_home": 11,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 2,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 5,
+        "extra": 1,
+        "instances_agree": 4,
+        "instances_checked": 4,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 5,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 5,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": null,
+        "stretched": 0,
+        "total": 0
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_land_valuers_register.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.8,
+        "acceptable_of_mappable": 0.4444,
+        "bindings_produced": 5,
+        "bound": 5,
+        "correct": 4,
+        "declined_defensibly": 2,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 2,
+        "total": 10,
+        "with_a_property_home": 9,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 1,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 1,
+        "instances_agree": 2,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 3,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_local_deputies_boiarka.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.9524,
+        "acceptable_of_mappable": 0.9524,
+        "bindings_produced": 22,
+        "bound": 21,
+        "correct": 20,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 33,
+        "with_a_property_home": 21,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 5,
+        "extra": 0,
+        "found": 4,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 6,
+        "extra": 0,
+        "instances_agree": 5,
+        "instances_checked": 5,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 4,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 5,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 11,
+        "specificity": 0.9167,
+        "stretched": 1,
+        "total": 12
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_local_deputies_ivano-frankivsk.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.85,
+        "acceptable_of_mappable": 0.85,
+        "bindings_produced": 21,
+        "bound": 20,
+        "correct": 17,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 34,
+        "with_a_property_home": 20,
+        "wrong": 3
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 4,
+        "extra": 0,
+        "found": 3,
+        "missing": 1,
+        "unproducible": 1
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 5,
+        "extra": 3,
+        "instances_agree": 4,
+        "instances_checked": 4,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 4,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 4,
+        "missing": 1,
+        "unproducible": 1
+      },
+      "no_home": {
+        "declined": 13,
+        "specificity": 0.9286,
+        "stretched": 1,
+        "total": 14
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#COURT_SENTENCE": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.8462,
+        "bindings_produced": 11,
+        "bound": 11,
+        "correct": 11,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 1,
+        "total": 15,
+        "with_a_property_home": 13,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 2,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 0,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 3,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 2,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 2
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-ACCEPTABLE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#DISCIPLINARY_P": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.75,
+        "acceptable_of_mappable": 0.6667,
+        "bindings_produced": 8,
+        "bound": 8,
+        "correct": 6,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 0,
+        "total": 10,
+        "with_a_property_home": 9,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 1,
+        "found": 1,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 2,
+        "instances_agree": 2,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 2,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_rada_mps_ix_2026-09-03.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.7143,
+        "acceptable_of_mappable": 0.5263,
+        "bindings_produced": 18,
+        "bound": 14,
+        "correct": 10,
+        "declined_defensibly": 3,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 2,
+        "total": 35,
+        "with_a_property_home": 19,
+        "wrong": 4
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 1,
+        "found": 1,
+        "missing": 1,
+        "unproducible": 1
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 1,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 1,
+        "unproducible": 1
+      },
+      "no_home": {
+        "declined": 12,
+        "specificity": 0.75,
+        "stretched": 4,
+        "total": 16
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_state_owned_enterprises_2026-04-01.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 1.0,
+        "bindings_produced": 4,
+        "bound": 4,
+        "correct": 4,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 5,
+        "with_a_property_home": 4,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 1,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 2,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_tax_debtors_2022-02-23_every40th.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.875,
+        "acceptable_of_mappable": 0.6364,
+        "bindings_produced": 11,
+        "bound": 8,
+        "correct": 7,
+        "declined_defensibly": 2,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 1,
+        "total": 14,
+        "with_a_property_home": 11,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 5,
+        "extra": 0,
+        "found": 2,
+        "missing": 3,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 6,
+        "extra": 2,
+        "instances_agree": 3,
+        "instances_checked": 3,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 3,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 6,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 2,
+        "specificity": 0.6667,
+        "stretched": 1,
+        "total": 3
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-ACCEPTABLE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_transport_licences_2024-08-02.xlsx#Аркуш1": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.6667,
+        "acceptable_of_mappable": 0.5,
+        "bindings_produced": 3,
+        "bound": 3,
+        "correct": 2,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 1,
+        "total": 4,
+        "with_a_property_home": 4,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 1,
+        "keys_agree": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": null,
+        "stretched": 0,
+        "total": 0
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.7826,
+        "bindings_produced": 18,
+        "bound": 18,
+        "correct": 18,
+        "declined_defensibly": 3,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 2,
+        "total": 43,
+        "with_a_property_home": 23,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 4,
+        "extra": 0,
+        "found": 4,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 5,
+        "extra": 0,
+        "instances_agree": 4,
+        "instances_checked": 4,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 4,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 5,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 20,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 20
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ 2020": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.8,
+        "bindings_produced": 17,
+        "bound": 16,
+        "correct": 16,
+        "declined_defensibly": 2,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 2,
+        "total": 48,
+        "with_a_property_home": 20,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 3,
+        "extra": 0,
+        "found": 3,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 4,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 4,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 27,
+        "specificity": 0.9643,
+        "stretched": 1,
+        "total": 28
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#Значення": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": null,
+        "acceptable_of_mappable": null,
+        "bindings_produced": 1,
+        "bound": 0,
+        "correct": 0,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 2,
+        "with_a_property_home": 0,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 0,
+        "extra": 0,
+        "found": 0,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 0,
+        "extra": 1,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 0,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 0.5,
+        "stretched": 1,
+        "total": 2
+      },
+      "produces_nothing": "PRODUCES-NOTHING-WRONG",
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_state_property_for_lease_2020-01-31.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.6667,
+        "bindings_produced": 8,
+        "bound": 8,
+        "correct": 8,
+        "declined_defensibly": 3,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 1,
+        "total": 19,
+        "with_a_property_home": 12,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 1,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 7,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 7
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    }
+  },
+  "E": {
+    "corpus-external/person-graph/ua_aircraft_register_2026-08-20.xls#Sheet1": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.6667,
+        "acceptable_of_mappable": 0.5,
+        "bindings_produced": 7,
+        "bound": 6,
+        "correct": 4,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 2,
+        "total": 12,
+        "with_a_property_home": 8,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 3,
+        "extra": 1,
+        "found": 1,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 4,
+        "extra": 0,
+        "instances_agree": 2,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 3,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 3,
+        "specificity": 0.75,
+        "stretched": 1,
+        "total": 4
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-ACCEPTABLE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_annual_procurement_plan_2023q3.xlsx#Лист1": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.8333,
+        "bindings_produced": 5,
+        "bound": 5,
+        "correct": 5,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 6,
+        "with_a_property_home": 6,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 1,
+        "missing": 0,
+        "unproducible": 1
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 0,
+        "unproducible": 1
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": null,
+        "stretched": 0,
+        "total": 0
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_court_decisions_2026_every250th.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.1667,
+        "acceptable_of_mappable": 0.1111,
+        "bindings_produced": 7,
+        "bound": 6,
+        "correct": 1,
+        "declined_defensibly": 2,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 1,
+        "total": 12,
+        "with_a_property_home": 9,
+        "wrong": 5
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 0,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 0,
+        "instances_agree": 0,
+        "instances_checked": 1,
+        "instances_over": 1,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 2,
+        "specificity": 0.6667,
+        "stretched": 1,
+        "total": 3
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_court_procurement_2020-12.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.625,
+        "acceptable_of_mappable": 0.3846,
+        "bindings_produced": 10,
+        "bound": 8,
+        "correct": 5,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 4,
+        "total": 20,
+        "with_a_property_home": 13,
+        "wrong": 3
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 1,
+        "expected": 2,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 0,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 2,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 5,
+        "specificity": 0.7143,
+        "stretched": 2,
+        "total": 7
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_courts_register.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.0,
+        "acceptable_of_mappable": 0.0,
+        "bindings_produced": 2,
+        "bound": 1,
+        "correct": 0,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 1,
+        "total": 4,
+        "with_a_property_home": 3,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 0,
+        "extra": 0,
+        "found": 0,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 1,
+        "extra": 1,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": 0.0,
+        "stretched": 1,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_enforcement_debtors_2026-09-02_every200th.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.75,
+        "acceptable_of_mappable": 0.5455,
+        "bindings_produced": 8,
+        "bound": 8,
+        "correct": 6,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 3,
+        "total": 11,
+        "with_a_property_home": 11,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 0,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 5,
+        "extra": 0,
+        "instances_agree": 2,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 2,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 3,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": null,
+        "stretched": 0,
+        "total": 0
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_land_valuers_register.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.25,
+        "acceptable_of_mappable": 0.1111,
+        "bindings_produced": 4,
+        "bound": 4,
+        "correct": 1,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 5,
+        "total": 10,
+        "with_a_property_home": 9,
+        "wrong": 3
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 0,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 1,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_local_deputies_boiarka.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.8462,
+        "acceptable_of_mappable": 0.5238,
+        "bindings_produced": 15,
+        "bound": 13,
+        "correct": 11,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 8,
+        "total": 33,
+        "with_a_property_home": 21,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 5,
+        "extra": 0,
+        "found": 1,
+        "missing": 4,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 6,
+        "extra": 0,
+        "instances_agree": 2,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 4,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 10,
+        "specificity": 0.8333,
+        "stretched": 2,
+        "total": 12
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_local_deputies_ivano-frankivsk.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.9286,
+        "acceptable_of_mappable": 0.65,
+        "bindings_produced": 16,
+        "bound": 14,
+        "correct": 13,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 4,
+        "total": 34,
+        "with_a_property_home": 20,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 4,
+        "extra": 0,
+        "found": 1,
+        "missing": 3,
+        "unproducible": 1
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 5,
+        "extra": 0,
+        "instances_agree": 3,
+        "instances_checked": 3,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 2,
+        "keys_differ": 0,
+        "keys_empty": 1,
+        "keys_none_emitted": 0,
+        "matched": 3,
+        "missing": 2,
+        "unproducible": 1
+      },
+      "no_home": {
+        "declined": 12,
+        "specificity": 0.8571,
+        "stretched": 2,
+        "total": 14
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#COURT_SENTENCE": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.0,
+        "acceptable_of_mappable": 0.0,
+        "bindings_produced": 6,
+        "bound": 5,
+        "correct": 0,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 8,
+        "total": 15,
+        "with_a_property_home": 13,
+        "wrong": 5
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 0,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 0,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 0.5,
+        "stretched": 1,
+        "total": 2
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#DISCIPLINARY_P": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.8333,
+        "acceptable_of_mappable": 0.5556,
+        "bindings_produced": 6,
+        "bound": 6,
+        "correct": 5,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 3,
+        "total": 10,
+        "with_a_property_home": 9,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 1,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 0,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_rada_mps_ix_2026-09-03.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.0,
+        "acceptable_of_mappable": 0.0,
+        "bindings_produced": 18,
+        "bound": 12,
+        "correct": 0,
+        "declined_defensibly": 5,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 2,
+        "total": 35,
+        "with_a_property_home": 19,
+        "wrong": 12
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 0,
+        "missing": 2,
+        "unproducible": 1
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 1,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 0,
+        "missing": 3,
+        "unproducible": 1
+      },
+      "no_home": {
+        "declined": 10,
+        "specificity": 0.625,
+        "stretched": 6,
+        "total": 16
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_state_owned_enterprises_2026-04-01.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.5,
+        "acceptable_of_mappable": 0.5,
+        "bindings_produced": 4,
+        "bound": 4,
+        "correct": 2,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 5,
+        "with_a_property_home": 4,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 0,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_tax_debtors_2022-02-23_every40th.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.8333,
+        "acceptable_of_mappable": 0.4545,
+        "bindings_produced": 8,
+        "bound": 6,
+        "correct": 5,
+        "declined_defensibly": 2,
+        "extra_sibling_claims": 1,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 2,
+        "total": 14,
+        "with_a_property_home": 11,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 5,
+        "extra": 0,
+        "found": 0,
+        "missing": 5,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 6,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 1,
+        "keys_agree": 1,
+        "keys_differ": 2,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 3,
+        "missing": 3,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 3,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 3
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_transport_licences_2024-08-02.xlsx#Аркуш1": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.0,
+        "acceptable_of_mappable": 0.0,
+        "bindings_produced": 2,
+        "bound": 2,
+        "correct": 0,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 2,
+        "total": 4,
+        "with_a_property_home": 4,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 1,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 0,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": null,
+        "stretched": 0,
+        "total": 0
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.75,
+        "acceptable_of_mappable": 0.5217,
+        "bindings_produced": 17,
+        "bound": 16,
+        "correct": 12,
+        "declined_defensibly": 3,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 4,
+        "total": 43,
+        "with_a_property_home": 23,
+        "wrong": 4
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 4,
+        "extra": 0,
+        "found": 0,
+        "missing": 4,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 5,
+        "extra": 0,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 4,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 19,
+        "specificity": 0.95,
+        "stretched": 1,
+        "total": 20
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ 2020": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.7857,
+        "acceptable_of_mappable": 0.55,
+        "bindings_produced": 15,
+        "bound": 14,
+        "correct": 11,
+        "declined_defensibly": 2,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 4,
+        "total": 48,
+        "with_a_property_home": 20,
+        "wrong": 3
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 3,
+        "extra": 0,
+        "found": 0,
+        "missing": 3,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 4,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 3,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 27,
+        "specificity": 0.9643,
+        "stretched": 1,
+        "total": 28
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#Значення": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": null,
+        "acceptable_of_mappable": null,
+        "bindings_produced": 1,
+        "bound": 0,
+        "correct": 0,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 2,
+        "with_a_property_home": 0,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 0,
+        "extra": 0,
+        "found": 0,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 0,
+        "extra": 1,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 0,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 0.5,
+        "stretched": 1,
+        "total": 2
+      },
+      "produces_nothing": "PRODUCES-NOTHING-WRONG",
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_state_property_for_lease_2020-01-31.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.5,
+        "acceptable_of_mappable": 0.1667,
+        "bindings_produced": 4,
+        "bound": 4,
+        "correct": 2,
+        "declined_defensibly": 3,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 5,
+        "total": 19,
+        "with_a_property_home": 12,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 0,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 7,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 7
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    }
+  },
+  "F": {
+    "corpus-external/person-graph/ua_aircraft_register_2026-08-20.xls#Sheet1": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.8333,
+        "acceptable_of_mappable": 0.625,
+        "bindings_produced": 7,
+        "bound": 6,
+        "correct": 5,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 2,
+        "total": 12,
+        "with_a_property_home": 8,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 3,
+        "extra": 0,
+        "found": 3,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 4,
+        "extra": 1,
+        "instances_agree": 2,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 4,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 3,
+        "specificity": 0.75,
+        "stretched": 1,
+        "total": 4
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-ACCEPTABLE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_annual_procurement_plan_2023q3.xlsx#Лист1": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.8333,
+        "bindings_produced": 5,
+        "bound": 5,
+        "correct": 5,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 6,
+        "with_a_property_home": 6,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 1,
+        "missing": 0,
+        "unproducible": 1
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 0,
+        "unproducible": 1
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": null,
+        "stretched": 0,
+        "total": 0
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_court_decisions_2026_every250th.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.2222,
+        "bindings_produced": 2,
+        "bound": 2,
+        "correct": 2,
+        "declined_defensibly": 2,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 5,
+        "total": 12,
+        "with_a_property_home": 9,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 0,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 3,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 3
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-ACCEPTABLE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_court_procurement_2020-12.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.1538,
+        "bindings_produced": 2,
+        "bound": 2,
+        "correct": 2,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 11,
+        "total": 20,
+        "with_a_property_home": 13,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 0,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 2,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 7,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 7
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_courts_register.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.3333,
+        "bindings_produced": 1,
+        "bound": 1,
+        "correct": 1,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 1,
+        "total": 4,
+        "with_a_property_home": 3,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 0,
+        "extra": 0,
+        "found": 0,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 1,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_enforcement_debtors_2026-09-02_every200th.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.9091,
+        "bindings_produced": 10,
+        "bound": 10,
+        "correct": 10,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 0,
+        "total": 11,
+        "with_a_property_home": 11,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 2,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 5,
+        "extra": 1,
+        "instances_agree": 4,
+        "instances_checked": 4,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 5,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 5,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": null,
+        "stretched": 0,
+        "total": 0
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_land_valuers_register.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.8,
+        "acceptable_of_mappable": 0.4444,
+        "bindings_produced": 5,
+        "bound": 5,
+        "correct": 4,
+        "declined_defensibly": 2,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 2,
+        "total": 10,
+        "with_a_property_home": 9,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 0,
+        "found": 1,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 1,
+        "instances_agree": 2,
+        "instances_checked": 2,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 3,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_local_deputies_boiarka.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.6667,
+        "bindings_produced": 15,
+        "bound": 14,
+        "correct": 14,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 2,
+        "missed": 5,
+        "total": 33,
+        "with_a_property_home": 21,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 5,
+        "extra": 1,
+        "found": 4,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 6,
+        "extra": 1,
+        "instances_agree": 5,
+        "instances_checked": 5,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 4,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 5,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 11,
+        "specificity": 0.9167,
+        "stretched": 1,
+        "total": 12
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_local_deputies_ivano-frankivsk.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.8462,
+        "acceptable_of_mappable": 0.55,
+        "bindings_produced": 14,
+        "bound": 13,
+        "correct": 11,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 3,
+        "missed": 3,
+        "total": 34,
+        "with_a_property_home": 20,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 4,
+        "extra": 0,
+        "found": 3,
+        "missing": 1,
+        "unproducible": 1
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 5,
+        "extra": 2,
+        "instances_agree": 4,
+        "instances_checked": 4,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 4,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 4,
+        "missing": 1,
+        "unproducible": 1
+      },
+      "no_home": {
+        "declined": 13,
+        "specificity": 0.9286,
+        "stretched": 1,
+        "total": 14
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#COURT_SENTENCE": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.4,
+        "acceptable_of_mappable": 0.1538,
+        "bindings_produced": 6,
+        "bound": 5,
+        "correct": 2,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 2,
+        "missed": 6,
+        "total": 15,
+        "with_a_property_home": 13,
+        "wrong": 3
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 1,
+        "found": 1,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 1,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 2,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 0.5,
+        "stretched": 1,
+        "total": 2
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-ACCEPTABLE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#DISCIPLINARY_P": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.5,
+        "acceptable_of_mappable": 0.2222,
+        "bindings_produced": 4,
+        "bound": 4,
+        "correct": 2,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 2,
+        "missed": 3,
+        "total": 10,
+        "with_a_property_home": 9,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 1,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_rada_mps_ix_2026-09-03.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.75,
+        "acceptable_of_mappable": 0.3158,
+        "bindings_produced": 12,
+        "bound": 8,
+        "correct": 6,
+        "declined_defensibly": 3,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 7,
+        "total": 35,
+        "with_a_property_home": 19,
+        "wrong": 2
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 2,
+        "extra": 1,
+        "found": 1,
+        "missing": 1,
+        "unproducible": 1
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 2,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 1,
+        "unproducible": 1
+      },
+      "no_home": {
+        "declined": 12,
+        "specificity": 0.75,
+        "stretched": 4,
+        "total": 16
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_state_owned_enterprises_2026-04-01.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.5,
+        "bindings_produced": 2,
+        "bound": 2,
+        "correct": 2,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 1,
+        "total": 5,
+        "with_a_property_home": 4,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 1,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 2,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 2,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 1
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_tax_debtors_2022-02-23_every40th.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.4545,
+        "bindings_produced": 5,
+        "bound": 5,
+        "correct": 5,
+        "declined_defensibly": 3,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 2,
+        "total": 14,
+        "with_a_property_home": 11,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 5,
+        "extra": 0,
+        "found": 2,
+        "missing": 3,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 6,
+        "extra": 0,
+        "instances_agree": 3,
+        "instances_checked": 3,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 2,
+        "keys_differ": 3,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 5,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 3,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 3
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-ACCEPTABLE",
+      "subject_effective": "SUBJECT-ACCEPTABLE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/person-graph/ua_transport_licences_2024-08-02.xlsx#Аркуш1": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.0,
+        "acceptable_of_mappable": 0.0,
+        "bindings_produced": 1,
+        "bound": 1,
+        "correct": 0,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 2,
+        "total": 4,
+        "with_a_property_home": 4,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 2,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 0,
+        "specificity": null,
+        "stretched": 0,
+        "total": 0
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 0.9091,
+        "acceptable_of_mappable": 0.4348,
+        "bindings_produced": 15,
+        "bound": 11,
+        "correct": 10,
+        "declined_defensibly": 3,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 9,
+        "total": 43,
+        "with_a_property_home": 23,
+        "wrong": 1
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 4,
+        "extra": 0,
+        "found": 3,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 5,
+        "extra": 0,
+        "instances_agree": 3,
+        "instances_checked": 3,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 4,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 16,
+        "specificity": 0.8,
+        "stretched": 4,
+        "total": 20
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ 2020": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.55,
+        "bindings_produced": 14,
+        "bound": 11,
+        "correct": 11,
+        "declined_defensibly": 1,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 1,
+        "missed": 7,
+        "total": 48,
+        "with_a_property_home": 20,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 3,
+        "extra": 0,
+        "found": 3,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 4,
+        "extra": 0,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 3,
+        "keys_differ": 1,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 4,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 25,
+        "specificity": 0.8929,
+        "stretched": 3,
+        "total": 28
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-AGREE",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#Значення": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": null,
+        "acceptable_of_mappable": null,
+        "bindings_produced": 1,
+        "bound": 0,
+        "correct": 0,
+        "declined_defensibly": 0,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 0,
+        "total": 2,
+        "with_a_property_home": 0,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 0,
+        "extra": 0,
+        "found": 0,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 0,
+        "extra": 1,
+        "instances_agree": 0,
+        "instances_checked": 0,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 0,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 0,
+        "missing": 0,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 1,
+        "specificity": 0.5,
+        "stretched": 1,
+        "total": 2
+      },
+      "produces_nothing": "PRODUCES-NOTHING-WRONG",
+      "subject": "SUBJECT-WRONG",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    },
+    "corpus-external/shape-stress/ua_state_property_for_lease_2020-01-31.csv": {
+      "accounting_valid": true,
+      "columns": {
+        "acceptable_of_bound": 1.0,
+        "acceptable_of_mappable": 0.1667,
+        "bindings_produced": 2,
+        "bound": 2,
+        "correct": 2,
+        "declined_defensibly": 3,
+        "extra_sibling_claims": 0,
+        "invalid": 0,
+        "key_only": 0,
+        "missed": 7,
+        "total": 19,
+        "with_a_property_home": 12,
+        "wrong": 0
+      },
+      "edges": {
+        "acceptable": 0,
+        "endpoints_wrong": 0,
+        "expected": 1,
+        "extra": 0,
+        "found": 0,
+        "missing": 1,
+        "unproducible": 0
+      },
+      "entities": {
+        "empty": 0,
+        "expected": 3,
+        "extra": 1,
+        "instances_agree": 1,
+        "instances_checked": 1,
+        "instances_over": 0,
+        "instances_under": 0,
+        "keys_agree": 1,
+        "keys_differ": 0,
+        "keys_empty": 0,
+        "keys_none_emitted": 0,
+        "matched": 1,
+        "missing": 2,
+        "unproducible": 0
+      },
+      "no_home": {
+        "declined": 7,
+        "specificity": 1.0,
+        "stretched": 0,
+        "total": 7
+      },
+      "produces_nothing": null,
+      "subject": "SUBJECT-AGREE",
+      "subject_effective": "SUBJECT-WRONG",
+      "versions": {
+        "etalon_schema": 2,
+        "evaluator": 6
+      }
+    }
+  }
+}

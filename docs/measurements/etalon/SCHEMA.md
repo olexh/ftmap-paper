@@ -1,8 +1,12 @@
 # The etalon format
 
-An etalon is a hand-written answer for one source, made from the source alone
-and before its run is looked at. `src/ftmap/etalon/` loads it, checks it and
-scores a run against it. It answers four questions, scored separately:
+An etalon records the reference answers for one source. One annotator prepared
+the 19 development references. All configurations use the same answers.
+There was no independent second annotation. The three [pilot references](../../../evidence/pilot/reference/)
+were fixed before either pilot run and remain provisional. Section 3.5 of
+the paper describes the annotation and checking procedure.
+
+The evaluator in `src/ftmap/etalon/` checks and scores four layers.
 
 | layer | question |
 |---|---|
@@ -13,14 +17,16 @@ scores a run against it. It answers four questions, scored separately:
 
 ## The file
 
-One YAML document per source, `<source>.etalon.yaml`:
+Use one YAML document per source, named `<source>.etalon.yaml`. This
+minimal example shows the format. Replace the illustrative path and digest
+with those of the actual file before scoring.
 
 ```yaml
 etalon: 2
 
 source:
-  path: corpus-external/ua_courts_register.csv
-  sha256: 4a5789993d6d…      # the binding key; the path is for a reader
+  path: example/courts.csv
+  sha256: "<file SHA-256>"
   sheet: ""
 
 subject:
@@ -33,20 +39,9 @@ entities:
     schema: PublicBody
     accept: [Organization, LegalEntity]
     keys: [c0]
-    why: 843 rows, 841 distinct names.
+    why: The court code identifies the institution.
 
-edges:
-  - key: ownership
-    kind: link                 # an edge schema with its own endpoints
-    schema: Ownership
-    accept: []                 # other edge schemata also right here
-    source: owner
-    target: airplane
-  - key: authority_of
-    kind: property             # an entity-typed property
-    prop: Contract:authority
-    source: contract
-    target: authority
+edges: []
 
 columns:
   - id: c0
@@ -58,20 +53,24 @@ columns:
     why: The join key, and a real identifier issued by a state register.
 ```
 
-The source is matched on `sha256`, never on the path. Every key is required;
-only its contents may be empty. `edges: []` means "no edge exists in this
-file"; a file with no `edges:` key does not load.
+The scorer matches a source by SHA-256 and worksheet. The path helps readers
+identify the source. The top-level keys are `etalon`, `source`, `subject`,
+`columns`, `entities` and `edges`. An explicit `edges: []` records a source
+without edges. The loader rejects a missing `edges` field.
 
-`accept:` lists other qnames pre-registered as also right. `accept_decline:
-true` says declining the column is also right.
+For columns, `accept` lists additional defensible properties. An empty
+prediction allowed by `accept_decline: true` does not count as a covered
+property. If a column has several bindings the evaluator takes the best
+verdict and counts additional wrong claims separately. Column coverage
+does not check the identity of the participant receiving a property.
 
 ## `role`
 
 | role | meaning |
 |---|---|
 | `property` | carries a value that belongs on a property |
-| `key` | individuates the row and nothing more; binding it is `STRETCHED` |
-| `key+property` | identifies the row and is a fact about it; keying without emitting is `KEY-ONLY` |
+| `key` | identifies a participant. A binding is defensible if the column is also used as a key or the property is allowed by `accept_binding` |
+| `key+property` | is both a key and a fact. Using it only as a key is `KEY-ONLY` |
 | `unmappable` | real content no declared schema can hold |
 | `not-data` | a row ordinal, an export artefact, a spacer |
 
@@ -79,15 +78,19 @@ true` says declining the column is also right.
 
 `kind: link` is a link entity (`Ownership`, `Membership`, `ContractAward`)
 with its own source and target. `kind: property` is an entity-typed property
-(`Contract:authority`); the pipeline cannot produce one, so it scores as
-`EDGE-UNPRODUCIBLE` and stays out of the edge denominator.
+(`Contract:authority`). Evaluator 6 scores both kinds. An edge is excluded
+as `EDGE-UNPRODUCIBLE` if an endpoint is marked `producible: false`
+in the reference. A missing prediction is a failure on an eligible edge.
+The 19 public etalons contain 44 edge records. The scored set comprises
+30 links and 11 entity-valued properties. The other three have an
+unproducible endpoint. An acceptable schema still requires the right endpoints.
 
 ## What the loader refuses
 
 * A property the schema does not carry (`Vehicle:serialNumber`).
 * An answer no declared entity could hold.
 * A `key` or `key+property` column no entity keys on.
-* An entity with no `keys:` field (`keys: []` is the answer for row ordinal).
+* A producible entity without `keys`. Use `keys: []` for row ordinal.
 * A relation FollowTheMoney does not declare.
 * An edge endpoint out of range, or a `kind: property` edge whose `prop` is
   not entity-typed.
@@ -100,10 +103,14 @@ with its own source and target. `kind: property` is an entity-typed property
   spellings when one schema descends from the other; `PublicBody:name` and
   `CourtCase:name` stay a disagreement.
 * **Subject**: `SUBJECT-AGREE`, `SUBJECT-ACCEPTABLE`, `SUBJECT-WRONG`.
-* **Entities**: `ENTITY-AGREE`, `ENTITY-GENERALISED` (an ancestor schema),
-  `ENTITY-MISSING`, `ENTITY-EXTRA`. Pairing is by exact schema, then by
-  generalisation, ties broken by overlapping key columns.
-* **Keys**: `KEYS-AGREE`, `KEYS-EMPTY`, `KEYS-DIFFER`.
+* **Entities** include `ENTITY-AGREE`, `ENTITY-GENERALISED`,
+  `ENTITY-MISSING`, `ENTITY-EMPTY`, `ENTITY-EXTRA` and `ENTITY-UNPRODUCIBLE`.
+  Each producible reference role takes at most one unused compatible object.
+  The ordering considers the row selector, overlap with the expected columns,
+  exact schema, key overlap and proposal order. A paired object without a
+  bound property receives the empty verdict and no recovery credit.
+* **Keys** include `KEYS-AGREE`, `KEYS-EMPTY`, `KEYS-DIFFER` and
+  `KEYS-NONE-EMITTED`. The denominator for agreement is the recovered roles.
 * **Edges**: `EDGE-AGREE`, `EDGE-ACCEPTABLE`, `EDGE-ENDPOINTS-WRONG`,
   `EDGE-MISSING`, `EDGE-EXTRA`, `EDGE-UNPRODUCIBLE`.
 
@@ -117,5 +124,7 @@ ftmap etalon docs/measurements/etalon --out work
 ```
 
 A single `.etalon.yaml` may be given instead of a directory; `--json` prints
-totals. The scorer reads a run's `summary.json` and nothing else, which is
-the artefact the pipeline asserts is value-free.
+totals. The scorer uses the workspace index to find the committed
+`summary.json` for the reference file and worksheet. Use the filtered
+per-item exports described in [REPRODUCING.md](../../../REPRODUCING.md)
+when sharing results. Keep the original workspaces private.

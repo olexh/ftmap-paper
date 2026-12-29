@@ -1,0 +1,99 @@
+{
+  "A": {
+    "decisions_for_officer": [
+      {
+        "column": "c6",
+        "decided_by": "model",
+        "entity": "c6",
+        "prop": "Person:name",
+        "verdict": "accepted"
+      },
+      {
+        "column": "c6",
+        "decided_by": "rule",
+        "entity": "c6",
+        "prop": null,
+        "verdict": "accepted"
+      }
+    ],
+    "effective_schema": "Document",
+    "final_links": [
+      {
+        "schema": "Employment",
+        "source": "c6",
+        "target": "c4"
+      },
+      {
+        "schema": "Debt",
+        "source": "c1",
+        "target": "c3"
+      }
+    ],
+    "initial_link_types": {
+      "Associate": 6
+    },
+    "officer_statement_groups": [
+      {
+        "column_id": "c6",
+        "count": 52737,
+        "decided_by": "rule",
+        "plan_entity": "c6",
+        "prop": "name",
+        "schema": "Person"
+      }
+    ],
+    "rejected_associate_links": 6,
+    "run_id": "corpus-external-20261227T185605Z-3b3adb90"
+  },
+  "D": {
+    "decisions_for_officer": [
+      {
+        "column": "c6",
+        "decided_by": "model",
+        "entity": "c6",
+        "prop": "Person:name",
+        "verdict": "accepted"
+      },
+      {
+        "column": "c6",
+        "decided_by": "rule",
+        "entity": "c6",
+        "prop": null,
+        "verdict": "accepted"
+      }
+    ],
+    "effective_schema": "Document",
+    "final_links": [],
+    "initial_link_types": {
+      "Associate": 6
+    },
+    "officer_statement_groups": [
+      {
+        "column_id": "c6",
+        "count": 52737,
+        "decided_by": "rule",
+        "plan_entity": "c6",
+        "prop": "name",
+        "schema": "Person"
+      }
+    ],
+    "rejected_associate_links": 6,
+    "run_id": "corpus-external-20261227T195516Z-c1e53859"
+  },
+  "declared_schema": "Document",
+  "initial_binding": [
+    {
+      "column": "c6",
+      "entity": "c6",
+      "prop": "Person:name"
+    }
+  ],
+  "officer_options": 38,
+  "person_name_options": [
+    "c0|Person:name",
+    "c1|Person:name",
+    "c6|Person:name"
+  ],
+  "same_initial_plan": true,
+  "source_sha256": "50562a64134ef007c959eb08a82f94f162b16d11d78c542754b4ff2005f360d2"
+}

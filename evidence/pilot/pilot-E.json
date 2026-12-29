@@ -1,0 +1,190 @@
+{
+  "arm": "E",
+  "run_id": "inputs-20261227T190120Z-d025ab8f",
+  "started_utc": "2026-12-27T19:01:19.301147+00:00",
+  "reference_frozen": "2026-12-27T19:00:16.544176+00:00",
+  "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+  "model_calls": 0,
+  "failed_sources": 0,
+  "declined": 2,
+  "tables": {
+    "inputs/culture_accessibility.xlsx#Аркуш1": {
+      "n": {
+        "columns": 2,
+        "other_columns": 2,
+        "roles": 1,
+        "relations": 0
+      },
+      "failed": false,
+      "header_alignment": true,
+      "records": 10,
+      "correct": 0,
+      "bound": 0,
+      "stretched": 1,
+      "roles": 0,
+      "extra_roles": 1,
+      "keys": 0,
+      "relations": 0,
+      "extra_relations": 0,
+      "subject": false,
+      "items": {
+        "c0": "AGREE",
+        "c1": "MISSED",
+        "c2": "MISSED",
+        "c3": "STRETCHED"
+      },
+      "subject_verdict": "SUBJECT-WRONG",
+      "entity_verdicts": [
+        [
+          "facility",
+          "ENTITY-MISSING",
+          null
+        ],
+        [
+          null,
+          "ENTITY-EXTRA",
+          null
+        ]
+      ],
+      "edge_verdicts": []
+    },
+    "inputs/dnipro_preschools.csv": {
+      "n": {
+        "columns": 8,
+        "other_columns": 0,
+        "roles": 3,
+        "relations": 1
+      },
+      "failed": false,
+      "header_alignment": true,
+      "records": 175,
+      "correct": 2,
+      "bound": 4,
+      "stretched": 0,
+      "roles": 0,
+      "extra_roles": 1,
+      "keys": 0,
+      "relations": 0,
+      "extra_relations": 0,
+      "subject": false,
+      "items": {
+        "c0": "MISSED",
+        "c1": "MISSED",
+        "c2": "PIPELINE-WRONG",
+        "c3": "PIPELINE-WRONG",
+        "c4": "AGREE",
+        "c5": "AGREE",
+        "c6": "MISSED",
+        "c7": "MISSED"
+      },
+      "subject_verdict": "SUBJECT-WRONG",
+      "entity_verdicts": [
+        [
+          "preschool",
+          "ENTITY-MISSING",
+          null
+        ],
+        [
+          "address",
+          "ENTITY-MISSING",
+          null
+        ],
+        [
+          "holder",
+          "ENTITY-MISSING",
+          null
+        ],
+        [
+          null,
+          "ENTITY-EXTRA",
+          null
+        ]
+      ],
+      "edge_verdicts": [
+        [
+          "located_at",
+          "EDGE-MISSING"
+        ]
+      ]
+    },
+    "inputs/odesa_libraries.csv": {
+      "n": {
+        "columns": 14,
+        "other_columns": 9,
+        "roles": 3,
+        "relations": 1
+      },
+      "failed": false,
+      "header_alignment": true,
+      "records": 671,
+      "correct": 2,
+      "bound": 8,
+      "stretched": 2,
+      "roles": 1,
+      "extra_roles": 1,
+      "keys": 0,
+      "relations": 0,
+      "extra_relations": 1,
+      "subject": false,
+      "items": {
+        "c0": "STRETCHED",
+        "c1": "PIPELINE-WRONG",
+        "c2": "PIPELINE-WRONG",
+        "c3": "MISSED",
+        "c4": "MISSED",
+        "c5": "PIPELINE-WRONG",
+        "c6": "PIPELINE-WRONG",
+        "c7": "MISSED",
+        "c8": "AGREE",
+        "c9": "MISSED",
+        "c10": "STRETCHED",
+        "c11": "MISSED",
+        "c12": "AGREE",
+        "c13": "PIPELINE-WRONG",
+        "c14": "MISSED",
+        "c15": "PIPELINE-WRONG",
+        "c16": "AGREE",
+        "c17": "AGREE",
+        "c18": "AGREE",
+        "c19": "AGREE",
+        "c20": "AGREE",
+        "c21": "AGREE",
+        "c22": "AGREE"
+      },
+      "subject_verdict": "SUBJECT-WRONG",
+      "entity_verdicts": [
+        [
+          "library",
+          "ENTITY-MISSING",
+          null
+        ],
+        [
+          "founder",
+          "ENTITY-MISSING",
+          null
+        ],
+        [
+          "address",
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ],
+        [
+          null,
+          "ENTITY-EXTRA",
+          null
+        ]
+      ],
+      "edge_verdicts": [
+        [
+          "located_at",
+          "EDGE-MISSING"
+        ],
+        [
+          null,
+          "EDGE-EXTRA"
+        ]
+      ]
+    }
+  },
+  "human_review": false
+}

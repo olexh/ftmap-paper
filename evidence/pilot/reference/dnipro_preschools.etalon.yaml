@@ -1,0 +1,86 @@
+etalon: 2
+source:
+  path: inputs/dnipro_preschools.csv
+  sha256: 02f200ed758e2f5767f5f8ace6e5aae2b4b95b7d49055fed998c82b0dce67423
+  sheet: ''
+subject:
+  answer: Organization
+  accept:
+  - PublicBody
+  - LegalEntity
+  why: Each record describes one municipal institution, not a natural person.
+entities:
+- key: preschool
+  schema: Organization
+  keys:
+  - c0
+  why: A full institutional title distinguishes each entry.
+  instances: 175
+  accept:
+  - PublicBody
+- key: address
+  schema: Address
+  keys:
+  - c1
+  - c2
+  why: Street and building distinguish addresses within this city. A missing building number leaves one
+    key partial.
+  instances: 175
+- key: holder
+  schema: PublicBody
+  keys:
+  - c6
+  why: One municipal department is named throughout. The field alone does not establish company ownership.
+  instances: 1
+  accept:
+  - Organization
+  scope: table
+edges:
+- key: located_at
+  source: preschool
+  target: address
+  kind: property
+  prop: Organization:addressEntity
+  why: The source supplies components of a structured address of the institution.
+columns:
+- id: c0
+  header: Name
+  role: key+property
+  answer: Organization:name
+  why: The complete institutional name.
+- id: c1
+  header: Street
+  role: key+property
+  answer: Address:street
+  why: Street within a single municipal directory.
+- id: c2
+  header: Building_number
+  role: key+property
+  answer: Address:street2
+  why: Building number complements the street line.
+- id: c3
+  header: Post_code
+  role: property
+  answer: Address:postalCode
+  why: Postal code, even where a leading zero may be absent.
+- id: c4
+  header: E-mail
+  role: property
+  answer: Organization:email
+  why: Institutional email address.
+- id: c5
+  header: Phone_number
+  role: property
+  answer: Organization:phone
+  why: Telephone contact, with some short or missing entries.
+- id: c6
+  header: Holder
+  role: property
+  answer: PublicBody:name
+  why: The municipal department is a separate public body, not the preschool.
+- id: c7
+  header: URL
+  role: property
+  answer: Organization:website
+  why: Website field despite missing or malformed values in part of the file.
+notes: Provisional AI-assisted reference. Not independently human-annotated.

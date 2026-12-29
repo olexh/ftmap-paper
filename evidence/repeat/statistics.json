@@ -1,0 +1,1311 @@
+{
+  "arms": {
+    "A": {
+      "among_bound": {
+        "n": 174,
+        "wilson_95": [
+          0.8424147134345383,
+          0.9335573288277577
+        ],
+        "x": 156
+      },
+      "columns": {
+        "n": 215,
+        "wilson_95": [
+          0.662369340160799,
+          0.7808739123870473
+        ],
+        "x": 156
+      },
+      "counts": {
+        "among_bound": 156,
+        "bound": 174,
+        "extra_relations": 1,
+        "extra_roles": 13,
+        "extra_sibling_claims": 0,
+        "keys": 44,
+        "keys_differ": 12,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 56,
+        "nonproperty": 122,
+        "other_assigned": 11,
+        "other_wrong": 10,
+        "wrong_endpoints": 0
+      },
+      "failed": [],
+      "keys": {
+        "n": 56,
+        "wilson_95": [
+          0.6618053643659488,
+          0.8729409575090435
+        ],
+        "x": 44
+      },
+      "other_assigned": {
+        "n": 122,
+        "wilson_95": [
+          0.05109254384260639,
+          0.15425678270576482
+        ],
+        "x": 11
+      },
+      "other_wrong": {
+        "n": 122,
+        "wilson_95": [
+          0.045130842790386066,
+          0.14432547028895257
+        ],
+        "x": 10
+      },
+      "relations": {
+        "n": 41,
+        "wilson_95": [
+          0.5806646689292336,
+          0.8430503595218832
+        ],
+        "x": 30
+      },
+      "retrieval": {
+        "added_after_choice": 22,
+        "offered_correct": 145,
+        "offered_lost": 26,
+        "reachable_correct": 3,
+        "reachable_lost": 19,
+        "removed_or_replaced": 12,
+        "unreachable_correct": 8,
+        "unreachable_lost": 14
+      },
+      "roles": {
+        "n": 62,
+        "wilson_95": [
+          0.8045118138769257,
+          0.9548881279768061
+        ],
+        "x": 56
+      },
+      "schemas": {
+        "n": 19,
+        "wilson_95": [
+          0.5666572155618583,
+          0.9149232336708375
+        ],
+        "x": 15
+      }
+    },
+    "B": {
+      "among_bound": {
+        "n": 156,
+        "wilson_95": [
+          0.8176065248011265,
+          0.9206249757782646
+        ],
+        "x": 137
+      },
+      "columns": {
+        "n": 215,
+        "wilson_95": [
+          0.5710533628115575,
+          0.698548203171153
+        ],
+        "x": 137
+      },
+      "counts": {
+        "among_bound": 137,
+        "bound": 156,
+        "extra_relations": 3,
+        "extra_roles": 14,
+        "extra_sibling_claims": 1,
+        "keys": 31,
+        "keys_differ": 17,
+        "keys_empty": 2,
+        "keys_not_emitted": 0,
+        "matched": 50,
+        "nonproperty": 122,
+        "other_assigned": 15,
+        "other_wrong": 14,
+        "wrong_endpoints": 1
+      },
+      "failed": [
+        "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ"
+      ],
+      "keys": {
+        "n": 50,
+        "wilson_95": [
+          0.4815044693099298,
+          0.7413721068980641
+        ],
+        "x": 31
+      },
+      "other_assigned": {
+        "n": 122,
+        "wilson_95": [
+          0.07594373143728067,
+          0.1929776489872208
+        ],
+        "x": 15
+      },
+      "other_wrong": {
+        "n": 122,
+        "wilson_95": [
+          0.06959916256998352,
+          0.1834292043854854
+        ],
+        "x": 14
+      },
+      "relations": {
+        "n": 41,
+        "wilson_95": [
+          0.32056233976336046,
+          0.6125352873233052
+        ],
+        "x": 19
+      },
+      "retrieval": {
+        "added_after_choice": 12,
+        "failed_lost": 23,
+        "offered_correct": 128,
+        "offered_lost": 26,
+        "reachable_correct": 2,
+        "reachable_lost": 21,
+        "removed_or_replaced": 11,
+        "unreachable_correct": 7,
+        "unreachable_lost": 8
+      },
+      "roles": {
+        "n": 62,
+        "wilson_95": [
+          0.6914820382117386,
+          0.8856619175970974
+        ],
+        "x": 50
+      },
+      "schemas": {
+        "n": 19,
+        "wilson_95": [
+          0.6243452472967093,
+          0.9447952836146585
+        ],
+        "x": 16
+      }
+    },
+    "C": {
+      "among_bound": {
+        "n": 163,
+        "wilson_95": [
+          0.7765416171916477,
+          0.8887606451153045
+        ],
+        "x": 137
+      },
+      "columns": {
+        "n": 215,
+        "wilson_95": [
+          0.5710533628115575,
+          0.698548203171153
+        ],
+        "x": 137
+      },
+      "counts": {
+        "among_bound": 137,
+        "bound": 163,
+        "extra_relations": 0,
+        "extra_roles": 9,
+        "extra_sibling_claims": 1,
+        "keys": 39,
+        "keys_differ": 10,
+        "keys_empty": 0,
+        "keys_not_emitted": 0,
+        "matched": 49,
+        "nonproperty": 122,
+        "other_assigned": 9,
+        "other_wrong": 8,
+        "wrong_endpoints": 1
+      },
+      "failed": [],
+      "keys": {
+        "n": 49,
+        "wilson_95": [
+          0.6636299908048744,
+          0.8851815039421786
+        ],
+        "x": 39
+      },
+      "other_assigned": {
+        "n": 122,
+        "wilson_95": [
+          0.039293805533232,
+          0.13426949407707403
+        ],
+        "x": 9
+      },
+      "other_wrong": {
+        "n": 122,
+        "wilson_95": [
+          0.03359886877221732,
+          0.12407141736905616
+        ],
+        "x": 8
+      },
+      "relations": {
+        "n": 41,
+        "wilson_95": [
+          0.4336710313403013,
+          0.7224345054574786
+        ],
+        "x": 24
+      },
+      "retrieval": {
+        "added_after_choice": 39,
+        "offered_correct": 105,
+        "offered_lost": 22,
+        "reachable_correct": 24,
+        "reachable_lost": 42,
+        "removed_or_replaced": 9,
+        "unreachable_correct": 8,
+        "unreachable_lost": 14
+      },
+      "roles": {
+        "n": 62,
+        "wilson_95": [
+          0.6736078510298068,
+          0.8731601071048801
+        ],
+        "x": 49
+      },
+      "schemas": {
+        "n": 19,
+        "wilson_95": [
+          0.5666572155618583,
+          0.9149232336708375
+        ],
+        "x": 15
+      }
+    },
+    "D": {
+      "among_bound": {
+        "n": 164,
+        "wilson_95": [
+          0.750879573769226,
+          0.8687527907891857
+        ],
+        "x": 134
+      },
+      "columns": {
+        "n": 215,
+        "wilson_95": [
+          0.5568550859358037,
+          0.6853293716418856
+        ],
+        "x": 134
+      },
+      "counts": {
+        "among_bound": 134,
+        "bound": 164,
+        "extra_relations": 0,
+        "extra_roles": 12,
+        "extra_sibling_claims": 0,
+        "keys": 38,
+        "keys_differ": 12,
+        "keys_empty": 2,
+        "keys_not_emitted": 0,
+        "matched": 52,
+        "nonproperty": 122,
+        "other_assigned": 15,
+        "other_wrong": 14,
+        "wrong_endpoints": 0
+      },
+      "failed": [],
+      "keys": {
+        "n": 52,
+        "wilson_95": [
+          0.5974778016637287,
+          0.8323103970483349
+        ],
+        "x": 38
+      },
+      "other_assigned": {
+        "n": 122,
+        "wilson_95": [
+          0.07594373143728067,
+          0.1929776489872208
+        ],
+        "x": 15
+      },
+      "other_wrong": {
+        "n": 122,
+        "wilson_95": [
+          0.06959916256998352,
+          0.1834292043854854
+        ],
+        "x": 14
+      },
+      "relations": {
+        "n": 41,
+        "wilson_95": [
+          0.053233364685777176,
+          0.25544211520976884
+        ],
+        "x": 5
+      },
+      "retrieval": {
+        "offered_correct": 134,
+        "offered_lost": 37,
+        "reachable_lost": 22,
+        "removed_or_replaced": 12,
+        "unreachable_lost": 22
+      },
+      "roles": {
+        "n": 62,
+        "wilson_95": [
+          0.7279366398602256,
+          0.9099593112969091
+        ],
+        "x": 52
+      },
+      "schemas": {
+        "n": 19,
+        "wilson_95": [
+          0.5120844910218489,
+          0.8819358765321748
+        ],
+        "x": 14
+      }
+    },
+    "E": {
+      "among_bound": {
+        "n": 134,
+        "wilson_95": [
+          0.5349525371679076,
+          0.6971982270054897
+        ],
+        "x": 83
+      },
+      "columns": {
+        "n": 215,
+        "wilson_95": [
+          0.3235141460050039,
+          0.4525794686873212
+        ],
+        "x": 83
+      },
+      "counts": {
+        "among_bound": 83,
+        "bound": 134,
+        "extra_relations": 1,
+        "extra_roles": 6,
+        "extra_sibling_claims": 1,
+        "keys": 13,
+        "keys_differ": 10,
+        "keys_empty": 1,
+        "keys_not_emitted": 0,
+        "matched": 24,
+        "nonproperty": 122,
+        "other_assigned": 19,
+        "other_wrong": 19,
+        "wrong_endpoints": 1
+      },
+      "failed": [],
+      "keys": {
+        "n": 24,
+        "wilson_95": [
+          0.3507486535891948,
+          0.72108666268789
+        ],
+        "x": 13
+      },
+      "other_assigned": {
+        "n": 122,
+        "wilson_95": [
+          0.10202734884743364,
+          0.2304660854531982
+        ],
+        "x": 19
+      },
+      "other_wrong": {
+        "n": 122,
+        "wilson_95": [
+          0.10202734884743364,
+          0.2304660854531982
+        ],
+        "x": 19
+      },
+      "relations": {
+        "n": 41,
+        "wilson_95": [
+          0.03859708489808934,
+          0.22547681305523387
+        ],
+        "x": 4
+      },
+      "retrieval": {
+        "added_after_choice": 25,
+        "offered_correct": 62,
+        "offered_lost": 25,
+        "reachable_lost": 8,
+        "removed_or_replaced": 7,
+        "unreachable_correct": 21,
+        "unreachable_lost": 99
+      },
+      "roles": {
+        "n": 62,
+        "wilson_95": [
+          0.27584645167113864,
+          0.5115215646098165
+        ],
+        "x": 24
+      },
+      "schemas": {
+        "n": 19,
+        "wilson_95": [
+          0.2732980516117956,
+          0.6829219075488682
+        ],
+        "x": 9
+      }
+    },
+    "F": {
+      "among_bound": {
+        "n": 108,
+        "wilson_95": [
+          0.7834258825797703,
+          0.9139899131588275
+        ],
+        "x": 93
+      },
+      "columns": {
+        "n": 215,
+        "wilson_95": [
+          0.3680916687188835,
+          0.49939230732351286
+        ],
+        "x": 93
+      },
+      "counts": {
+        "among_bound": 93,
+        "bound": 108,
+        "extra_relations": 1,
+        "extra_roles": 10,
+        "extra_sibling_claims": 0,
+        "keys": 38,
+        "keys_differ": 10,
+        "keys_empty": 1,
+        "keys_not_emitted": 0,
+        "matched": 49,
+        "nonproperty": 122,
+        "other_assigned": 15,
+        "other_wrong": 15,
+        "wrong_endpoints": 0
+      },
+      "failed": [],
+      "keys": {
+        "n": 49,
+        "wilson_95": [
+          0.6412121276403999,
+          0.869750298503408
+        ],
+        "x": 38
+      },
+      "other_assigned": {
+        "n": 122,
+        "wilson_95": [
+          0.07594373143728067,
+          0.1929776489872208
+        ],
+        "x": 15
+      },
+      "other_wrong": {
+        "n": 122,
+        "wilson_95": [
+          0.07594373143728067,
+          0.1929776489872208
+        ],
+        "x": 15
+      },
+      "relations": {
+        "n": 41,
+        "wilson_95": [
+          0.4336710313403013,
+          0.7224345054574786
+        ],
+        "x": 24
+      },
+      "retrieval": {
+        "added_after_choice": 58,
+        "offered_correct": 81,
+        "offered_lost": 90,
+        "reachable_correct": 3,
+        "reachable_lost": 19,
+        "removed_or_replaced": 17,
+        "unreachable_correct": 9,
+        "unreachable_lost": 13
+      },
+      "roles": {
+        "n": 62,
+        "wilson_95": [
+          0.6736078510298068,
+          0.8731601071048801
+        ],
+        "x": 49
+      },
+      "schemas": {
+        "n": 19,
+        "wilson_95": [
+          0.5120844910218489,
+          0.8819358765321748
+        ],
+        "x": 14
+      }
+    },
+    "G": {
+      "among_bound": {
+        "n": 158,
+        "wilson_95": [
+          0.5813022533705542,
+          0.7276420700700515
+        ],
+        "x": 104
+      },
+      "columns": {
+        "n": 215,
+        "wilson_95": [
+          0.4177961613318189,
+          0.5502172121956559
+        ],
+        "x": 104
+      },
+      "counts": {
+        "among_bound": 104,
+        "bound": 158,
+        "extra_relations": 1,
+        "extra_roles": 6,
+        "extra_sibling_claims": 2,
+        "keys": 20,
+        "keys_differ": 8,
+        "keys_empty": 2,
+        "keys_not_emitted": 0,
+        "matched": 30,
+        "nonproperty": 122,
+        "other_assigned": 17,
+        "other_wrong": 17,
+        "wrong_endpoints": 1
+      },
+      "failed": [],
+      "keys": {
+        "n": 30,
+        "wilson_95": [
+          0.4878005164454384,
+          0.8076950191632386
+        ],
+        "x": 20
+      },
+      "other_assigned": {
+        "n": 122,
+        "wilson_95": [
+          0.08885464521670264,
+          0.211852762145864
+        ],
+        "x": 17
+      },
+      "other_wrong": {
+        "n": 122,
+        "wilson_95": [
+          0.08885464521670264,
+          0.211852762145864
+        ],
+        "x": 17
+      },
+      "relations": {
+        "n": 41,
+        "wilson_95": [
+          0.10234437385158025,
+          0.3401358518706343
+        ],
+        "x": 8
+      },
+      "retrieval": {
+        "added_after_choice": 27,
+        "offered_correct": 77,
+        "offered_lost": 10,
+        "reachable_lost": 8,
+        "removed_or_replaced": 8,
+        "unreachable_correct": 27,
+        "unreachable_lost": 93
+      },
+      "roles": {
+        "n": 62,
+        "wilson_95": [
+          0.36409859838245745,
+          0.6055254039433933
+        ],
+        "x": 30
+      },
+      "schemas": {
+        "n": 19,
+        "wilson_95": [
+          0.2732980516117956,
+          0.6829219075488682
+        ],
+        "x": 9
+      }
+    }
+  },
+  "common_AB": {
+    "arms": {
+      "A": {
+        "among_bound": {
+          "n": 156,
+          "wilson_95": [
+            0.824988355086836,
+            0.9257555438074601
+          ],
+          "x": 138
+        },
+        "columns": {
+          "n": 192,
+          "wilson_95": [
+            0.6513435611045405,
+            0.7775748124912546
+          ],
+          "x": 138
+        },
+        "counts": {
+          "among_bound": 138,
+          "bound": 156,
+          "extra_relations": 1,
+          "extra_roles": 13,
+          "extra_sibling_claims": 0,
+          "keys": 40,
+          "keys_differ": 11,
+          "keys_empty": 0,
+          "keys_not_emitted": 0,
+          "matched": 51,
+          "nonproperty": 102,
+          "other_assigned": 11,
+          "other_wrong": 10,
+          "wrong_endpoints": 0
+        },
+        "failed": [],
+        "keys": {
+          "n": 51,
+          "wilson_95": [
+            0.6537364041400255,
+            0.8750606159176724
+          ],
+          "x": 40
+        },
+        "other_assigned": {
+          "n": 102,
+          "wilson_95": [
+            0.061293197233020486,
+            0.18285932209753886
+          ],
+          "x": 11
+        },
+        "other_wrong": {
+          "n": 102,
+          "wilson_95": [
+            0.05412802052496393,
+            0.17112831178885937
+          ],
+          "x": 10
+        },
+        "relations": {
+          "n": 37,
+          "wilson_95": [
+            0.5421686408886435,
+            0.8251052135016799
+          ],
+          "x": 26
+        },
+        "retrieval": {
+          "added_after_choice": 22,
+          "offered_correct": 127,
+          "offered_lost": 24,
+          "reachable_correct": 3,
+          "reachable_lost": 16,
+          "removed_or_replaced": 10,
+          "unreachable_correct": 8,
+          "unreachable_lost": 14
+        },
+        "roles": {
+          "n": 57,
+          "wilson_95": [
+            0.7887718941661297,
+            0.9508553414762553
+          ],
+          "x": 51
+        },
+        "schemas": {
+          "n": 18,
+          "wilson_95": [
+            0.5478541568378739,
+            0.9099907189139831
+          ],
+          "x": 14
+        }
+      },
+      "B": {
+        "among_bound": {
+          "n": 156,
+          "wilson_95": [
+            0.8176065248011265,
+            0.9206249757782646
+          ],
+          "x": 137
+        },
+        "columns": {
+          "n": 192,
+          "wilson_95": [
+            0.6458953147975586,
+            0.7728107165697651
+          ],
+          "x": 137
+        },
+        "counts": {
+          "among_bound": 137,
+          "bound": 156,
+          "extra_relations": 3,
+          "extra_roles": 14,
+          "extra_sibling_claims": 1,
+          "keys": 31,
+          "keys_differ": 17,
+          "keys_empty": 2,
+          "keys_not_emitted": 0,
+          "matched": 50,
+          "nonproperty": 102,
+          "other_assigned": 15,
+          "other_wrong": 14,
+          "wrong_endpoints": 1
+        },
+        "failed": [],
+        "keys": {
+          "n": 50,
+          "wilson_95": [
+            0.4815044693099298,
+            0.7413721068980641
+          ],
+          "x": 31
+        },
+        "other_assigned": {
+          "n": 102,
+          "wilson_95": [
+            0.0911911461088684,
+            0.228546121288635
+          ],
+          "x": 15
+        },
+        "other_wrong": {
+          "n": 102,
+          "wilson_95": [
+            0.08355366620734478,
+            0.21728741417342262
+          ],
+          "x": 14
+        },
+        "relations": {
+          "n": 37,
+          "wilson_95": [
+            0.358948966656188,
+            0.6655359569698336
+          ],
+          "x": 19
+        },
+        "retrieval": {
+          "added_after_choice": 12,
+          "offered_correct": 128,
+          "offered_lost": 26,
+          "reachable_correct": 2,
+          "reachable_lost": 21,
+          "removed_or_replaced": 11,
+          "unreachable_correct": 7,
+          "unreachable_lost": 8
+        },
+        "roles": {
+          "n": 57,
+          "wilson_95": [
+            0.7675355156482598,
+            0.9392193984100191
+          ],
+          "x": 50
+        },
+        "schemas": {
+          "n": 18,
+          "wilson_95": [
+            0.672002348698212,
+            0.9689804773543876
+          ],
+          "x": 16
+        }
+      }
+    },
+    "cells": {
+      "columns": {
+        "A_only": 12,
+        "both": 126,
+        "n": 192,
+        "neither": 43,
+        "other_only": 11,
+        "sources_won_tied_lost": [
+          6,
+          6,
+          6
+        ]
+      },
+      "relations": {
+        "A_only": 8,
+        "both": 18,
+        "n": 37,
+        "neither": 10,
+        "other_only": 1,
+        "sources_won_tied_lost": [
+          5,
+          12,
+          1
+        ]
+      },
+      "roles": {
+        "A_only": 3,
+        "both": 48,
+        "n": 57,
+        "neither": 4,
+        "other_only": 2,
+        "sources_won_tied_lost": [
+          2,
+          14,
+          2
+        ]
+      }
+    },
+    "excluded": [
+      "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ"
+    ],
+    "sources": 18
+  },
+  "conditional_coverage": {
+    "both": {
+      "covered": {
+        "A": 75,
+        "E": 62,
+        "F": 41,
+        "G": 77
+      },
+      "n": 87
+    },
+    "heuristic_only": {
+      "covered": {
+        "A": 0,
+        "E": 0,
+        "F": 0,
+        "G": 0
+      },
+      "n": 0
+    },
+    "model_only": {
+      "covered": {
+        "A": 70,
+        "E": 13,
+        "F": 40,
+        "G": 19
+      },
+      "n": 84
+    },
+    "neither": {
+      "covered": {
+        "A": 11,
+        "E": 8,
+        "F": 12,
+        "G": 8
+      },
+      "n": 44
+    }
+  },
+  "paired": {
+    "A-B/columns": {
+      "A_only": 30,
+      "both": 126,
+      "difference_pp": 8.837209302325581,
+      "files": 16,
+      "n": 215,
+      "neither": 48,
+      "other_only": 11,
+      "p_file": 0.5537109375,
+      "p_file_holm18": 1.0,
+      "p_item": 0.00432400493446039,
+      "p_item_holm18": 0.030268034541222733,
+      "p_source": 0.5,
+      "p_source_holm18": 1.0,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        7,
+        6,
+        6
+      ]
+    },
+    "A-B/relations": {
+      "A_only": 12,
+      "both": 18,
+      "difference_pp": 26.829268292682926,
+      "files": 16,
+      "n": 41,
+      "neither": 10,
+      "other_only": 1,
+      "p_file": 0.09375,
+      "p_file_holm18": 0.65625,
+      "p_item": 0.00341796875,
+      "p_item_holm18": 0.02734375,
+      "p_source": 0.09375,
+      "p_source_holm18": 0.5,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        6,
+        12,
+        1
+      ]
+    },
+    "A-B/roles": {
+      "A_only": 8,
+      "both": 48,
+      "difference_pp": 9.67741935483871,
+      "files": 16,
+      "n": 62,
+      "neither": 4,
+      "other_only": 2,
+      "p_file": 0.5,
+      "p_file_holm18": 1.0,
+      "p_item": 0.109375,
+      "p_item_holm18": 0.21875,
+      "p_source": 0.5,
+      "p_source_holm18": 1.0,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        3,
+        14,
+        2
+      ]
+    },
+    "A-C/columns": {
+      "A_only": 23,
+      "both": 133,
+      "difference_pp": 8.837209302325581,
+      "files": 16,
+      "n": 215,
+      "neither": 55,
+      "other_only": 4,
+      "p_file": 0.01171875,
+      "p_file_holm18": 0.1171875,
+      "p_item": 0.000310748815536499,
+      "p_item_holm18": 0.002796739339828491,
+      "p_source": 0.01171875,
+      "p_source_holm18": 0.1171875,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        9,
+        9,
+        1
+      ]
+    },
+    "A-C/relations": {
+      "A_only": 6,
+      "both": 24,
+      "difference_pp": 14.634146341463415,
+      "files": 16,
+      "n": 41,
+      "neither": 11,
+      "other_only": 0,
+      "p_file": 0.0625,
+      "p_file_holm18": 0.5,
+      "p_item": 0.03125,
+      "p_item_holm18": 0.1875,
+      "p_source": 0.0625,
+      "p_source_holm18": 0.5,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        5,
+        14,
+        0
+      ]
+    },
+    "A-C/roles": {
+      "A_only": 8,
+      "both": 48,
+      "difference_pp": 11.290322580645162,
+      "files": 16,
+      "n": 62,
+      "neither": 5,
+      "other_only": 1,
+      "p_file": 0.125,
+      "p_file_holm18": 0.65625,
+      "p_item": 0.0390625,
+      "p_item_holm18": 0.1875,
+      "p_source": 0.125,
+      "p_source_holm18": 0.5,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        4,
+        15,
+        0
+      ]
+    },
+    "A-D/columns": {
+      "A_only": 23,
+      "both": 133,
+      "difference_pp": 10.232558139534884,
+      "files": 16,
+      "n": 215,
+      "neither": 58,
+      "other_only": 1,
+      "p_file": 0.0234375,
+      "p_file_holm18": 0.2109375,
+      "p_item": 2.9802322387695312e-06,
+      "p_item_holm18": 2.9802322387695312e-05,
+      "p_source": 0.013671875,
+      "p_source_holm18": 0.123046875,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        9,
+        9,
+        1
+      ]
+    },
+    "A-D/relations": {
+      "A_only": 25,
+      "both": 5,
+      "difference_pp": 60.97560975609756,
+      "files": 16,
+      "n": 41,
+      "neither": 11,
+      "other_only": 0,
+      "p_file": 0.001953125,
+      "p_file_holm18": 0.021484375,
+      "p_item": 5.960464477539063e-08,
+      "p_item_holm18": 7.748603820800781e-07,
+      "p_source": 0.0009765625,
+      "p_source_holm18": 0.0107421875,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        11,
+        8,
+        0
+      ]
+    },
+    "A-D/roles": {
+      "A_only": 4,
+      "both": 52,
+      "difference_pp": 6.451612903225806,
+      "files": 16,
+      "n": 62,
+      "neither": 6,
+      "other_only": 0,
+      "p_file": 0.5,
+      "p_file_holm18": 1.0,
+      "p_item": 0.125,
+      "p_item_holm18": 0.21875,
+      "p_source": 0.5,
+      "p_source_holm18": 1.0,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        2,
+        17,
+        0
+      ]
+    },
+    "A-E/columns": {
+      "A_only": 78,
+      "both": 78,
+      "difference_pp": 33.95348837209303,
+      "files": 16,
+      "n": 215,
+      "neither": 54,
+      "other_only": 5,
+      "p_file": 6.103515625e-05,
+      "p_file_holm18": 0.0010986328125,
+      "p_item": 6.403904916571207e-18,
+      "p_item_holm18": 1.1527028849828173e-16,
+      "p_source": 1.52587890625e-05,
+      "p_source_holm18": 0.000274658203125,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        17,
+        2,
+        0
+      ]
+    },
+    "A-E/relations": {
+      "A_only": 26,
+      "both": 4,
+      "difference_pp": 63.41463414634146,
+      "files": 16,
+      "n": 41,
+      "neither": 11,
+      "other_only": 0,
+      "p_file": 0.0009765625,
+      "p_file_holm18": 0.0126953125,
+      "p_item": 2.9802322387695312e-08,
+      "p_item_holm18": 4.172325134277344e-07,
+      "p_source": 0.000244140625,
+      "p_source_holm18": 0.003173828125,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        13,
+        6,
+        0
+      ]
+    },
+    "A-E/roles": {
+      "A_only": 33,
+      "both": 23,
+      "difference_pp": 51.61290322580645,
+      "files": 16,
+      "n": 62,
+      "neither": 5,
+      "other_only": 1,
+      "p_file": 0.0001220703125,
+      "p_file_holm18": 0.0020751953125,
+      "p_item": 4.0745362639427185e-09,
+      "p_item_holm18": 6.111804395914078e-08,
+      "p_source": 3.0517578125e-05,
+      "p_source_holm18": 0.000518798828125,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        16,
+        3,
+        0
+      ]
+    },
+    "A-F/columns": {
+      "A_only": 69,
+      "both": 87,
+      "difference_pp": 29.302325581395348,
+      "files": 16,
+      "n": 215,
+      "neither": 53,
+      "other_only": 6,
+      "p_file": 0.000244140625,
+      "p_file_holm18": 0.003662109375,
+      "p_item": 1.1641661378765454e-14,
+      "p_item_holm18": 1.979082434390127e-13,
+      "p_source": 6.103515625e-05,
+      "p_source_holm18": 0.0009765625,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        16,
+        2,
+        1
+      ]
+    },
+    "A-F/relations": {
+      "A_only": 6,
+      "both": 24,
+      "difference_pp": 14.634146341463415,
+      "files": 16,
+      "n": 41,
+      "neither": 11,
+      "other_only": 0,
+      "p_file": 0.125,
+      "p_file_holm18": 0.65625,
+      "p_item": 0.03125,
+      "p_item_holm18": 0.1875,
+      "p_source": 0.0625,
+      "p_source_holm18": 0.5,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        5,
+        14,
+        0
+      ]
+    },
+    "A-F/roles": {
+      "A_only": 9,
+      "both": 47,
+      "difference_pp": 11.290322580645162,
+      "files": 16,
+      "n": 62,
+      "neither": 4,
+      "other_only": 2,
+      "p_file": 0.09375,
+      "p_file_holm18": 0.65625,
+      "p_item": 0.0654296875,
+      "p_item_holm18": 0.1962890625,
+      "p_source": 0.0625,
+      "p_source_holm18": 0.5,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        7,
+        11,
+        1
+      ]
+    },
+    "A-G/columns": {
+      "A_only": 57,
+      "both": 99,
+      "difference_pp": 24.186046511627907,
+      "files": 16,
+      "n": 215,
+      "neither": 54,
+      "other_only": 5,
+      "p_file": 0.0001220703125,
+      "p_file_holm18": 0.0020751953125,
+      "p_item": 3.0655256978706635e-12,
+      "p_item_holm18": 4.9048411165930617e-11,
+      "p_source": 6.103515625e-05,
+      "p_source_holm18": 0.0009765625,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        15,
+        4,
+        0
+      ]
+    },
+    "A-G/relations": {
+      "A_only": 22,
+      "both": 8,
+      "difference_pp": 53.65853658536585,
+      "files": 16,
+      "n": 41,
+      "neither": 11,
+      "other_only": 0,
+      "p_file": 0.0009765625,
+      "p_file_holm18": 0.0126953125,
+      "p_item": 4.76837158203125e-07,
+      "p_item_holm18": 5.245208740234375e-06,
+      "p_source": 0.00048828125,
+      "p_source_holm18": 0.005859375,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        12,
+        7,
+        0
+      ]
+    },
+    "A-G/roles": {
+      "A_only": 27,
+      "both": 29,
+      "difference_pp": 41.935483870967744,
+      "files": 16,
+      "n": 62,
+      "neither": 5,
+      "other_only": 1,
+      "p_file": 0.000244140625,
+      "p_file_holm18": 0.003662109375,
+      "p_item": 2.1606683731079102e-07,
+      "p_item_holm18": 2.592802047729492e-06,
+      "p_source": 0.0001220703125,
+      "p_source_holm18": 0.001708984375,
+      "sources": 19,
+      "sources_won_tied_lost": [
+        14,
+        5,
+        0
+      ]
+    }
+  },
+  "shared_offers_AE": {
+    "A": 75,
+    "A_only": 84,
+    "E": 62,
+    "E_only": 0,
+    "n": 87,
+    "neither": 44
+  }
+}

@@ -1,0 +1,858 @@
+{
+  "A": {
+    "accounting_valid": true,
+    "arm": "A",
+    "columns": {
+      "mapped": 185,
+      "total": 337
+    },
+    "config_sha256": "61379184bc7831143167624a6b5ed520d4bb7e49512ac562298e840e7887480a",
+    "declined": 2,
+    "entities": {
+      "Address": 591,
+      "Airplane": 872,
+      "Asset": 81,
+      "Company": 3070,
+      "Contract": 28,
+      "ContractAward": 33,
+      "CourtCase": 52819,
+      "CourtCaseParty": 56127,
+      "Debt": 51959,
+      "Directorship": 5813,
+      "Document": 76544,
+      "Documentation": 23807,
+      "Employment": 43663,
+      "Identification": 3753,
+      "LegalEntity": 85137,
+      "License": 71306,
+      "Membership": 649,
+      "Organization": 29395,
+      "Ownership": 79145,
+      "Person": 142703,
+      "Position": 496,
+      "PublicBody": 17500,
+      "RealEstate": 4170,
+      "Risk": 854,
+      "Sanction": 31,
+      "UserAccount": 40,
+      "Vessel": 31551
+    },
+    "failed": [],
+    "finished_at": "2026-12-27T19:21:21.836626+00:00",
+    "followthemoney_version": "4.10.2",
+    "ftmap_version": "0.1.0",
+    "generated": 67,
+    "hits": 0,
+    "incomplete": false,
+    "model_id": "gemma-4-26B-A4B",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "packages": {
+      "PyICU": "2.16.2",
+      "followthemoney": "4.10.2",
+      "httpx": "0.28.1",
+      "openpyxl": "3.1.5",
+      "rapidfuzz": "3.14.5",
+      "rigour": "2.3.1",
+      "xlrd": "2.0.2"
+    },
+    "prompts": {
+      "binding": "e05a72025ef6",
+      "edge": "12972ab0b5ff",
+      "structure": "4915ffeb980f"
+    },
+    "python": "3.13.2",
+    "run_id": "corpus-external-20261227T185605Z-3b3adb90",
+    "runner_sha256": "812d33a04c9efcac19b4dd46211dc54b3850f5bcf45f775fa29217af29475af7",
+    "score_sha256": "ff3a7698d8f3397e1f195007f80554458d846780be0e782030f6d0aef7353669",
+    "seconds": 1517.21,
+    "server": "9dca3f451643136f",
+    "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+    "sources_scored": 19,
+    "stages": {
+      "binding": {
+        "attempts": 25,
+        "completion_tokens": 16844,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 25,
+        "hits": 0,
+        "prompt_tokens": 156494
+      },
+      "edge": {
+        "attempts": 17,
+        "completion_tokens": 832,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 17,
+        "hits": 0,
+        "prompt_tokens": 14450
+      },
+      "other": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "repair": {
+        "attempts": 6,
+        "completion_tokens": 885,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 6,
+        "hits": 0,
+        "prompt_tokens": 3641
+      },
+      "split": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "structure": {
+        "attempts": 19,
+        "completion_tokens": 3505,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 19,
+        "hits": 0,
+        "prompt_tokens": 76110
+      }
+    },
+    "started_at": "2026-12-27T18:56:05.912210+00:00",
+    "statements": 3255511
+  },
+  "B": {
+    "accounting_valid": true,
+    "arm": "B",
+    "columns": {
+      "mapped": 171,
+      "total": 294
+    },
+    "config_sha256": "b3d6441a3f88690ff3ff514abebba39efb9239c0333aafbecab30abd5eb8b9ca",
+    "declined": 3,
+    "entities": {
+      "Address": 911,
+      "Airplane": 872,
+      "Asset": 18922,
+      "Company": 4428,
+      "Contract": 56,
+      "ContractAward": 61,
+      "CourtCase": 52994,
+      "CourtCaseParty": 23807,
+      "Debt": 51959,
+      "Directorship": 43022,
+      "Document": 23181,
+      "Employment": 44110,
+      "HyperText": 463,
+      "Identification": 2881,
+      "Image": 463,
+      "LegalEntity": 130670,
+      "License": 78243,
+      "Membership": 547,
+      "Occupancy": 463,
+      "Organization": 44911,
+      "Ownership": 42065,
+      "Person": 132539,
+      "Position": 496,
+      "PublicBody": 19451,
+      "RealEstate": 4170,
+      "Risk": 1107,
+      "Vessel": 15042
+    },
+    "failed": [
+      "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ"
+    ],
+    "finished_at": "2026-12-27T19:35:46.919771+00:00",
+    "followthemoney_version": "4.10.2",
+    "ftmap_version": "0.1.0",
+    "generated": 62,
+    "hits": 0,
+    "incomplete": true,
+    "model_id": "gemma-4-26B-A4B",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "packages": {
+      "PyICU": "2.16.2",
+      "followthemoney": "4.10.2",
+      "httpx": "0.28.1",
+      "openpyxl": "3.1.5",
+      "rapidfuzz": "3.14.5",
+      "rigour": "2.3.1",
+      "xlrd": "2.0.2"
+    },
+    "prompts": {
+      "binding": "e05a72025ef6",
+      "edge": "12972ab0b5ff",
+      "structure": "4915ffeb980f"
+    },
+    "python": "3.13.2",
+    "run_id": "corpus-external-20261227T192123Z-55d9173f",
+    "runner_sha256": "812d33a04c9efcac19b4dd46211dc54b3850f5bcf45f775fa29217af29475af7",
+    "score_sha256": "d8001975a7b21dc64f368b0b1e1633adf703068d95d20738f7ec03bf31083c5a",
+    "seconds": 864.0,
+    "server": "9dca3f451643136f",
+    "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+    "sources_scored": 18,
+    "stages": {
+      "binding": {
+        "attempts": 23,
+        "completion_tokens": 9226,
+        "discarded": 24,
+        "failures": 1,
+        "generated": 23,
+        "hits": 0,
+        "prompt_tokens": 220968
+      },
+      "edge": {
+        "attempts": 17,
+        "completion_tokens": 817,
+        "discarded": 6,
+        "failures": 0,
+        "generated": 17,
+        "hits": 0,
+        "prompt_tokens": 23319
+      },
+      "other": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "repair": {
+        "attempts": 3,
+        "completion_tokens": 392,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 3,
+        "hits": 0,
+        "prompt_tokens": 4269
+      },
+      "split": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "structure": {
+        "attempts": 19,
+        "completion_tokens": 1519,
+        "discarded": 1,
+        "failures": 0,
+        "generated": 19,
+        "hits": 0,
+        "prompt_tokens": 86424
+      }
+    },
+    "started_at": "2026-12-27T19:21:23.873995+00:00",
+    "statements": 2792890
+  },
+  "C": {
+    "accounting_valid": true,
+    "arm": "C",
+    "columns": {
+      "mapped": 172,
+      "total": 337
+    },
+    "config_sha256": "5d12eb296024ed46579d66fd0c653ca33c9fb57a9208503c1a08f5a9c29a16ba",
+    "declined": 2,
+    "entities": {
+      "Address": 454,
+      "Airplane": 872,
+      "Asset": 81,
+      "Company": 3070,
+      "Contract": 28,
+      "ContractAward": 33,
+      "CourtCase": 52819,
+      "CourtCaseParty": 32440,
+      "Directorship": 10181,
+      "Document": 77450,
+      "Documentation": 23807,
+      "Employment": 33650,
+      "Identification": 3753,
+      "LegalEntity": 85237,
+      "License": 71306,
+      "Membership": 186,
+      "Organization": 28457,
+      "Ownership": 79145,
+      "Person": 130264,
+      "Position": 496,
+      "PublicBody": 2477,
+      "RealEstate": 64,
+      "Vessel": 31747
+    },
+    "failed": [],
+    "finished_at": "2026-12-27T19:55:15.098313+00:00",
+    "followthemoney_version": "4.10.2",
+    "ftmap_version": "0.1.0",
+    "generated": 32,
+    "hits": 36,
+    "incomplete": false,
+    "model_id": "gemma-4-26B-A4B",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "packages": {
+      "PyICU": "2.16.2",
+      "followthemoney": "4.10.2",
+      "httpx": "0.28.1",
+      "openpyxl": "3.1.5",
+      "rapidfuzz": "3.14.5",
+      "rigour": "2.3.1",
+      "xlrd": "2.0.2"
+    },
+    "prompts": {
+      "binding": "e05a72025ef6",
+      "edge": "12972ab0b5ff",
+      "structure": "4915ffeb980f"
+    },
+    "python": "3.13.2",
+    "run_id": "corpus-external-20261227T194556Z-022f0557",
+    "runner_sha256": "812d33a04c9efcac19b4dd46211dc54b3850f5bcf45f775fa29217af29475af7",
+    "score_sha256": "d3526e45868d6f0f7ee486f4ba6954ef081c09fc2cb1ec3182794d60318d21bc",
+    "seconds": 559.16,
+    "server": "9dca3f451643136f",
+    "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+    "sources_scored": 19,
+    "stages": {
+      "binding": {
+        "attempts": 25,
+        "completion_tokens": 16364,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 25,
+        "hits": 0,
+        "prompt_tokens": 80549
+      },
+      "edge": {
+        "attempts": 17,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 17,
+        "prompt_tokens": 0
+      },
+      "other": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "repair": {
+        "attempts": 7,
+        "completion_tokens": 1200,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 7,
+        "hits": 0,
+        "prompt_tokens": 4462
+      },
+      "split": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "structure": {
+        "attempts": 19,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 19,
+        "prompt_tokens": 0
+      }
+    },
+    "started_at": "2026-12-27T19:45:56.670468+00:00",
+    "statements": 2583469
+  },
+  "D": {
+    "accounting_valid": true,
+    "arm": "D",
+    "columns": {
+      "mapped": 179,
+      "total": 337
+    },
+    "config_sha256": "0bc8f304c1c589899c22a877e4cd1dff1cab732966d9b006e76deea8e0b81909",
+    "declined": 2,
+    "entities": {
+      "Address": 558,
+      "Airplane": 872,
+      "Asset": 81,
+      "Company": 3070,
+      "Contract": 28,
+      "ContractAward": 33,
+      "CourtCase": 52819,
+      "CourtCaseParty": 32440,
+      "Document": 76544,
+      "Documentation": 23807,
+      "Employment": 33650,
+      "LegalEntity": 90257,
+      "License": 75059,
+      "Organization": 24274,
+      "Person": 172283,
+      "Position": 33,
+      "PublicBody": 38316,
+      "RealEstate": 5993,
+      "Risk": 854,
+      "Sanction": 31,
+      "UserAccount": 40,
+      "Vessel": 31551
+    },
+    "failed": [],
+    "finished_at": "2026-12-27T19:57:53.143610+00:00",
+    "followthemoney_version": "4.10.2",
+    "ftmap_version": "0.1.0",
+    "generated": 6,
+    "hits": 61,
+    "incomplete": false,
+    "model_id": "gemma-4-26B-A4B",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "packages": {
+      "PyICU": "2.16.2",
+      "followthemoney": "4.10.2",
+      "httpx": "0.28.1",
+      "openpyxl": "3.1.5",
+      "rapidfuzz": "3.14.5",
+      "rigour": "2.3.1",
+      "xlrd": "2.0.2"
+    },
+    "prompts": {
+      "binding": "e05a72025ef6",
+      "edge": "12972ab0b5ff",
+      "structure": "4915ffeb980f"
+    },
+    "python": "3.13.2",
+    "run_id": "corpus-external-20261227T195516Z-c1e53859",
+    "runner_sha256": "812d33a04c9efcac19b4dd46211dc54b3850f5bcf45f775fa29217af29475af7",
+    "score_sha256": "8f0ff927ef663cc1ebda31da4e4f0ef0ecd90fbd57eaea69100a2a712b3f1995",
+    "seconds": 157.12,
+    "server": "9dca3f451643136f",
+    "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+    "sources_scored": 19,
+    "stages": {
+      "binding": {
+        "attempts": 25,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 25,
+        "prompt_tokens": 0
+      },
+      "edge": {
+        "attempts": 17,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 17,
+        "prompt_tokens": 0
+      },
+      "other": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "repair": {
+        "attempts": 6,
+        "completion_tokens": 885,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 6,
+        "hits": 0,
+        "prompt_tokens": 3641
+      },
+      "split": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "structure": {
+        "attempts": 19,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 19,
+        "prompt_tokens": 0
+      }
+    },
+    "started_at": "2026-12-27T19:55:16.896453+00:00",
+    "statements": 2109527
+  },
+  "E": {
+    "accounting_valid": true,
+    "arm": "E",
+    "columns": {
+      "mapped": 153,
+      "total": 337
+    },
+    "config_sha256": "8c9e0f1220fb96a568aa694a2f3b8bee25fd8152be298fa82b220fbdcfca04a4",
+    "declined": 2,
+    "entities": {
+      "Address": 877,
+      "Airplane": 872,
+      "Article": 71306,
+      "Company": 932,
+      "Contract": 58,
+      "ContractAward": 63,
+      "Employment": 771,
+      "Identification": 3753,
+      "LegalEntity": 8248,
+      "Message": 463,
+      "Person": 108385,
+      "Table": 2890,
+      "Vessel": 31755
+    },
+    "failed": [],
+    "finished_at": "2026-12-27T18:48:46.366919+00:00",
+    "followthemoney_version": "4.10.2",
+    "ftmap_version": "0.1.0",
+    "generated": 0,
+    "hits": 0,
+    "incomplete": false,
+    "model_id": "unknown",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "packages": {
+      "PyICU": "2.16.2",
+      "followthemoney": "4.10.2",
+      "httpx": "0.28.1",
+      "openpyxl": "3.1.5",
+      "rapidfuzz": "3.14.5",
+      "rigour": "2.3.1",
+      "xlrd": "2.0.2"
+    },
+    "prompts": {
+      "binding": "e05a72025ef6",
+      "edge": "12972ab0b5ff",
+      "structure": "4915ffeb980f"
+    },
+    "python": "3.13.2",
+    "run_id": "corpus-external-20261227T184622Z-0749f527",
+    "runner_sha256": "812d33a04c9efcac19b4dd46211dc54b3850f5bcf45f775fa29217af29475af7",
+    "score_sha256": "ef14f28a63936e19d1478be173874211bfee70d58ed9ab2dc982524016dec51b",
+    "seconds": 147.12,
+    "server": "not contacted",
+    "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+    "sources_scored": 19,
+    "stages": {
+      "binding": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "edge": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "other": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "repair": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "split": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "structure": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      }
+    },
+    "started_at": "2026-12-27T18:46:22.272967+00:00",
+    "statements": 1532499
+  },
+  "F": {
+    "accounting_valid": true,
+    "arm": "F",
+    "columns": {
+      "mapped": 123,
+      "total": 337
+    },
+    "config_sha256": "aa28e6c288dc83528d04ef17b3212365c05ec381430c2e705d660338e1b7506f",
+    "declined": 2,
+    "entities": {
+      "Address": 454,
+      "Airplane": 872,
+      "Company": 3070,
+      "Contract": 28,
+      "ContractAward": 33,
+      "CourtCase": 52819,
+      "CourtCaseParty": 32440,
+      "Debt": 52737,
+      "Directorship": 5813,
+      "Document": 764,
+      "Employment": 10013,
+      "Identification": 3753,
+      "LegalEntity": 85237,
+      "Membership": 186,
+      "Occupancy": 32158,
+      "Organization": 6002,
+      "Ownership": 79145,
+      "Person": 121997,
+      "Position": 9904,
+      "PublicBody": 16679,
+      "Vessel": 31747
+    },
+    "failed": [],
+    "finished_at": "2026-12-27T19:37:42.918863+00:00",
+    "followthemoney_version": "4.10.2",
+    "ftmap_version": "0.1.0",
+    "generated": 0,
+    "hits": 36,
+    "incomplete": false,
+    "model_id": "gemma-4-26B-A4B",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "packages": {
+      "PyICU": "2.16.2",
+      "followthemoney": "4.10.2",
+      "httpx": "0.28.1",
+      "openpyxl": "3.1.5",
+      "rapidfuzz": "3.14.5",
+      "rigour": "2.3.1",
+      "xlrd": "2.0.2"
+    },
+    "prompts": {
+      "binding": "e05a72025ef6",
+      "edge": "12972ab0b5ff",
+      "structure": "4915ffeb980f"
+    },
+    "python": "3.13.2",
+    "run_id": "corpus-external-20261227T193548Z-534388c9",
+    "runner_sha256": "812d33a04c9efcac19b4dd46211dc54b3850f5bcf45f775fa29217af29475af7",
+    "score_sha256": "85ffe85e6bc56ca41968a39404c1feaaae14e8e51b84db2e673a0dca70f8efa3",
+    "seconds": 115.01,
+    "server": "9dca3f451643136f",
+    "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+    "sources_scored": 19,
+    "stages": {
+      "binding": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "edge": {
+        "attempts": 17,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 17,
+        "prompt_tokens": 0
+      },
+      "other": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "repair": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "split": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "structure": {
+        "attempts": 19,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 19,
+        "prompt_tokens": 0
+      }
+    },
+    "started_at": "2026-12-27T19:35:48.799764+00:00",
+    "statements": 2300369
+  },
+  "G": {
+    "accounting_valid": true,
+    "arm": "G",
+    "columns": {
+      "mapped": 175,
+      "total": 337
+    },
+    "config_sha256": "2c68993d49a3e084acc68e5c0aeda7bdc80c0aa10a9b5080ac7bf7f6d8a16e5c",
+    "declined": 2,
+    "entities": {
+      "Address": 875,
+      "Airplane": 872,
+      "Article": 71306,
+      "Company": 932,
+      "Contract": 58,
+      "ContractAward": 63,
+      "Employment": 771,
+      "Identification": 3753,
+      "LegalEntity": 52470,
+      "Message": 463,
+      "Ownership": 57115,
+      "Person": 124806,
+      "Table": 2890,
+      "Vessel": 31755
+    },
+    "failed": [],
+    "finished_at": "2026-12-27T19:45:54.970957+00:00",
+    "followthemoney_version": "4.10.2",
+    "ftmap_version": "0.1.0",
+    "generated": 32,
+    "hits": 0,
+    "incomplete": false,
+    "model_id": "gemma-4-26B-A4B",
+    "model_revision": "gemma-4-26b-a4b-it-ud-q4-k-xl/llamacpp-b10360-48d22e295",
+    "packages": {
+      "PyICU": "2.16.2",
+      "followthemoney": "4.10.2",
+      "httpx": "0.28.1",
+      "openpyxl": "3.1.5",
+      "rapidfuzz": "3.14.5",
+      "rigour": "2.3.1",
+      "xlrd": "2.0.2"
+    },
+    "prompts": {
+      "binding": "e05a72025ef6",
+      "edge": "12972ab0b5ff",
+      "structure": "4915ffeb980f"
+    },
+    "python": "3.13.2",
+    "run_id": "corpus-external-20261227T193744Z-bfc662de",
+    "runner_sha256": "812d33a04c9efcac19b4dd46211dc54b3850f5bcf45f775fa29217af29475af7",
+    "score_sha256": "c1be09092cf5beb3230a76a95eec65410be82dfa79bee67173f4c3ed75c1c41d",
+    "seconds": 491.31,
+    "server": "9dca3f451643136f",
+    "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+    "sources_scored": 19,
+    "stages": {
+      "binding": {
+        "attempts": 25,
+        "completion_tokens": 16276,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 25,
+        "hits": 0,
+        "prompt_tokens": 79290
+      },
+      "edge": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "other": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "repair": {
+        "attempts": 7,
+        "completion_tokens": 1139,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 7,
+        "hits": 0,
+        "prompt_tokens": 4455
+      },
+      "split": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      },
+      "structure": {
+        "attempts": 0,
+        "completion_tokens": 0,
+        "discarded": 0,
+        "failures": 0,
+        "generated": 0,
+        "hits": 0,
+        "prompt_tokens": 0
+      }
+    },
+    "started_at": "2026-12-27T19:37:44.561005+00:00",
+    "statements": 1992193
+  }
+}
