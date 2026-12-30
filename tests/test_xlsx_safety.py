@@ -1,24 +1,4 @@
-# tests/test_xlsx_safety.py
-"""Archives that are not workbooks, and the ceilings that stop them.
-
-Every corpus in this project is downloaded from an open-data portal, which
-means every workbook in it is attacker-supplied in the only sense that matters:
-nobody in this project chose its bytes. The readers in `io/tabular.py` are
-streaming, which bounds what an HONEST file costs and says nothing about a
-hostile one — a member that expands 1 000:1 is decompressed before anything can
-notice, and the process that would report it is the one being killed.
-
-So the archive is checked before it is opened as a workbook at all, against
-ceilings registered in `docs/measurements/2026-08-25-scale-ceilings.md` before
-`io/xlsx.py` existed. The fixtures below are built rather than committed: a
-2 GB expansion is not a thing to keep in git, and each is a dozen lines of
-`zipfile`.
-
-The ceilings sit an order of magnitude above the largest real workbook measured
-(ratio 12.0×, 130 MB uncompressed, 124 members), because the thing they
-separate is not size. `test_every_real_workbook_passes_the_preflight` is the
-other half of that claim.
-"""
+"""Check workbook limits before reading data and verify ordinary files still load."""
 
 import os
 import zipfile
@@ -43,13 +23,7 @@ def _archive(path, members):
 
 
 def test_a_high_ratio_member_is_refused_before_it_is_decompressed(tmp_path):
-    """The classic shape: a few kilobytes on disk, gigabytes in memory.
-
-    Refused from the CENTRAL DIRECTORY — `file_size` and `compress_size` are
-    recorded per member, so the ratio is available without decompressing a
-    byte. A check that had to read the data first would be a check that ran
-    after the damage.
-    """
+    """The ZIP directory gives both sizes before decompression."""
     # 64 MB of one repeated byte compresses to a few kilobytes.
     bomb = _archive(tmp_path / "bomb.xlsx",
                     [("xl/worksheets/sheet1.xml", b"\0" * (64 << 20))])
@@ -58,7 +32,6 @@ def test_a_high_ratio_member_is_refused_before_it_is_decompressed(tmp_path):
     with pytest.raises(HostileWorkbook) as excinfo:
         preflight(bomb)
     assert "compression ratio" in str(excinfo.value)
-    # And through the reader, which is where it actually matters.
     with pytest.raises(HostileWorkbook):
         read_source(bomb)
 
@@ -72,19 +45,9 @@ def test_too_many_members_is_refused(tmp_path):
 
 
 def test_a_declared_dtd_is_refused_rather_than_expanded(tmp_path):
-    """The billion-laughs shape, on the metadata pass.
-
-    THE FIRST VERSION OF THIS TEST ASSERTED THE WRONG THING. It claimed
-    `ElementTree` "rejects a DTD outright", and the assertion below proves it
-    does not: internal general entities expand, which is the entire mechanism.
-    Only EXTERNAL entities are refused. So the guard is a check on the bytes —
-    OOXML has no DTD, so anything carrying one is not a workbook this reader
-    should be interpreting.
-    """
+    """Reject DTDs before parsing because ElementTree expands internal entities."""
     from xml.etree import ElementTree
 
-    # The premise, asserted rather than assumed, because the guard exists only
-    # because this is true.
     assert ElementTree.fromstring(
         b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "aaa">]><x>&a;</x>'
     ).text == "aaa", "ElementTree stopped expanding internal entities"
@@ -112,12 +75,7 @@ def test_a_declared_dtd_is_refused_rather_than_expanded(tmp_path):
 
 
 def test_a_sheet_declaring_a_hostile_number_of_merges_is_refused(tmp_path):
-    """Merge ranges are metadata, and metadata is not free.
-
-    `layout` fills merged cells forward, so every range is retained and
-    applied. The largest real sheet measured declares 366; a sheet declaring a
-    million is describing something other than a table.
-    """
+    """Bound merge ranges before the layout pass expands them."""
     count = MAX_MERGES_PER_SHEET + 10
     merges = "".join(f'<mergeCell ref="A{i + 1}:B{i + 1}"/>'
                      for i in range(count))
@@ -144,12 +102,7 @@ def test_a_sheet_declaring_a_hostile_number_of_merges_is_refused(tmp_path):
 
 
 def test_a_hostile_workbook_commits_no_source_generation(tmp_path):
-    """The refusal has to arrive before anything durable exists.
-
-    A source that fails is recorded in the run report — one unreadable workbook
-    must not cost the other 359 — and what must NOT happen is a committed
-    generation for it.
-    """
+    """Record the failure without committing partial output."""
     from ftmap.config import Config
     from ftmap.pipeline import run_corpus
     from ftmap.plan.prompt import BINDING_MARKER
@@ -183,12 +136,6 @@ def test_a_hostile_workbook_commits_no_source_generation(tmp_path):
 
 
 def test_every_real_workbook_passes_the_preflight():
-    """The other half of the claim: the ceilings refuse bombs, not workbooks.
-
-    A limit that also rejects the corpus is not a limit, it is an outage. The
-    three workbooks in `corpus-external/` are the largest and the most awkward
-    available here — 67 MB uncompressed, 83 members, ratio 7.3.
-    """
     found = 0
     for dirpath, _dirs, files in os.walk(CORPUS):
         for name in files:
@@ -209,8 +156,7 @@ def test_the_tracked_fixtures_pass_the_preflight():
 
 
 def test_a_workbook_openpyxl_cannot_read_fails_without_committing(tmp_path):
-    """A well-formed archive that is not a workbook. Refused by the reader, not
-    by the preflight — the ceilings are about amplification, not correctness."""
+    """This archive passes the size checks but has no readable workbook."""
     path = _archive(tmp_path / "notxlsx.xlsx", [("hello.txt", b"not a workbook")])
     preflight(path)
     with pytest.raises(Exception):
@@ -218,8 +164,7 @@ def test_a_workbook_openpyxl_cannot_read_fails_without_committing(tmp_path):
 
 
 def test_sheet_order_and_visibility_survive_the_metadata_pass(tmp_path):
-    """`inventory` addresses a source by SHEET INDEX, and the index it means is
-    workbook order — not the order the parts happen to sit in the archive."""
+    """Inventory and row loading must use the same worksheet indices."""
     path = tmp_path / "order.xlsx"
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
@@ -231,21 +176,13 @@ def test_sheet_order_and_visibility_survive_the_metadata_pass(tmp_path):
     meta = sheet_metadata(str(path))
     assert [s["title"] for s in meta] == ["перший", "другий", "третій"]
     assert [s["hidden"] for s in meta] == [False, True, False]
-    # ...and the full reader agrees, which is what makes the two passes one
-    # answer rather than two.
     grids = read_source(str(path))
     assert [g.sheet for g in grids] == ["перший", "другий", "третій"]
     assert [g.hidden for g in grids] == [False, True, False]
 
 
 def test_a_chartsheet_does_not_shift_every_later_sheet(tmp_path):
-    """`workbook.xml` lists chartsheets; `wb.worksheets` does not.
-
-    The two were zipped together by position, so one chartsheet moved every
-    later worksheet's title, merges and hidden flag onto the wrong grid — and
-    `inventory`, which numbers sources from the first list, produced a
-    `sheet_index` past the end of the second.
-    """
+    """Chartsheets appear in workbook metadata but have no worksheet rows."""
     import openpyxl
 
     from ftmap.io.tabular import sheet_names
@@ -266,18 +203,11 @@ def test_a_chartsheet_does_not_shift_every_later_sheet(tmp_path):
     assert sheet_names(path) == ["Дані"]
     meta = sheet_metadata(path)
     assert [m["title"] for m in meta] == ["Дані"]
-    # And the worksheet keeps its OWN merge, which is what layout reads to
-    # rebuild a header that spans columns.
     assert meta[0]["merges"] == [(0, 0, 0, 1)]
 
 
 def test_the_metadata_pass_refuses_a_hostile_archive_too(tmp_path):
-    """It is the first thing to touch an untrusted file.
-
-    `inventory` calls `sheet_names` for every workbook under a corpus root
-    before any run, and the ZIP ceilings used to apply only on the read path
-    further in — so the pass that exists to be cheap was the one with no bound.
-    """
+    """Inventory reads sheet names before the full reader runs."""
     import zipfile
 
     from ftmap.io.tabular import sheet_names
@@ -293,15 +223,7 @@ def test_the_metadata_pass_refuses_a_hostile_archive_too(tmp_path):
 
 
 def test_learning_sheet_names_does_not_stream_the_sheets(monkeypatch):
-    """R19: a workbook is not fully parsed for inventory and again to run it.
-
-    `sheet_names` used to go through `sheet_metadata`, which streams every
-    `<row>` of every sheet to reach `<mergeCells>` at the end — so learning
-    four strings from the ship register cost 61 MB of XML, and execution then
-    streamed the same 61 MB again. The docstring said "without parsing a
-    single value", which was true of openpyxl's `Cell` objects and false of
-    the stream underneath them.
-    """
+    """Reading the list of sheets should require only workbook metadata."""
     from ftmap.io import xlsx
     from ftmap.io.tabular import sheet_names
 

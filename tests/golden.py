@@ -1,37 +1,9 @@
-# tests/golden.py
-"""A deterministic run over the tracked fixtures, and a snapshot of what it wrote.
+"""Compare scripted runs on five fixtures with tests/golden/corpus.json.
 
-THE ORACLE FOR EVERY LATER UNIT. Most of this remediation changes how artefacts
-are written — identity encoding, generation commits, streaming emission,
-workbook reading — and each of those is supposed to leave the OUTPUT alone. A
-per-module unit test cannot say that; it asserts the shape its own author
-thought of. This runs the whole pipeline over the five tracked fixtures with a
-scripted model and records a digest of every byte it produced, so a change that
-was meant to be invisible and was not shows up as a diff in one committed file.
-
-`tests/golden/corpus.json` is that file. Regenerate it with
+Keep public metadata and entity IDs. Hash files that can contain cell values. For an
+intentional change, review the diff after running
 
     FTMAP_GOLDEN_UPDATE=1 uv run --frozen --offline pytest tests/test_golden.py
-
-and REVIEW THE DIFF — it is the artefact, not a nuisance. A unit that changes it
-must say in its measurement note which lines moved and why. Regenerating to make
-a red test green is the one use this file cannot survive.
-
-The client is scripted rather than live for the obvious reason and one less
-obvious one: the goldens must be reproducible on a laptop with no model, or the
-oracle is only available to whoever has the weights.
-
-WHAT THE SNAPSHOT KEEPS. Value-free artefacts — `summary.json`, `run.json`, the
-mapping documents — are kept whole, because that is where a readable diff lives.
-Value-bearing ones are kept as a SHA-256 over their bytes: `profile.json` carries
-up to five real cell values per column by construction and `decisions.jsonl`
-carries the model's free-text `why`, and neither belongs in a tracked file. The
-digest still proves byte-equivalence, which is what the gate asks for.
-
-Entity ids are the exception that is kept in full. They are what U2's key
-encoding changes, they are one-way hashes of key material rather than the
-material itself, and the whole point of that unit's golden review is being able
-to see WHICH ids moved.
 """
 
 from __future__ import annotations
@@ -63,15 +35,10 @@ _FILLED = re.compile(r"filled (\d+)%")
 # `  person (Person) -> Person:name (Name)` inside a candidates line.
 _CANDIDATE = re.compile(r"^(\w+) \([^)]+\) -> ([\w:]+)")
 
-# Artefacts whose content is safe to keep in a tracked file, because the
-# boundary tests already assert they carry no cell value. Everything else is
-# digested. `run.json` is handled separately — it needs normalizing first.
+# Only these reports can be stored in full after normalization.
 _PUBLISHABLE = {"summary.json", "run.json", "workspace.json"}
 
-# Fields that differ between two identical runs and say nothing about
-# correctness. Replaced rather than dropped, so the snapshot still records that
-# the field was written at all.
-# Maps whose KEYS are the claim and whose values are digests of volatile bytes.
+# Keep the artifact names even when their digests vary between runs.
 _HASHED = ("artifacts",)
 
 _VOLATILE = ("run_id", "started_at", "finished_at", "root", "path",
@@ -79,44 +46,19 @@ _VOLATILE = ("run_id", "started_at", "finished_at", "root", "path",
              "committed_at", "created_at", "updated_at")
 
 
-# `20260824T201250779967Z-9ee16598` — the sortable stamp plus a short random
-# suffix `workspace.new_generation_id` produces. Volatile by construction, and
-# it appears in every committed path, in `summary.json`'s `mapping` field, and
-# in the manifest.
+# Generation IDs combine a timestamp with a random suffix.
 _GENERATION = re.compile(r"\d{8}T\d{12}Z-[0-9a-f]{8}")
 
 
 def _scrub(text: str, out_dir: str, run_id: str | None) -> str:
-    """Replace what is different about THIS run, and nothing else.
-
-    Substituted rather than blanked, for the same reason `_VOLATILE` keeps its
-    keys: `<out>/mappings/x.yml` and `<out>/gen/01/x.yml` are a real difference
-    that U3 is expected to produce, and a snapshot that erased the whole path
-    would call the change invisible. Only the parts that cannot be the same on
-    another machine — the workspace directory, the checkout, the run id — are
-    replaced, and each with a distinct marker so the diff still reads.
-
-    `statements.csv` carries `run_id` on every row and the absolute source path
-    on every row, so this is what makes the digest of a value-bearing artefact
-    mean "the same bytes" rather than "the same machine, twice".
-    """
+    """Mask run-specific path segments while retaining the directory layout."""
     text = text.replace(out_dir, "<out>").replace(str(REPO), "<repo>")
     text = _GENERATION.sub("<gen>", text)
     return text.replace(run_id, "<run>") if run_id else text
 
 
 class GoldenClient:
-    """First candidate, every time, and one multi-column key on purpose.
-
-    Deterministic by construction: it reads the prompt and applies a rule, so
-    two runs over the same fixtures give the same answers without a recorded
-    transcript to drift out of date.
-
-    It declares a SECOND entity keyed on TWO columns wherever the table is wide
-    enough. That is not decoration — a single-column key and a multi-column key
-    are compiled by different paths, U2 changes only the second, and a golden
-    corpus holding only single-key entities would call that change invisible.
-    """
+    """Pick the first active candidate and exercise a composite key."""
 
     def __init__(self) -> None:
         self.calls = 0
@@ -128,9 +70,7 @@ class GoldenClient:
         if EDGE_MARKER in user:
             return self._edge(user)
         if REPAIR_MARKER in user:
-            # A repair round is asked only about assignments already rejected.
-            # Answering `unmapped` accepts the rejection, which keeps the
-            # golden's second round deterministic without inventing a binding.
+            # Decline rejected bindings instead of retrying them in the scripted run.
             return {"bindings": [{"column": c, "binding": UNMAPPED,
                                   "why": "golden"}
                                  for c in _columns(user)]}
@@ -168,13 +108,7 @@ class GoldenClient:
                 })
                 column = None
         assert BINDING_MARKER in user
-        # ONE BINDING MUST LAND ON THE SECOND ENTITY, or the corpus stops
-        # covering the multi-column key it declares. `validate` now drops an
-        # entity no column is bound to — the right rule, and it took `org`
-        # with it, because a first-candidate client answers with the subject's
-        # own properties on every column. The LAST column offering an `org`
-        # candidate is moved to it: deterministic, one binding, and it leaves
-        # every other column on the first-candidate rule this client is.
+        # Keep one binding on the second entity so validation retains its composite key.
         if not any(b["binding"].startswith("org|") for b in bindings):
             for binding in reversed(bindings):
                 offered = candidates.get(binding["column"], "")
@@ -192,19 +126,7 @@ class GoldenClient:
 
 
 def _first_live_candidate(offered: str) -> str:
-    """The first candidate the ontology has not deprecated.
-
-    NOT A PREFERENCE — A DEPRECATED PROPERTY KILLS THE SOURCE. FollowTheMoney's
-    `EntityMapping.bind()` emits a `DeprecationWarning` for one, and this
-    suite promotes every warning to an error, so `execute` raised and
-    `run_corpus` recorded a source failure. Two of the five fixtures died that
-    way and the golden corpus quietly became an oracle over three: the
-    workbooks with two header rows and with a title row, which is to say the
-    two defect classes it exists to cover.
-
-    A first-candidate rule is still what the client does; this only skips the
-    candidates that cannot be answered at all.
-    """
+    """Skip deprecated properties because the suite treats warnings as errors."""
     for candidate in offered.split(";"):
         match = _CANDIDATE.match(candidate.strip())
         if match is None:
@@ -223,16 +145,7 @@ def _columns(text: str) -> list[str]:
 
 
 def _ranked_columns(structure_prompt: str) -> list[str]:
-    """Column ids, most key-like first.
-
-    `validate` drops an entity whose key columns are too sparse or too
-    repetitive to identify anything, so picking keys at random would make the
-    golden's entity set depend on which fixture happened to have a good column
-    in position 0. Ranking by distinctness then fill — the two numbers the
-    structure prompt already prints, and the two `key_distinct_floor` and
-    `key_fill_floor` actually test — picks a key the validator will accept
-    whenever the table has one at all.
-    """
+    """Rank potential keys by distinctness, then by fill rate."""
     scored: list[tuple[int, int, str]] = []
     for line in structure_prompt.splitlines():
         match = _COLUMN.match(line)
@@ -260,25 +173,14 @@ def run_golden(out_dir: str) -> dict:
 
 
 def _normalize(obj):
-    """Blank the fields that differ between two identical runs.
-
-    Replaced with a marker rather than deleted: a snapshot that simply dropped
-    `run_id` could not tell "the field is volatile" from "the field stopped
-    being written", and the second is exactly the regression a manifest change
-    could introduce.
-    """
+    """Mask volatile values but retain their field names for comparison."""
     if isinstance(obj, dict):
         out = {}
         for k, v in sorted(obj.items()):
             if k in _VOLATILE:
                 out[k] = "<volatile>"
             elif k in _HASHED:
-                # KEYS KEPT, VALUES BLANKED. The manifest records a SHA-256
-                # per committed artefact, over the real file — which carries
-                # the workspace path, the run id and the generation id, all of
-                # which differ between two identical runs. Which artefacts got
-                # a hash is the reviewable fact; the hash itself is checked
-                # against the file it describes by `test_boundary`, not here.
+                # Content hashes vary with the run ID and absolute paths.
                 out[k] = {name: "<sha256>" for name in sorted(v)}
             else:
                 out[k] = _normalize(v)
@@ -289,12 +191,7 @@ def _normalize(obj):
 
 
 def _entity_ids(path: Path) -> list[list[str]]:
-    """`[schema, id]` for every emitted entity, sorted.
-
-    Sorted rather than in file order because emission order is U8's business
-    and identity is U2's; a golden that conflated them would fail the wrong
-    unit. File order is still covered — `entities.ftm.json` is digested whole.
-    """
+    """Sort schema and ID pairs to make the comparison independent of output order."""
     out = []
     with path.open(encoding="utf-8") as fh:
         for line in fh:
@@ -321,12 +218,7 @@ def snapshot(out_dir: str) -> dict:
         name = _GENERATION.sub("<gen>", str(path.relative_to(root)))
         mode = oct(path.stat().st_mode & 0o777)
         if name.startswith(SnapshotStore.DIRNAME + os.sep):
-            # THE INPUT SNAPSHOTS, RECORDED BY NAME AND NOT BY CONTENT. The
-            # name IS the digest, so listing it asserts the bytes exactly; the
-            # bytes themselves are complete copies of the corpus and have no
-            # business in a tracked file. Reading them would also mean decoding
-            # a binary workbook as UTF-8, which is how this branch came to be
-            # written.
+            # Snapshot filenames already contain the input digest.
             files[name] = {"mode": mode, "bytes": path.stat().st_size,
                            "content_addressed": True}
             continue
@@ -334,8 +226,6 @@ def snapshot(out_dir: str) -> dict:
         try:
             text = _scrub(raw.decode("utf-8"), out_dir, run_id)
         except UnicodeDecodeError:
-            # No artefact should reach this, but a snapshot that silently
-            # stopped covering one would be worse than one that says so.
             files[name] = {"mode": mode, "bytes": len(raw), "binary": True,
                            "sha256": hashlib.sha256(raw).hexdigest()}
             continue
@@ -349,10 +239,7 @@ def snapshot(out_dir: str) -> dict:
             # The digest of a file holding a timestamp is itself volatile.
             del entry["sha256"], entry["bytes"]
         elif path.suffix == ".yml":
-            # The mapping document names columns, entity keys and properties
-            # and holds no cell value. It is also the artefact `ftm map` is run
-            # against standalone, so a change to it is a change to the claim
-            # that a run reproduces without a model.
+            # Mapping files contain column and property names.
             entry["content"] = text
             del entry["sha256"], entry["bytes"]
         elif path.name.endswith("entities.ftm.json"):

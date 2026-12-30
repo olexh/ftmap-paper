@@ -1,5 +1,4 @@
-# tests/test_blocks.py
-"""The ПКМУ-835 address block, read as the Address it spells."""
+"""Test how groups of related columns define addresses, parties and contracts."""
 
 from ftmap.config import Config
 from ftmap.io.layout import build_frame
@@ -51,9 +50,7 @@ def test_the_snake_case_variant_of_the_layout_reads_the_same():
 
 
 def test_the_block_overrides_the_model_and_attaches_to_the_row_s_person():
-    """Івано-Франківськ (`work-c7-cold`): seven address columns bound as
-    `Person:address` strings, no Address declared. The rule declares it,
-    keys it on street and number, and attaches it to the deputy."""
+    """A single address can span several source columns."""
     frame = build_frame(Grid(rows=[
         ["familyName", "partyName", "addressAdminUnitL2", "addressPostName",
          "addressThoroughfare", "addressLocatorDesignator"],
@@ -83,8 +80,6 @@ def test_the_block_overrides_the_model_and_attaches_to_the_row_s_person():
 
 
 def test_a_purchase_row_with_a_supplier_is_a_contract_with_an_award():
-    """The court's purchases (`work-c7-cold`): a supplier under «Учасник»,
-    procurement headers, a link per row, and no Contract on the plan."""
     from ftmap.plan.blocks import CONTRACT_KEY, declare_contract
     from dataclasses import replace
     profiles = [_p("c0", "Найменування"), _p("c6", "Видпредметузакупівлі"),
@@ -118,8 +113,7 @@ def test_the_award_takes_the_award_things_and_their_columns():
     v = validate(plan, profiles, CAT, CFG, frame)
     from ftmap.plan.blocks import CONTRACT_KEY
     keys = {e["key"]: e for e in v.entities}
-    # Declared keyed on nothing; the key proposal then keys it on the one
-    # name bound to it, as it does for any keyless entity.
+    # Key selection runs after the entity is declared.
     assert CONTRACT_KEY in keys and keys[CONTRACT_KEY]["schema"] == "Contract"
     assert "c2" not in keys and "c3" not in keys, keys
     award = [e for e in v.edges if e["schema"] == "ContractAward"]
@@ -133,10 +127,7 @@ def test_the_award_takes_the_award_things_and_their_columns():
 
 
 def test_a_redacted_identifier_splits_the_debtor_into_the_coded_and_the_named():
-    """The tax-debtor register: `tin_s` is `**********` on three quarters of
-    the rows and an 8-digit ЄДРПОУ on the rest. The coded rows are
-    organisations keyed on the code; the redacted rows are persons keyed
-    on the name and selected on the redaction."""
+    """A masked tax number cannot distinguish debtors."""
     rows = [["tin_s", "name", "chief_name"]]
     people = ["Коваленко Іван Петрович", "Шевченко Ольга Іванівна", "Бондаренко Петро Ілліч",
               "Мельник Андрій Васильович", "Ткаченко Марія Олегівна", "Кравець Олег Юрійович"]
@@ -182,10 +173,7 @@ def _q(cid, header, distinct=1.0, fill=1.0, detectors=None):
 
 
 def test_a_certificate_number_beside_a_party_is_an_identification():
-    """The aircraft register keyed a License on «№ реєстраційного
-    посвідчення» and the land valuers one on `qualCertNumber`
-    (`work-c15-cold`); a License has no holder. The entity becomes the
-    Identification, keyed where it was, and the column is its number."""
+    """The number identifies the certificate attached to the aircraft."""
     from ftmap.plan.blocks import (IDENTIFICATION_KEY, certificate_column,
                                    declare_identification)
     profiles = [_q("c2", "Реєстраційний знак"), _q("c6", "№ реєстраційного посвідчення"),

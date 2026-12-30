@@ -1,10 +1,4 @@
-# tests/test_workspace.py
-"""The manifest as the registry, and the three ways to read a workspace.
-
-Every test here is about something a directory listing gets wrong. The
-filesystem knows what exists; it does not know what is FINISHED, and four
-measured defects came from asking it anyway.
-"""
+"""Test which generations the manifest exposes, including older workspace layouts."""
 
 import json
 import os
@@ -40,13 +34,7 @@ def test_a_new_workspace_starts_empty_and_is_generation_mode(tmp_path):
 
 
 def test_the_manifest_is_the_registry_not_the_directory_listing(tmp_path):
-    """The defect this module replaces, in one assertion.
-
-    A source directory from an earlier corpus, a staging path, and a
-    `.rollback-<pid>` backup all sit under the workspace and all can carry a
-    `summary.json`. None of them is a source of THIS run, and a scan cannot
-    tell the difference.
-    """
+    """Leftover directories must stay invisible to readers."""
     workspace = create_workspace(str(tmp_path / "w"))
     _commit(workspace, "real-abcd1234")
 
@@ -61,20 +49,13 @@ def test_the_manifest_is_the_registry_not_the_directory_listing(tmp_path):
 
 def test_an_unknown_source_raises_rather_than_returning_a_plausible_path(
         tmp_path):
-    """A caller that joins a name the manifest does not hold is rebuilding
-    the phantom-source bug by hand, one `os.path.join` at a time."""
     workspace = create_workspace(str(tmp_path / "w"))
     with pytest.raises(UnknownSource):
         workspace.source_dir("never-committed")
 
 
 def test_a_commit_is_visible_only_after_the_manifest_names_it(tmp_path):
-    """The generation directory can exist and still not be a source.
-
-    That is the whole point of the ordering: a crash between the rename and
-    the manifest replacement leaves a complete, invisible, removable
-    directory — never a half-visible one.
-    """
+    """Renaming the directory alone does not publish a generation."""
     workspace = create_workspace(str(tmp_path / "w"))
     staged = _stage(workspace, **{"summary.json": "{}"})
 
@@ -88,12 +69,6 @@ def test_a_commit_is_visible_only_after_the_manifest_names_it(tmp_path):
 
 
 def test_a_rerun_leaves_the_previous_generation_intact(tmp_path):
-    """Immutable means the old directory is still there and still readable.
-
-    An in-place overwrite is what let an interrupted rerun leave
-    `plan.validated.json` from the new attempt beside `statements.csv` from
-    the old, with nothing on disk saying so.
-    """
     workspace = create_workspace(str(tmp_path / "w"))
     first = _commit(workspace, "s-1", **{"statements.csv": "first"})
     workspace = open_workspace(str(tmp_path / "w"))
@@ -107,11 +82,6 @@ def test_a_rerun_leaves_the_previous_generation_intact(tmp_path):
 
 
 def test_the_mapping_lives_inside_the_generation_it_belongs_to(tmp_path):
-    """A shared `mappings/` directory is why a failed first run left one.
-
-    The source directory was rolled back and the mapping was not, so `ftm map`
-    could be pointed at a document describing a run that produced nothing.
-    """
     workspace = create_workspace(str(tmp_path / "w"))
     committed = _commit(workspace, "s-1", **{"mapping.yml": "x: 1"})
     assert workspace.mapping_path("s-1") == os.path.join(committed, "mapping.yml")
@@ -119,9 +89,7 @@ def test_the_mapping_lives_inside_the_generation_it_belongs_to(tmp_path):
 
 def test_decisions_live_outside_the_generation_because_they_outlive_it(
         tmp_path):
-    """The mirror image of the mapping. An analyst decision is made ABOUT a
-    generation and has to survive the rerun that replaces it, so it cannot
-    live in a directory that rerun makes immutable and superseded."""
+    """Analyst decisions must survive replacement of the source generation."""
     workspace = create_workspace(str(tmp_path / "w"))
     committed = _commit(workspace, "s-1")
     assert not workspace.decisions_path("s-1").startswith(committed)
@@ -129,17 +97,9 @@ def test_decisions_live_outside_the_generation_because_they_outlive_it(
         os.path.join(workspace.root, "decisions"))
 
 
-# ------------------------------------------------------------- staleness
-
-
 def test_a_source_rerun_makes_the_aggregate_stale_without_rebuilding_it(
         tmp_path):
-    """One review action must not re-merge hundreds of megabytes.
-
-    Staleness is DERIVED, not flagged: the aggregate records the generation
-    each source was at when it was built, so a source that has moved on since
-    is stale whether or not anyone remembered to say so.
-    """
+    """Compare the aggregate’s inputs with the current source generations."""
     workspace = create_workspace(str(tmp_path / "w"))
     _commit(workspace, "s-1")
     _commit(workspace, "s-2")
@@ -155,10 +115,7 @@ def test_a_source_rerun_makes_the_aggregate_stale_without_rebuilding_it(
 
 
 def test_publication_grade_requires_the_ledger_to_vouch_for_itself(tmp_path):
-    """`accounting_valid` must be exactly True. A false flag is an invalid
-    ledger; a missing one is a legacy aggregate that predates the gate and
-    cannot vouch either way — unvouched, not publication-grade (2026-08-31
-    follow-up review P1)."""
+    """Only an explicit true value confirms that the ledger balances."""
     for raw, grade in (('{"accounting_valid": true}', True),
                        ('{"accounting_valid": false}', False),
                        ('{"accounting_valid": null}', False),
@@ -172,12 +129,6 @@ def test_publication_grade_requires_the_ledger_to_vouch_for_itself(tmp_path):
 
 
 def test_an_incomplete_run_is_never_publication_grade(tmp_path):
-    """A cancelled or partly-failed run is a real run over fewer sources.
-
-    It may commit an internally consistent aggregate — the sources that
-    finished are still worth having — but a number read out of it is a number
-    from a corpus nobody chose.
-    """
     workspace = create_workspace(str(tmp_path / "w"))
     _commit(workspace, "s-1")
     workspace.commit_aggregate(_stage(workspace, **{"run.json": "{}"}),
@@ -185,9 +136,6 @@ def test_an_incomplete_run_is_never_publication_grade(tmp_path):
                                failures=[{"path": "b.xlsx"}])
     assert workspace.stale_sources() == []
     assert not workspace.publication_grade()
-
-
-# ------------------------------------------------------------ legacy modes
 
 
 def _legacy_manifest_workspace(tmp_path):
@@ -211,12 +159,7 @@ def test_a_retained_run_json_workspace_reads_through_its_summaries(tmp_path):
 
 
 def test_a_retained_workspace_with_no_run_json_is_read_by_scanning(tmp_path):
-    """`legacy-scan` is not a fallback to be deleted later.
-
-    The retained `work-corpus` has hundreds of source directories and no
-    `run.json` at all, so this is the ONLY mode that can read the corpus the
-    published measurement was taken from.
-    """
+    """A workspace without a run report is still readable by scanning its sources."""
     root = _legacy_manifest_workspace(tmp_path)
     (root / "run.json").unlink()
     (root / ".staging").mkdir()
@@ -231,7 +174,7 @@ def test_a_retained_workspace_with_no_run_json_is_read_by_scanning(tmp_path):
 
 @pytest.mark.parametrize("drop_run_json", [False, True])
 def test_a_legacy_workspace_refuses_a_durable_write(tmp_path, drop_run_json):
-    """Retained evidence is not migrated in place, in either mode."""
+    """An upgrade writes a separate copy to preserve the original evidence."""
     root = _legacy_manifest_workspace(tmp_path)
     if drop_run_json:
         (root / "run.json").unlink()
@@ -258,7 +201,6 @@ def test_upgrade_builds_a_new_workspace_and_never_touches_the_old_one(tmp_path):
     assert os.path.exists(new.decisions_path("aaa__"))
     assert not os.path.exists(os.path.join(new.source_dir("aaa__"),
                                            "overrides.jsonl"))
-    # And the retained evidence is byte-for-byte what it was.
     after = {p.relative_to(old): p.read_bytes()
              for p in old.rglob("*") if p.is_file()}
     assert after == before
@@ -283,12 +225,8 @@ def test_a_manifest_from_a_newer_ftmap_is_refused_rather_than_half_read(
         open_workspace(str(root))
 
 
-# ------------------------------------------------------------------- locks
-
-
 def test_a_second_writer_is_refused_rather_than_queued(tmp_path):
-    """A queue would make the second rerun wait and then run against a
-    workspace that changed underneath the decision that started it."""
+    """A waiting writer could start work on a generation it never inspected."""
     workspace = create_workspace(str(tmp_path / "w"))
     other = open_workspace(str(tmp_path / "w"))
     with workspace.lock():
@@ -311,22 +249,13 @@ def test_a_lock_is_released_even_when_the_body_raises(tmp_path):
 
 
 def test_two_names_are_two_locks(tmp_path):
-    """A per-source rerun and a corpus publish are different operations, and
-    the workspace lock is what stops THEM interleaving — not two unrelated
-    reads of different sources."""
     workspace = create_workspace(str(tmp_path / "w"))
     with workspace.lock("source:s-1"):
         with workspace.lock("source:s-2"):
             assert len(workspace.active()) == 2
 
 
-# ------------------------------------------------------------ manifest form
-
-
 def test_the_manifest_is_published_and_carries_no_cell_value(tmp_path):
-    """It names sources, digests, generations and counts. Everything in it is
-    checked against that claim in `tests/test_boundary.py`; this asserts the
-    file mode the claim licenses."""
     workspace = create_workspace(str(tmp_path / "w"))
     _commit(workspace, "s-1")
     path = os.path.join(workspace.root, "workspace.json")
@@ -337,9 +266,7 @@ def test_the_manifest_is_published_and_carries_no_cell_value(tmp_path):
 
 def test_a_concurrent_commit_is_not_lost_by_a_stale_in_memory_manifest(
         tmp_path):
-    """Two `Workspace` objects over one directory, which is what the API and
-    a CLI rerun actually are. The one that commits second must not replace
-    the first's entry with a manifest that never saw it."""
+    """An older in-memory manifest must retain another writer’s committed sources."""
     first = create_workspace(str(tmp_path / "w"))
     second = open_workspace(str(tmp_path / "w"))
     _commit(first, "s-1")
@@ -348,9 +275,7 @@ def test_a_concurrent_commit_is_not_lost_by_a_stale_in_memory_manifest(
 
 
 def test_the_same_workspace_object_may_take_a_lock_it_already_holds(tmp_path):
-    """A corpus run holds the workspace lock and calls `run_source`, which
-    asks for it again. That must not deadlock — while a SECOND object over
-    the same directory is exactly the collision the lock is for."""
+    """A corpus run can reacquire its own lock while processing a source."""
     workspace = create_workspace(str(tmp_path / "w"))
     other = open_workspace(str(tmp_path / "w"))
     with workspace.lock():
@@ -364,18 +289,13 @@ def test_the_same_workspace_object_may_take_a_lock_it_already_holds(tmp_path):
 
 
 def test_a_caller_may_choose_the_generation_id_before_staging(tmp_path):
-    """The mapping document names its CSV by absolute path, and that path is
-    inside the generation. Compiling against staging and renaming afterwards
-    would publish a mapping pointing at a directory that no longer exists."""
+    """The mapping needs the final CSV path before the directory is committed."""
     workspace = create_workspace(str(tmp_path / "w"))
     chosen = new_generation_id()
     committed = workspace.commit_source(
         "s-1", _stage(workspace, **{"summary.json": "{}"}),
         {"source_id": "s-1"}, generation=chosen)
     assert committed.endswith(os.path.join("sources", "s-1", chosen))
-
-
-# --------------------------------------------------------------- retention
 
 
 def _snapshot(workspace, digest, ext=".csv", body=b"x"):
@@ -394,9 +314,6 @@ def _commit_with_digest(workspace, safe_id, digest):
 
 
 def test_retention_keeps_the_current_and_previous_generation(tmp_path):
-    """One previous, because what an operator wants after a bad rerun is the
-    generation before it — and not more, because a corpus of 360 sources
-    multiplies whatever number is chosen."""
     from ftmap.workspace import Retention
 
     workspace = create_workspace(str(tmp_path / "w"))
@@ -415,8 +332,7 @@ def test_retention_keeps_the_current_and_previous_generation(tmp_path):
 
 
 def test_prune_never_removes_what_the_manifest_names(tmp_path):
-    """The current generation is kept FIRST and unconditionally. A sort order
-    is not an argument for keeping the right file."""
+    """Always retain the generation named in the manifest regardless of sort order."""
     from ftmap.workspace import Retention
 
     workspace = create_workspace(str(tmp_path / "w"))
@@ -429,12 +345,7 @@ def test_prune_never_removes_what_the_manifest_names(tmp_path):
 
 
 def test_a_snapshot_a_retained_generation_still_needs_is_not_removed(tmp_path):
-    """Reference-counted from the RETAINED generations, not the manifest.
-
-    A superseded generation that prune is about to keep still describes the
-    input it was built from, and removing that input leaves a retained
-    generation whose provenance cannot be checked.
-    """
+    """An older generation can still be the last user of an input snapshot."""
     from ftmap.workspace import Retention
 
     workspace = create_workspace(str(tmp_path / "w"))
@@ -455,9 +366,6 @@ def test_a_snapshot_a_retained_generation_still_needs_is_not_removed(tmp_path):
 
 
 def test_prune_refuses_while_another_process_holds_the_workspace(tmp_path):
-    """A review server serving a browser request out of a superseded
-    generation is the case this exists not to break, and from here it is
-    invisible except as a lock."""
     from ftmap.workspace import Retention
 
     workspace = create_workspace(str(tmp_path / "w"))
@@ -469,15 +377,10 @@ def test_prune_refuses_while_another_process_holds_the_workspace(tmp_path):
     with other.lock():
         with pytest.raises(GenerationConflict):
             Retention(workspace).prune()
-    # And the generation it would have removed is still there.
     assert len(Retention(workspace).reclaimable()["generations"]) == 1
 
 
 def test_abandoned_staging_is_cleaned_but_only_by_prune(tmp_path):
-    """A crashed attempt leaves a staging directory. It is invisible — nothing
-    names it and the scanner skips dotted names — so it is a storage question
-    rather than a correctness one, and it is answered at the same moment as
-    every other storage question."""
     from ftmap.workspace import Retention
 
     workspace = create_workspace(str(tmp_path / "w"))
@@ -497,12 +400,7 @@ def test_a_legacy_workspace_cannot_be_pruned(tmp_path):
 
 
 def test_a_lock_left_by_a_dead_process_does_not_brick_the_workspace(tmp_path):
-    """SIGKILL runs no `finally`, so a crashed writer leaves its lock file.
-
-    Refusing every later run on that evidence turns one crash into a workspace
-    nobody can write to again without knowing to delete a dotfile — which is a
-    worse failure than the one the lock prevents.
-    """
+    """A process killed without cleanup can leave a stale lock."""
     workspace = create_workspace(str(tmp_path / "w"))
     stale = os.path.join(workspace.root, ".locks", "workspace.lock")
     os.makedirs(os.path.dirname(stale), exist_ok=True)
@@ -530,8 +428,7 @@ def test_a_lock_held_by_a_live_process_is_still_refused(tmp_path):
 
 
 def test_a_lock_holder_whose_pid_is_unreadable_is_treated_as_alive(tmp_path):
-    """Refusing a write is recoverable; stealing a lock from a live writer is
-    not, so a pid the liveness check cannot parse counts as held."""
+    """An unreadable PID may still identify an active writer."""
     workspace = create_workspace(str(tmp_path / "w"))
     stale = os.path.join(workspace.root, ".locks", "workspace.lock")
     os.makedirs(os.path.dirname(stale), exist_ok=True)
@@ -543,18 +440,7 @@ def test_a_lock_holder_whose_pid_is_unreadable_is_treated_as_alive(tmp_path):
 
 
 def test_a_lock_file_naming_no_pid_at_all_is_recovered(tmp_path):
-    """The opposite case, and it used to brick the workspace forever.
-
-    `_take` publishes the holder record ATOMICALLY — written to a temp file
-    and linked into place — so a lock this version wrote always names a pid.
-    A file without one is a zero-byte remnant from the version that created
-    the lock before writing into it, and a process killed in that window left
-    every later write refused with no way back but deleting a dotfile.
-
-    So absence of a pid means stale, and the difference from the test above
-    is deliberate: an unreadable pid is evidence of a writer, and no pid at
-    all is evidence of a crash between two syscalls that are now one.
-    """
+    """Older writers could leave an empty file before recording a PID."""
     workspace = create_workspace(str(tmp_path / "w"))
     stale = os.path.join(workspace.root, ".locks", "workspace.lock")
     os.makedirs(os.path.dirname(stale), exist_ok=True)
@@ -567,12 +453,7 @@ def test_a_lock_file_naming_no_pid_at_all_is_recovered(tmp_path):
 
 def test_a_released_lock_is_only_removed_by_the_holder_that_still_owns_it(
         tmp_path):
-    """The release used to unlink unconditionally.
-
-    A writer that had lost its lock to a stale-takeover still removed the
-    file on the way out, stripping the lock the new holder was inside. The
-    record carries a token, and the release checks it.
-    """
+    """A stale writer must leave its successor’s lock intact."""
     workspace = create_workspace(str(tmp_path / "w"))
     path = os.path.join(workspace.root, ".locks", "workspace.lock")
 
@@ -586,9 +467,6 @@ def test_a_released_lock_is_only_removed_by_the_holder_that_still_owns_it(
 
 
 def test_a_derived_index_is_pruned_with_the_generation_it_describes(tmp_path):
-    """It is keyed on a source generation id, so one whose generation is going
-    describes a directory that is about to stop existing — and it is a cache,
-    so removing it costs a rebuild and nothing else."""
     from ftmap.workspace import DERIVED, Retention
 
     workspace = create_workspace(str(tmp_path / "w"))

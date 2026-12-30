@@ -1,8 +1,7 @@
-"""Check the two C runs or re-tabulate the value-free evidence in this directory.
+"""Recalculate Table S7 from the saved decisions or compare two workspaces.
 
-    python compare.py
-    python compare.py /path/to/primary-runs /path/to/wording-test > fresh.json
-Run the second command from the reconstructed ftmap-paper root, in the locked environment.
+    python analyses/wording/compare.py
+    python analyses/wording/compare.py WORK WORK/check-C
 """
 import json
 import sys

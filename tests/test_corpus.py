@@ -1,13 +1,4 @@
-# tests/test_corpus.py
-"""The layout stage against real files, one per defect class named in the
-design spec §4.
-
-These fixtures are public data (`article-1/01-data/raw_835`), copied
-unmodified into `tests/fixtures/`; see `tests/fixtures/README.md` for
-provenance. Unlike the synthetic layout fixtures in `test_layout.py`, these
-exercise the header search, the two-row-header rule, furniture detection and
-merged-cell fill against material the pipeline was actually built to read.
-"""
+"""Exercise layout detection on the five public files documented in fixtures/README.md."""
 
 from __future__ import annotations
 

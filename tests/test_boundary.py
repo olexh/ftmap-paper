@@ -1,16 +1,4 @@
-# tests/test_boundary.py
-"""The value boundary and coverage honesty, over a real run.
-
-`ScriptedClient` never calls the live model — it answers deterministically so
-these tests run fast and offline, but the source file is a real fixture
-(`deputies_popolo.csv`, see `tests/fixtures/README.md`) so the values crossing
-the boundary are the values the pipeline was actually built to carry, not
-synthetic stand-ins.
-
-`ScriptedClient` maps every column to "unmapped": these tests check the
-boundary and the coverage arithmetic, not the model's judgment, so a client
-that always abstains is the simplest one that produces a full run to inspect.
-"""
+"""Check file permissions, published metadata and coverage on a scripted run."""
 
 from __future__ import annotations
 
@@ -81,9 +69,7 @@ def test_value_bearing_artefacts_are_owner_only(tmp_path):
 
 
 class NoEntitySurvives(ScriptedClient):
-    """Declines every column like `ScriptedClient`, but declares a subject its
-    only entity contradicts, so `validate` drops both readings and the plan
-    reaches `compile_mapping` with no entity at all."""
+    """Propose conflicting schemas so validation leaves no usable entity."""
 
     def complete(self, system, user, schema, max_tokens=None):
         if BINDING_MARKER not in user:
@@ -94,8 +80,7 @@ class NoEntitySurvives(ScriptedClient):
 
 
 def _nothing_to_declare(tmp_path) -> str:
-    """A table no rule can read anything into: coded headers, figures and
-    dates, no name-shaped value, no role word. Three columns, thirty rows."""
+    """Build a table whose headers and values trigger no naming rules."""
     p = tmp_path / "codes.csv"
     lines = ["Код,Показник,Дата"]
     for i in range(30):
@@ -105,20 +90,7 @@ def _nothing_to_declare(tmp_path) -> str:
 
 
 def test_a_source_that_produces_no_entity_is_declined_and_still_counted(tmp_path):
-    """The same run as above, one step worse: no entity survives either, so
-    the compiled mapping is `{"entities": {}}` and followthemoney refuses it.
-    Before this, the source raised out of `execute` and was recorded as a
-    failure — which writes no summary, so its columns and its values left the
-    corpus totals with it and the run reported coverage over the sources that
-    happened to succeed. Measured on the private corpus: 20 of 244 sources.
-    """
     out = str(tmp_path / "work")
-    # NOT THE DEPUTIES FIXTURE ANY MORE. Since 2026-09-04 a column headed
-    # «партія» over party names is declared a party by rule whatever the
-    # model says (`plan.roles.declare_parties`), so that file now produces
-    # an entity under a client that maps nothing — which is the rule doing
-    # its job, not this test's subject. A table of codes and figures under
-    # headers no lexicon names is what "produces nothing" needs.
     src = _nothing_to_declare(tmp_path)
     report = run_corpus(src, CFG, CAT, NoEntitySurvives(), out)
     assert report["failed"] == 0
@@ -140,17 +112,7 @@ def test_a_source_that_produces_no_entity_is_declined_and_still_counted(tmp_path
 
 
 def test_coverage_is_reported_over_all_columns_not_survivors(tmp_path):
-    """`ScriptedClient` declines every column, so this is a whole run that
-    produces nothing — the reestrtz shape, offline.
-
-    The assertions used to stop at `columns.mapped`, which is a count of
-    answers and not an accounting. `coverage` was `{}`: no column, therefore
-    no column that failed to add up, therefore a run that read as fully
-    reconciled while emitting not one statement. Every column the source held
-    now has a row, and `coverage_totals` states what it held against what came
-    out — in `summary.json` per source, and folded over the corpus in
-    `run.json`, which is the one the operator sees.
-    """
+    """A run that declines everything still owes a count for each input column."""
     out = str(tmp_path / "work")
     report = run_corpus(_nothing_to_declare(tmp_path), CFG, CAT,
                         ScriptedClient(), out)
@@ -164,9 +126,7 @@ def test_coverage_is_reported_over_all_columns_not_survivors(tmp_path):
     assert corpus["statuses"] == {"bound": 0, "structural": 0, "dropped": 0,
                                   "undecided": 0,
                                   "unmapped": report["columns"]["total"]}
-    # The source held values and none of them became a statement. Declining is
-    # correct behaviour, so they are declined rather than unaccounted — but the
-    # run cannot be read as having produced anything.
+    # Declined values are accounted for even when they produce no statements.
     assert corpus["values"] > 0
     assert corpus["offered"] == 0
     assert corpus["declined"] == corpus["values"]
@@ -181,16 +141,7 @@ def test_coverage_is_reported_over_all_columns_not_survivors(tmp_path):
 
 
 def test_the_input_snapshot_store_is_owner_only_and_never_published(tmp_path):
-    """It holds COMPLETE COPIES of the corpus — the most value-bearing thing
-    under a workspace, and not a deliverable at all.
-
-    Every other artefact under `work*/` is a derivation that leaks values by
-    accident (`profile.json` carries five per column, the model's `why` was
-    measured to quote them in 13 of 148 bindings). This one carries them by
-    construction, in full, and is here so that fact is stated in the same
-    place as the rest of the boundary rather than left to the module that
-    happens to create it.
-    """
+    """Snapshots contain complete copies of the original inputs."""
     from ftmap.fsutil import SnapshotStore
 
     out = str(tmp_path / "work")
@@ -207,7 +158,6 @@ def test_the_input_snapshot_store_is_owner_only_and_never_published(tmp_path):
             assert mode == "600", f"{name} is {mode}"
     assert found == 1
 
-    # And it is not named by the published manifest, which is world readable.
     with open(os.path.join(open_workspace(out).aggregate_dir(), "run.json"),
               encoding="utf-8") as fh:
         manifest = json.load(fh)
@@ -217,13 +167,7 @@ def test_the_input_snapshot_store_is_owner_only_and_never_published(tmp_path):
 @pytest.mark.parametrize("workspace", ["work", "out", "результати"])
 def test_snapshot_and_cache_paths_are_ignored_whatever_the_workspace_is_called(
         workspace):
-    """The `work*/` glob is the guard, and it only fires on a conventional name.
-
-    `.gitignore`'s own comment records that the by-name list was wrong twice
-    because it named the artefacts someone happened to think of. A workspace
-    at `out/` or `результати/` is not exotic — `--out` takes any path — and a
-    snapshot store under one holds the entire corpus verbatim.
-    """
+    """A custom output directory can fall outside the work*/ ignore pattern."""
     import subprocess
 
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -235,10 +179,6 @@ def test_snapshot_and_cache_paths_are_ignored_whatever_the_workspace_is_called(
                       f"{workspace}/sources/abc-1234/gen/statements.csv",
                       f"{workspace}/aggregates/gen/entities.ftm.json",
                       f"{workspace}/prompts.jsonl",
-                      # `failures.jsonl` was the one artefact the code chmods
-                      # 0600 that this list did not name — the by-name list
-                      # being wrong a third time, in the same way, for the
-                      # same reason: it named the artefacts someone thought of.
                       f"{workspace}/aggregates/gen/failures.jsonl",
                       f"{workspace}/sources/abc-1234/gen/failures.jsonl"):
         result = subprocess.run(
@@ -248,14 +188,7 @@ def test_snapshot_and_cache_paths_are_ignored_whatever_the_workspace_is_called(
 
 
 def test_the_workspace_manifest_is_published_and_carries_no_cell_value(tmp_path):
-    """It is the registry every reader goes through, so it is world readable —
-    and that is a claim about its contents, checked here rather than assumed.
-
-    It holds source ids, sheet names, digests, generation names, run ids and
-    artefact hashes. A sheet name is source text and is allowed out by the same
-    rule headers are; a cell value is not, and nothing in the manifest is
-    derived from one.
-    """
+    """Sheet names may appear in public metadata. Cell values must stay private."""
     from ftmap.workspace import MANIFEST, open_workspace
 
     out = str(tmp_path / "work")
@@ -269,16 +202,12 @@ def test_the_workspace_manifest_is_published_and_carries_no_cell_value(tmp_path)
     for value in _fixture_values():
         assert value not in text, value
 
-    # The committed aggregate's own manifest is published for the same reason
-    # and under the same claim.
     report = os.path.join(open_workspace(out).aggregate_dir(), "run.json")
     assert oct(os.stat(report).st_mode)[-3:] == "644"
 
 
 def _fixture_values() -> list[str]:
-    """Distinct cell values long enough to be recognisable, from the fixture
-    this module runs over. Read from the file rather than hard-coded, so the
-    check follows the fixture if it is ever replaced."""
+    """Select recognisable fixture values to check for leaks."""
     import csv
 
     values = set()

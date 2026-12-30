@@ -1,19 +1,4 @@
-# tests/emit_probe.py
-"""A synthetic source of N rows, run through the streaming emission path.
-
-Built rather than committed, and built inside the measured subprocess: a
-million-row CSV is 60 MB, and generating it in the parent would move the cost
-out of the number the benchmark is trying to report.
-
-WHAT THE FIXTURE IS SHAPED FOR. Four bound columns and a distinct key per row,
-so every row emits four statements and one entity — four million statements and
-one million entities at the full size. That is deliberately the WORST case for
-the deferred disk-backed merge: nothing deduplicates, so the entity state is as
-large as this pipeline can make it. A fixture where rows collapsed into a few
-entities would flatter the measurement.
-
-Named `emit_probe` rather than `test_emit_probe` so pytest does not collect it.
-"""
+"""Generate a CSV with four bound columns and a distinct key per row."""
 
 from __future__ import annotations
 

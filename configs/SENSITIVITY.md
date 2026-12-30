@@ -1,5 +1,15 @@
-# Additional shortlist sensitivity analysis
+# Shortlist sensitivity
 
-This exploratory check extends the candidate-availability analysis in [the main protocol](PROTOCOL.md). It does not change the primary setting or the 18 paired contrasts.
+Use [A’s original run](PROTOCOL.md) with 24 candidates per column as the
+reference. Keep the same 16 files, 19 annotations, code and model deployment.
 
-Use the same frozen code, 19 references, 16 files, model and server. Starting from the new A run, reuse only structure, split and edge responses. Run the full binding, repair and validation procedure at 12 and 48 candidates per column. The reference condition is the original 24-candidate A run. Count failed sources as zero on all eligible items. Record availability from the saved intermediate plans, final counts and prompt volumes, and verify all shared upstream decisions. Do not select a new default from these results. No additional model or decoding settings are tested.
+- At **12 and 48**, reuse A’s structure, split and edge responses. Rerun
+  binding, repair and validation.
+- At **24**, replay all of A’s saved responses with generation disabled.
+  Plans, final structures and scores must match.
+
+Check that the shared decisions agree. Report candidate availability, final
+scores and prompt volumes. Failed sources score zero. This exploratory check
+leaves the default and the 18 planned comparisons unchanged.
+
+[Run the checks](../REPRODUCING.md#sensitivity-and-strict-replay) · [See the results](../evidence/sensitivity)

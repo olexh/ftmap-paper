@@ -1,12 +1,7 @@
-"""Coverage schema 2: the cases the version-1 ledger could not express.
+"""Account for source values and output claims separately.
 
-The 2026-08-31 review found the corpus aggregate publishing `unaccounted:
--63 019` — a signed total in which +7 737 of real loss and -70 756 of
-legitimate multi-binding fan-out cancelled each other — because one ledger
-was asked to be both a source-value disposition and a statement
-reconciliation. These are the regression tests for the split; the ordinary
-single-binding arithmetic keeps its tests in `test_execute.py` and
-`test_compile.py`.
+A single input can produce several statements. Extra output on one claim must never
+offset missing output on another.
 """
 
 from ftmap.build.emit import (_fold_output, coverage_totals, ledgers,
@@ -43,11 +38,7 @@ POLY_ROWS = [["name", "code", "schema"],
 
 
 def test_one_column_bound_under_two_types_reconciles_per_claim(tmp_path):
-    """The war-sanctions `identifiers` case: one column, one bloc reading it
-    as an identifier and another as text. The deliverable is normalized under
-    ONE of those — `normalize_frame`'s last-binding dict — so the claim rows
-    carry both the declared and the canonical type, and each reconciles
-    against its own rows instead of fighting over one column count."""
+    """A single source column may feed properties of different types."""
     vplan = ValidatedPlan(
         subject="Person",
         entities=[{"key": "person", "schema": "Person", "keys": ["c1"],
@@ -69,9 +60,6 @@ def test_one_column_bound_under_two_types_reconciles_per_claim(tmp_path):
     by_prop = {c["prop"]: c for c in claims}
     id_claim = by_prop["Person:idNumber"]
     txt_claim = by_prop["Organization:description"]
-    # The canonical type is one and the same for both — the column was
-    # normalized once — and the declared types differ, which is the fact the
-    # reviewer's case needed on record.
     assert id_claim["canonical_type"] == txt_claim["canonical_type"] == "text"
     assert id_claim["type"] == "identifier" and txt_claim["type"] == "text"
     # Each claim closes on its own bloc's row.
@@ -79,24 +67,14 @@ def test_one_column_bound_under_two_types_reconciles_per_claim(tmp_path):
         assert claim["expected"] == 1
         assert claim["expected"] == claim["emitted"] + claim["rejected"]
         assert claim["shortfall"] == 0 and claim["over_emission"] == 0
-    # And the column's own disposition covers both blocs' rows once each.
+    # Count each source row once across the two groups.
     assert cov["c1"]["offered"] == 2
     assert cov["c1"]["outside_selection"] == 1  # the Vessel row
     assert coverage_totals(cov, claims)["accounting_valid"] is True
 
 
 def test_a_filtered_bloc_and_an_unfiltered_thing_share_a_column(tmp_path):
-    """A bloc's binding and a row-thing's binding on one column.
-
-    The claim ledger surfaces a fact version 1 could not express:
-    `compile_queries` copies an unfiltered row-thing into each FILTERED
-    query, so the engine only ever reads it on the blocs' rows — here the
-    Person row alone, while the thing's own declaration selects all three.
-    That narrowing is a real, deliberate loss and it lands as `shortfall` on
-    the thing's claim, with the ledger still valid: shortfall is loss
-    reported, not accounting broken. Version 1 folded the same fact into the
-    signed column residual where fan-out could cancel it.
-    """
+    """An object copied into a filtered query sees only rows in that query."""
     vplan = ValidatedPlan(
         subject="Person",
         entities=[{"key": "person", "schema": "Person", "keys": ["c0"],
@@ -114,13 +92,11 @@ def test_a_filtered_bloc_and_an_unfiltered_thing_share_a_column(tmp_path):
     statements, rejects = _run(tmp_path, frame, vplan)
     cov, claims = ledgers(frame, vplan, _fold_output(statements, rejects))
     by_prop = {c["prop"]: c for c in claims}
-    # The unfiltered thing declares every row; the bloc declares its own.
+    # The unfiltered object covers every row, including this group.
     assert by_prop["Note:description"]["expected"] == 3
     assert by_prop["Note:description"]["filters"] == []
     assert by_prop["Person:name"]["expected"] == 1
     assert by_prop["Person:name"]["filters"] == ["c2"]
-    # The engine reads the copied thing on the bloc's rows only, and the two
-    # uncovered rows are a claim-level shortfall, listed, not cancelled.
     assert by_prop["Note:description"]["emitted"] == 1
     assert by_prop["Note:description"]["shortfall"] == 2
     assert by_prop["Person:name"]["emitted"] == 1
@@ -133,12 +109,7 @@ def test_a_filtered_bloc_and_an_unfiltered_thing_share_a_column(tmp_path):
 
 
 def test_a_packed_cell_is_expected_under_each_claim_s_own_split_policy(tmp_path):
-    """The OFAC over-emission artefact, distilled. The engine splits a source
-    per BINDING type (`compile._binding_source`), while the column is
-    normalized once under the canonical (last) type — so an identifier claim
-    over a text-normalized column reads `id1;id2` as two values where the
-    canonical count sees one cell. Counting every claim under the canonical
-    type published an impossible `over_emission` on a correct run."""
+    """A list in one cell can yield several claims for each matching participant."""
     rows = [["code", "schema"],
             ["12345678;87654321", "Person"],
             ["11223344;44332211", "Organization"]]
@@ -161,23 +132,19 @@ def test_a_packed_cell_is_expected_under_each_claim_s_own_split_policy(tmp_path)
     statements, rejects = _run(tmp_path, frame, vplan)
     cov, claims = ledgers(frame, vplan, _fold_output(statements, rejects))
     by_prop = {c["prop"]: c for c in claims}
-    # The identifier claim expects the SPLIT parts of its bloc's cell; the
-    # text claim expects the whole cell; both close against the engine.
+    # Check the split parts within the selected rows.
     assert by_prop["Person:idNumber"]["expected"] == 2
     assert by_prop["Organization:description"]["expected"] == 1
     for claim in claims:
         assert claim["over_emission"] == 0, claim
         assert claim["shortfall"] == 0, claim
-    # And the disposition still counts each cell once, under the canonical
-    # type: two covered cells, whole.
+    # Count each cell once in the source totals.
     assert cov["c0"]["offered"] == 2
     assert coverage_totals(cov, claims)["accounting_valid"] is True
 
 
 def test_a_rejected_sibling_leaves_the_survivor_s_claim_clean(tmp_path):
-    """One surviving binding beside one the gate rejected: the column stays
-    `bound`, the survivor's claim closes, and the rejection stays in
-    `decisions` rather than becoming a phantom claim row."""
+    """One rejected binding should leave a record beside its surviving sibling."""
     vplan = ValidatedPlan(
         subject="Person",
         entities=[{"key": "person", "schema": "Person", "keys": ["c1"]}],
@@ -200,9 +167,7 @@ def test_a_rejected_sibling_leaves_the_survivor_s_claim_clean(tmp_path):
 
 
 def test_a_column_used_only_as_a_row_selection_filter_is_structural(tmp_path):
-    """The war-sanctions `schema` column: no binding may survive on it —
-    `validate` forbids an entity binding its own filter column — and every
-    derived bloc selects on it. 5 621 values were reported as `dropped`."""
+    """A selector can consume a column without emitting its values."""
     vplan = ValidatedPlan(
         subject="Person",
         entities=[{"key": "person", "schema": "Person", "keys": ["c0"],
@@ -225,16 +190,10 @@ def test_a_column_used_only_as_a_row_selection_filter_is_structural(tmp_path):
 
 
 def test_two_same_schema_entities_on_one_column_keep_separate_claims():
-    """Follow-up review P1: keyed by (column, schema, property), two distinct
-    plan entities of one schema shared a claim row, and one's shortfall could
-    cancel the other's over-emission before the residual split. The identity
-    is (column, plan entity, property) — statements and engine rejects carry
-    the plan key — so opposing residuals surface separately and the invalid
-    half poisons the flag."""
+    """A claim must identify the participant even when two share a schema."""
     from ftmap.build.emit import Tally
 
-    # Ukrainian headers, or the layout stage reads the first Cyrillic data
-    # row as a label row under Latin headers and eats the chair's only row.
+    # Keep the header in the same script as the first row.
     rows = [["ПІБ", "Роль"],
             ["Коваленко Іван", "голова"],
             ["Шевченко Ольга", "член"],
@@ -254,9 +213,7 @@ def test_two_same_schema_entities_on_one_column_keep_separate_claims():
         ],
     )
     tally = Tally()
-    # The chair's claim emitted nothing (shortfall 1); the member's emitted
-    # four from two expected values (over-emission 2). Merged, the residuals
-    # would have netted to a clean-looking +1; separated, both surface.
+    # The two roles require independent counts for the same property.
     tally.emitted_claims[("c0", "member", "name")] = 4
     cov, claims = ledgers(_frame(rows), vplan, tally)
     assert len(claims) == 2
@@ -269,11 +226,6 @@ def test_two_same_schema_entities_on_one_column_keep_separate_claims():
 
 
 def test_claim_rows_are_checked_not_trusted():
-    """Follow-up review P2: `coverage_totals` validated disposition rows and
-    the over-emission sum, but a hand-fed claim row with a negative count or
-    an inconsistent residual passed. The gate now requires every claim count
-    non-negative and `expected + over_emission == emitted + rejected +
-    shortfall` per row."""
     ok = {"column": "c0", "on": ["e0"], "prop": "Person:name",
           "type": "name", "canonical_type": "name", "filters": [],
           "expected": 2, "emitted": 2, "rejected": 0,
@@ -286,10 +238,7 @@ def test_claim_rows_are_checked_not_trusted():
 
 
 def test_corpus_totals_never_cancel_a_loss_against_an_over_emission():
-    """The defect itself, at the fold: one source with a shortfall and one
-    with an over-emission must publish BOTH, and the invalid ledger must
-    poison the conjunction — their signed sum is exactly the -63 019 this
-    schema exists to make impossible."""
+    """Aggregation must preserve each source’s shortfall."""
     losing = {"columns": 1,
               "statuses": {"bound": 1, "structural": 0, "dropped": 0,
                            "unmapped": 0, "undecided": 0},
@@ -315,9 +264,7 @@ def test_corpus_totals_never_cancel_a_loss_against_an_over_emission():
 
 
 def test_a_version_1_total_cannot_vouch_for_a_corpus():
-    """Archived runs carry no flag and no claim block; folding one in leaves
-    the corpus flag False rather than silently vouching for a ledger that
-    cannot say it is valid."""
+    """Older reports lack the validation flag and per-claim counts."""
     v1 = {"columns": 1,
           "statuses": {"bound": 1, "dropped": 0, "unmapped": 0,
                        "undecided": 0},
@@ -344,8 +291,6 @@ def test_summary_publishes_the_schema_version_and_the_claims(tmp_path):
     assert s["coverage_totals"]["accounting_valid"] is True
     (claim,) = s["claims"]
     assert claim["on"] == ["e0"]
-    # Value-free: column ids, aliases, qnames, types, counts — and the filter
-    # is a COLUMN, never the value it selects on.
     import json
     blob = json.dumps(s, ensure_ascii=False)
     for forbidden in ("Коваленко", "Ромашка", "Дніпро", "1025400524313"):
@@ -353,27 +298,7 @@ def test_summary_publishes_the_schema_version_and_the_claims(tmp_path):
 
 
 def test_a_value_the_engine_rewrote_is_credited_to_the_cell_with_an_unclaimed_part(tmp_path):
-    """Two columns feeding one property on one entity, and the ledger
-    reconciling each against its own cells. Four shapes over four rows: the
-    same value in both cells (one stored value, one statement per cell),
-    different values, a value followthemoney rewrites past the loose match
-    — an empty address component, «, ,» collapsed to «,» — and one cell of
-    the pair holding nothing (whitespace, booked as empty and offered to
-    no claim). The rejected value is on the same entity's IMO column, a
-    single-column property: a mergeable type's canonicalizer is free text
-    and refuses only an empty cell, and for the typed mergeable types it
-    runs the engine's own validator first, so neither a canonicalizer nor
-    an engine reject can reach a two-column claim; the closure with a
-    reject in it is covered on the entity, not on the pair.
-
-    The rewritten value used to go to the FIRST column holding anything:
-    over-emission 1 on it, shortfall 1 on the cell that produced it, the
-    source total closing and `accounting_valid` False — the lease register
-    under B′, H and H′ (2026-09-10/11). It now goes to the cell whose
-    offered part the matched values have not used up. Per claim and per
-    source the ledger closes, and the address statements are the same
-    seven, one of them on the other column.
-    """
+    """Normalize engine output before crediting the source column."""
     vplan = ValidatedPlan(
         subject="Vessel",
         entities=[{"key": "vessel", "schema": "Vessel", "keys": ["c0"]}],
@@ -415,15 +340,6 @@ def test_a_value_the_engine_rewrote_is_credited_to_the_cell_with_an_unclaimed_pa
 
 
 def test_a_loosely_matching_value_is_credited_only_to_a_cell_with_an_unclaimed_part(tmp_path):
-    """The ship register's `ДРСУ 2020` under the no-model arms: two name
-    cells on one row, one quoted and one upper-cased. The engine strips
-    the quotes and keeps the case, so it stores two values: one is the
-    second cell's canonical exactly, the other matches no cell exactly and
-    both loosely. The loose pass used to credit both cells with it — the
-    second cell twice in all, over-emission 1. It now credits the cell
-    whose part is still unclaimed. And a value two cells offer, one
-    exactly and one loosely, is credited to both, as each offered it.
-    """
     vplan = ValidatedPlan(
         subject="Vessel",
         entities=[{"key": "vessel", "schema": "Vessel", "keys": ["c0"]}],

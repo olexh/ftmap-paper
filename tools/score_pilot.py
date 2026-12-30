@@ -1,8 +1,4 @@
-"""Rebuild the pilot item results from a private workspace and frozen references.
-
-Run after prepare_pilot.py and the pilot CLI commands in REPRODUCING.md.
-Only fixed reference identifiers, scoring decisions and run metadata are exported.
-"""
+"""Score a pilot workspace against the three verified references."""
 
 import argparse
 import json

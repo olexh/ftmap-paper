@@ -1,4 +1,3 @@
-# tests/test_shapes.py
 from ftmap.profile.shapes import shape, top_shapes
 
 

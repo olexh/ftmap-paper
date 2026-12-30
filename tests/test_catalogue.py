@@ -43,9 +43,7 @@ def test_descendant_relation():
 
 
 def test_carries_is_true_only_when_the_schema_can_hold_the_property():
-    """`carries` is the ontology half of the test `_structural_check`
-    (validate.py) and the grammar's pair-builder (response_schema.py) both
-    apply, so the two cannot disagree about what a wrong pairing is."""
+    """A schema can carry an inherited property."""
     cat = Catalogue.load()
     assert cat.carries("Person", "Person:name") is True
     assert cat.carries("Person", "Organization:name") is False
@@ -55,21 +53,14 @@ def test_carries_is_true_only_when_the_schema_can_hold_the_property():
 
 
 def test_bindable_refuses_a_property_no_cell_could_ever_satisfy():
-    """`carries` is necessary and not sufficient, and the gap was measured:
-    Vehicle really does carry `addressEntity`, so a column of service-centre
-    labels on the МВС vehicle registry was offered it, took it, and had all
-    39 607 of its values refused by followthemoney's entity validator.
-
-    An entity-typed property takes the id of another entity, which this
-    pipeline computes as a hash — no cell can hold one."""
+    """Some properties require another entity as their value."""
     cat = Catalogue.load()
     assert cat.carries("Vehicle", "Vehicle:addressEntity") is True
     assert cat.is_entity_reference("Vehicle:addressEntity") is True
     assert cat.bindable("Vehicle", "Vehicle:addressEntity") is False
-    # An edge's own endpoints are the same class, and worse: a binding on one
-    # overwrites the reference `compile_mapping` wrote there.
+    # The mapping already supplies link endpoints.
     assert cat.bindable("Membership", "Membership:organization") is False
-    # What a column CAN satisfy is untouched, including on the edge itself.
+    # Literal properties on the link remain available.
     assert cat.bindable("Vehicle", "Vehicle:model") is True
     assert cat.bindable("Membership", "Membership:role") is True
     # Still false for the reasons `carries` was already false for.
@@ -79,13 +70,7 @@ def test_bindable_refuses_a_property_no_cell_could_ever_satisfy():
 
 
 def test_a_declared_format_travels_with_the_property():
-    """The ontology's extra condition on a value, carried so the gate can ask
-    it. Only 16 of followthemoney 4.10.1's 518 non-stub properties declare a
-    format — every one of them `identifier`-typed — but inheritance spreads
-    those 16 over 101 of the catalogue's 2641 qnames, `wikidataId` alone
-    reaching 39 schemata from `Thing`. A gate that read the format off the
-    DECLARING schema only would miss all but the 16.
-    """
+    """Preserve format constraints for value validation."""
     cat = Catalogue.load()
     assert cat.prop("Thing:wikidataId").format == "wikidata"
     # Inherited, and the inherited form is what every other artefact names.
@@ -99,11 +84,7 @@ def test_a_declared_format_travels_with_the_property():
     with_format = [p for p in cat.all_props() if p.format]
     assert len(with_format) == 101
     assert {p.type_name for p in with_format} == {"identifier"}
-    # A FORMAT IS NOT A REASON TO WITHHOLD THE PROPERTY. It narrows what a
-    # column may hold; it does not put the property beyond every cell the way
-    # an entity reference does, and the sanctions file emitted 396 real
-    # Q-numbers through this very property. The check is evidential, and it
-    # lives where the values are (`plan/validate._check_binding`).
+    # Check the format after selecting a property.
     assert cat.bindable("Person", "Person:wikidataId") is True
 
 

@@ -1,19 +1,4 @@
-# tests/tests_padded.py
-"""Build the padded-workbook fixture, by hand.
-
-HAND-WRITTEN XML, NOT OPENPYXL, and that is the whole reason this file exists:
-the fixture is a sheet whose DECLARED dimension is Excel's full grid while
-almost nothing in it is populated, and openpyxl will not write one — it emits
-what you put in it. Real workbooks with this shape are common (a template
-formatted to the edge of the sheet, saved with a handful of rows filled in),
-and one of them cost 324 MB to read.
-
-Built rather than committed: 1.7 MB of XML that is 99.96 % padding is not a
-thing to keep in git, and the shape is a dozen lines of generation.
-
-Named `tests_padded` rather than `test_padded` so pytest does not collect it as
-a test module.
-"""
+"""Build a sparse workbook in XML so empty styled cells remain explicit."""
 import os
 import sys
 import zipfile
@@ -41,14 +26,10 @@ def build(path: str) -> None:
                 parts.append(f'<c r="{names[c]}{r}" t="inlineStr">'
                              f'<is><t>v{r}-{c}</t></is></c>')
             else:
-                # DECLARED, STYLED, EMPTY. This is the padding that costs:
-                # the cell exists in the XML, carries a style, and holds no
-                # value — and a reader that materializes one object per
-                # declared cell pays for all 655 360 of them.
+                # Declare a cell with a style but no value.
                 parts.append(f'<c r="{names[c]}{r}" s="1"/>')
         rows.append(f'<row r="{r}" spans="1:{COLS}">{"".join(parts)}</row>')
-    # THE PADDING: a style run over every column of every row, declaring
-    # formatting for 16 384 x 40 cells that hold nothing.
+    # Extend the formatting to Excel’s full column limit.
     cols = "".join(f'<col min="{c + 1}" max="{c + 1}" width="9" '
                    f'customWidth="1" style="1"/>' for c in range(COLS))
     sheet = (

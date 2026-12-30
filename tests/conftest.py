@@ -1,11 +1,4 @@
-# tests/conftest.py
-"""One real run, shared by the boundary tests.
-
-Built by running the pipeline rather than by writing artefacts out by hand:
-the tests' whole job is reading what the pipeline actually writes, and a
-hand-made fixture would drift from that the first time a stage changed its
-output. The model is scripted, so the run is deterministic and offline.
-"""
+"""Build a real workspace with a scripted client for offline privacy checks."""
 
 import openpyxl
 import pytest
@@ -45,11 +38,7 @@ class ScriptedClient:
 
 @pytest.fixture
 def secret_value() -> str:
-    """The one cell value the boundary tests search responses for.
-
-    A fixture rather than an import, because `tests/` is not a package and
-    `from tests.conftest import ...` depends on how pytest was invoked.
-    """
+    """Return the known value used to detect accidental disclosure."""
     return SECRET_VALUE
 
 

@@ -1,6 +1,6 @@
-"""Post hoc C wording check. Run with the packaged revision's environment from its root.
-Use python cwording.py PATH_TO_EXPERIMENTS/NEW_WORDING_DIR PATH_TO_EXPERIMENTS/work-A.
-The input workspace is used only for the stage cache and checksums. No original file is changed.
+"""Rerun C with alternative wording and the saved upstream responses from A.
+
+    python analyses/wording/cwording.py WORK/check-C WORK/work-A
 """
 
 import importlib

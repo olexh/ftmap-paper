@@ -31,13 +31,7 @@ def test_structure_schema_accepts_a_well_formed_answer():
 
 
 def test_structure_keys_are_confined_to_the_columns_that_exist():
-    """The measured failure: asked for an entity's key columns, the model
-    answered with the source HEADER (`id`) rather than the column id (`c0`) —
-    the header being the only part of the prompt's `c0: id` line that carries
-    meaning. Every key was rejected as non-existent, both entities fell back to
-    the row ordinal, and the run emitted one Person and one Organization per
-    row of `ua_war_sanctions.targets.simple.csv`, 11 242 entities from 5 621
-    rows, deduplicating nothing."""
+    """Entity keys must be drawn from the columns in this source."""
     s = structure_schema(CAT, ["c0", "c1"])
     jsonschema.validate(
         {"subject": "Person",
@@ -58,9 +52,7 @@ def test_structure_schema_refuses_an_empty_column_list():
 
 
 def test_edge_endpoints_are_confined_to_keys_that_exist():
-    """In one call the keys do not exist yet, so the endpoints cannot be an
-    enum. Measured on three real files, the model then answered with a CSV
-    header, with a schema name, and once by accident."""
+    """The separate edge stage can restrict its choices to declared participants."""
     s = edge_schema(CAT, ENTS)
     jsonschema.validate({"edges": [{"key": "member",
                                     "edge": "Membership|person|party"}]}, s)
@@ -72,12 +64,7 @@ def test_edge_endpoints_are_confined_to_keys_that_exist():
 
 
 def test_an_edge_schema_its_endpoints_cannot_satisfy_is_unsayable():
-    """The measured defect: `schema` was open across all sixteen edge schemata
-    while only the endpoints were closed, so `Family` between an Organization
-    and a Contract was well-formed and refused a moment later. Over the
-    19-source etalon corpus, 14 of 19 declared edges were rejected on endpoint
-    ranges and 9 of the 14 were exactly this — `Family` between things that are
-    not two people."""
+    """Only offer relationships compatible with both endpoint types."""
     combos = valid_edges(ENTS, CAT)
     assert "Membership|person|party" in combos
     assert not any(c.startswith("Family|") for c in combos), \
@@ -99,17 +86,6 @@ def test_a_malformed_edge_answer_reads_as_no_edge_rather_than_crashing():
         assert split_edge(bad) is None
 
 
-# --- Change 2: one closed enum of (entity, property) PAIRS, not two ---
-#
-# The measured defect: `prop` and `entity` were two independent enums, so
-# nothing stopped the model from choosing a real candidate property AND a
-# real declared entity that cannot carry it. 45% of all validation
-# rejections were exactly that: "schema lacks the property". Encoding one
-# string per valid pair — `"person|Person:name"` — makes the wrong
-# combination something the grammar cannot even produce, rather than
-# something `validate.py` catches after the fact.
-
-
 def test_valid_pairs_only_includes_pairs_the_schema_can_carry():
     declared = {"person": "Person", "party": "Organization"}
     pairs = valid_pairs(["Person:name", "Organization:name"], declared, CAT)
@@ -121,10 +97,7 @@ def test_valid_pairs_only_includes_pairs_the_schema_can_carry():
 
 
 def test_valid_pairs_drops_a_qname_no_declared_entity_can_carry():
-    # `Organization:cageCode`, not `Organization:name`: since candidates are
-    # re-spelled onto the entity's own schema, a Person offered
-    # `Organization:name` is offered `Person:name` — the same property, which
-    # a Person really does carry. The property here is one a Person does not.
+    # Use a property specific to organisations to test the type restriction.
     declared = {"person": "Person"}
     assert valid_pairs(["Organization:cageCode"], declared, CAT) == []
 
@@ -135,11 +108,7 @@ def test_valid_pairs_ignores_a_qname_outside_the_ontology():
 
 
 def test_valid_pairs_drops_a_property_only_a_reference_can_satisfy():
-    """Carried by the schema, and unsatisfiable by any column: an entity-typed
-    property takes the id of another entity, which comes from an edge endpoint
-    and never from a cell. Measured on the МВС vehicle registry: a column of
-    service-centre labels bound to `Vehicle:addressEntity`, 39 607 values
-    offered, 0 emitted, 39 607 refused by followthemoney's entity validator."""
+    """Entity-valued properties cannot accept a literal cell."""
     declared = {"vehicle": "Vehicle", "link": "Membership"}
     pairs = valid_pairs(
         ["Vehicle:addressEntity", "Vehicle:model", "Membership:organization",
@@ -147,18 +116,12 @@ def test_valid_pairs_drops_a_property_only_a_reference_can_satisfy():
     assert "vehicle|Vehicle:model" in pairs
     assert "link|Membership:role" in pairs
     assert "vehicle|Vehicle:addressEntity" not in pairs
-    # An edge's own endpoint is the sharpest case: `compile_mapping` writes it
-    # as `{"entity": <key>}` first, and a binding on the same property name
-    # would overwrite the reference that makes the edge an edge.
+    # The compiler supplies the endpoints of a link.
     assert "link|Membership:organization" not in pairs
 
 
 def test_valid_pairs_mirrors_the_structural_check_exactly():
-    """`valid_pairs` and `validate.py`'s `_structural_check` must agree on
-    every (entity, property) pair, because they share the same underlying
-    test — `Catalogue.bindable`. This walks the two independently rather than
-    importing one from the other, so a future edit to either side that
-    breaks the agreement fails here."""
+    """Generation and validation must agree on legal participant–property pairs."""
     declared = {"person": "Person", "party": "Organization"}
     candidates = ["Person:name", "Person:birthDate", "Person:addressEntity",
                   "Organization:name", "Organization:jurisdiction",
@@ -168,8 +131,6 @@ def test_valid_pairs_mirrors_the_structural_check_exactly():
         for qname in candidates:
             expected = CAT.bindable(schema, qname)
             assert (f"{entity}|{qname}" in pairs) == expected, (entity, qname)
-    # Not vacuous: the two entity-typed candidates above are carried by their
-    # schemata and still absent, so the walk is testing more than `carries`.
     assert CAT.carries("Person", "Person:addressEntity")
     assert "person|Person:addressEntity" not in pairs
 
@@ -195,11 +156,7 @@ def test_binding_schema_offers_pairs_not_independent_fields():
 
 
 def test_binding_schema_makes_a_wrong_pairing_structurally_impossible():
-    """The whole point of Change 2. Both `Person:name` and `Organization:name`
-    are real candidates and both `person` and `party` are real declared
-    entities, but pairing the property with the entity that cannot carry it
-    is not a document the grammar can express at all — `jsonschema.validate`
-    rejects it exactly like an out-of-shortlist property always did."""
+    """Individually valid names can still form an invalid pair."""
     s = binding_schema(["c0"], {"c0": ["Person:name", "Organization:name"]},
                        {"person": "Person", "party": "Organization"}, CAT)
     jsonschema.validate(
@@ -223,8 +180,7 @@ def test_binding_schema_still_confines_each_column_to_its_own_candidates():
         {"column": "c1", "binding": "unmapped", "why": "unclear"},
     ]}
     jsonschema.validate(ok, s)
-    # Full length, so this fails on the cross-column candidate and not merely
-    # on being short — see `test_binding_schema_requires_an_answer_per_column`.
+    # Keep the response length valid to isolate the per-column constraint.
     bad = {"bindings": [
         {"column": "c0", "binding": "person|Person:birthDate", "why": "x"},
         {"column": "c1", "binding": "unmapped", "why": "x"},
@@ -234,13 +190,6 @@ def test_binding_schema_still_confines_each_column_to_its_own_candidates():
 
 
 def test_binding_schema_requires_an_answer_per_column():
-    """Stopping early has to be ungrammatical, not merely disappointing.
-
-    Under `minItems: 1` a short array was legal, `propose` filled the silence
-    with `unmapped`, and a column the model never considered was indistinguish-
-    able from one it declined. Declining is still available — `unmapped` is in
-    every column's enum — but it now has to be said out loud.
-    """
     s = binding_schema(["c0", "c1", "c2"],
                        {"c0": ["Person:name"], "c1": ["Person:name"],
                         "c2": ["Person:name"]},
@@ -261,9 +210,7 @@ def test_binding_schema_requires_an_answer_per_column():
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(over, s)
 
-    # Right length, wrong content: c0 answered twice and c2 never. Length
-    # bounds alone allowed this, and the model produced it — on the last
-    # column of a chunk, which is where the loss concentrated.
+    # Three answers can still omit one column by repeating another.
     duplicated = {"bindings": [
         {"column": "c0", "binding": "person|Person:name", "why": "names"},
         {"column": "c1", "binding": "unmapped", "why": "x"},
@@ -272,8 +219,7 @@ def test_binding_schema_requires_an_answer_per_column():
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(duplicated, s)
 
-    # Right columns, wrong order — also ungrammatical, because position i
-    # carries column i's `const`.
+    # Answer order matters even when the same columns are present.
     reordered = {"bindings": [full["bindings"][1], full["bindings"][0],
                               full["bindings"][2]]}
     with pytest.raises(jsonschema.ValidationError):
@@ -306,17 +252,13 @@ def test_every_object_is_strict_mode_safe():
 
 
 def test_an_empty_column_list_names_its_own_failure():
-    """Otherwise the server answers HTTP 400 'failed to parse grammar', which
-    says nothing about the empty sheet that caused it."""
+    """Reject empty requests locally before sending a schema to the server."""
     with pytest.raises(ValueError, match="at least one column"):
         binding_schema([], {}, {"person": "Person"}, CAT)
 
 
 def test_unknownlink_is_not_offered_though_the_ontology_declares_it():
-    """`UnknownLink` ranges Thing to Thing, so it is offerable between every
-    pair of entities in every plan and competes with the specific answer
-    everywhere at once. Measured: 5 of 20 declared edges were UnknownLink and
-    none matched an etalon. A record table never states an untyped link."""
+    """UnknownLink accepts any two objects without identifying their relationship."""
     assert any(e.schema == "UnknownLink" for e in CAT.edges())
     combos = valid_edges(ENTS, CAT)
     assert combos, "the plan still has real options"
@@ -324,29 +266,12 @@ def test_unknownlink_is_not_offered_though_the_ontology_declares_it():
 
 
 def test_a_candidate_spelled_on_a_sibling_schema_is_offered_on_the_entity_s_own():
-    """Retrieval returns ONE spelling of a property; the entity may need
-    another.
-
-    `name` is declared on `Thing`, so the catalogue indexes it under every
-    schema that inherits it, and `carries("LegalEntity", "Organization:name")`
-    is False — `LegalEntity` does not descend from `Organization`. Retrieval
-    returning `Organization:name` for a column of supplier names therefore
-    offered that column NOTHING for a declared `LegalEntity` supplier, while
-    the same property under its own spelling was available all along.
-
-    Measured on `ua_annual_procurement_plan_2023q3` c5 (`з ким укладено
-    договір`) on 2026-08-29: the only offered pairs put the supplier's name on
-    the BUYER, the model bound `Thing:sourceUrl` instead, the engine refused
-    it, and the supplier entity was dropped for carrying no property.
-    """
+    """Resolve an inherited property in the schema of the declared participant."""
     pairs = valid_pairs(["Organization:name"], {"supplier": "LegalEntity"}, CAT)
     assert pairs == ["supplier|LegalEntity:name"]
 
 
 def test_a_property_the_entity_does_not_have_is_still_not_offered():
-    """Re-spelling is not a licence to invent. `serialNumber` is declared on
-    `Airplane` and a `Vehicle` does not carry it — the etalon comparison notes
-    this exact pair as an ontology fact worth getting right."""
     assert valid_pairs(["Airplane:serialNumber"], {"car": "Vehicle"}, CAT) == []
 
 
@@ -357,10 +282,7 @@ def test_a_candidate_the_entity_carries_under_its_own_name_is_offered_once():
 
 
 def test_split_schema_pins_each_entity_to_its_own_position():
-    """`items` with an entity enum let the model answer one sibling twice and
-    never the other — the same grammar failure `binding_schema` documents and
-    fixes with `prefixItems` + `const`. The omitted sibling then kept no
-    filter and emitted from every row."""
+    """Require exactly one decision for each sibling."""
     s = split_schema(["person", "wallet"], ["c1=Person", "c1=CryptoWallet"])
     sel = s["properties"]["selections"]
     assert "items" not in sel

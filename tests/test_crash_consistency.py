@@ -1,17 +1,4 @@
-# tests/test_crash_consistency.py
-"""What a workspace looks like when the process does not get to finish.
-
-The outcome these guard is invisible in a healthy run and identical in every
-broken one until someone reads the workspace afterwards. So they are written
-two ways: as an OBSERVED SEQUENCE of filesystem calls, where the ordering is
-the whole property, and as a real subprocess killed with SIGKILL at a chosen
-point, where nothing about the interpreter's shutdown can be relied on to tidy
-up.
-
-`SIGKILL` and not `SIGTERM`: a terminate is delivered as a Python exception
-and every `finally` in the program runs. That is worth testing too — it is
-what Ctrl-C does — but it is not a crash. A power cut runs no `finally`.
-"""
+"""Check which generation readers see after interrupts, crashes and concurrent writes."""
 
 import json
 import os
@@ -53,12 +40,7 @@ class ScriptedClient:
 
 
 def _bytes(directory: str) -> dict[str, bytes]:
-    """Every file in a committed generation, by name.
-
-    Read through `pathlib` rather than a bare `open(...).read()`: this suite
-    promotes `ResourceWarning` to an error, and a leaked handle here fails
-    whichever unrelated test next triggers a garbage collection.
-    """
+    """Read every committed file by name for a byte comparison."""
     import pathlib as _pathlib
 
     return {name: (_pathlib.Path(directory) / name).read_bytes()
@@ -74,20 +56,12 @@ def _corpus(tmp_path, names=("a.csv", "b.csv")):
     return str(corpus)
 
 
-# ------------------------------------------------------- interrupted in-process
-
-
 @pytest.mark.parametrize("stage", ["profile.json", "plan.validated.json",
                                    "normalized.csv", "statements.csv",
                                    "summary.json"])
 def test_an_interrupt_at_each_staged_write_leaves_the_previous_generation(
         tmp_path, monkeypatch, stage):
-    """Covers AE1.
-
-    `KeyboardInterrupt` after each artefact a source writes. The committed
-    generation must still be the previous one, whole, and no staging directory
-    may have become visible as a source.
-    """
+    """Interrupt each write and compare the previous generation byte for byte."""
     root = _corpus(tmp_path, names=("a.csv",))
     out = str(tmp_path / "work")
     refs = inventory(root)
@@ -109,11 +83,7 @@ def test_an_interrupt_at_each_staged_write_leaves_the_previous_generation(
         return real_write_json(obj, path, private=private)
 
     def guarded_statements(path):
-        # Interrupt as the SINK IS OPENED, which is the moment the old
-        # `write_statements(statements, path)` was called. Emission streams
-        # now, so there is no later call to intercept — and that is the point:
-        # a sink that has already written half a file into staging is exactly
-        # the state the committed generation must be unaffected by.
+        # A streaming writer opens the sink before the first statement.
         interrupt_at(path)
         return real_statement_writer(path)
 
@@ -137,13 +107,7 @@ def test_an_interrupt_at_each_staged_write_leaves_the_previous_generation(
 
 
 def test_a_staged_generation_that_fails_its_checks_is_never_committed(tmp_path):
-    """The gate between "written" and "committed".
-
-    A generation is immutable once named, so the verification before the
-    rename is the last moment anything can be checked at all. A summary that
-    belongs to another source or another run is the kind of mix-up that is
-    silent afterwards and obvious here.
-    """
+    """Validation must finish before the manifest can expose a generation."""
     from ftmap.pipeline import IncompleteGeneration, _verify_staged
 
     workspace = create_workspace(str(tmp_path / "w"))
@@ -168,8 +132,7 @@ def test_a_staged_generation_that_fails_its_checks_is_never_committed(tmp_path):
 
 
 def test_a_mapping_staged_beside_a_declined_summary_is_refused(tmp_path):
-    """The specific inconsistency that used to outlive a failed run: a YAML
-    describing entities beside a summary saying none survived."""
+    """A declined source cannot also publish a mapping."""
     from ftmap.pipeline import IncompleteGeneration, _verify_staged
 
     workspace = create_workspace(str(tmp_path / "w"))
@@ -184,11 +147,7 @@ def test_a_mapping_staged_beside_a_declined_summary_is_refused(tmp_path):
 
     with pytest.raises(IncompleteGeneration):
         _verify_staged(staged, "s-1", "run1", declined=True)
-    # ...and the same directory passes when the plan really produced one.
     assert _verify_staged(staged, "s-1", "run1", declined=False)
-
-
-# --------------------------------------------------------------- hard exit
 
 
 _KILL_SCRIPT = textwrap.dedent('''
@@ -247,13 +206,7 @@ _KILL_SCRIPT = textwrap.dedent('''
 @pytest.mark.parametrize("when", ["before-manifest", "after-manifest"])
 def test_a_hard_exit_exposes_a_complete_old_or_a_complete_new_generation(
         tmp_path, when):
-    """SIGKILL on either side of the manifest replacement.
-
-    Before it, the new generation directory exists in full and is named by
-    nothing, so a reader sees the old one — whole. After it, the reader sees
-    the new one — whole. There is no third outcome, and no point at which a
-    reader can see files from both.
-    """
+    """Kill the process on either side of the atomic manifest replacement."""
     root = _corpus(tmp_path, names=("a.csv",))
     out = str(tmp_path / "work")
     refs = inventory(root)
@@ -274,8 +227,6 @@ def test_a_hard_exit_exposes_a_complete_old_or_a_complete_new_generation(
         assert current == before_dir
     else:
         assert current != before_dir
-    # Whichever it is, it is COMPLETE — the manifest never names a directory
-    # that is missing an artefact a reader needs.
     for name in ("profile.json", "plan.json", "plan.validated.json",
                  "decisions.jsonl", "normalized.csv", "rejects.jsonl",
                  "entities.ftm.json", "statements.csv", "summary.json"):
@@ -285,12 +236,7 @@ def test_a_hard_exit_exposes_a_complete_old_or_a_complete_new_generation(
 
 
 def test_a_hard_exit_mid_corpus_keeps_the_sources_that_committed(tmp_path):
-    """Covers AE9, the crash half.
-
-    A corpus run commits each source as it finishes. A process killed halfway
-    leaves exactly the finished ones, each whole, with no aggregate — and the
-    next run over the same workspace redoes only what it lost.
-    """
+    """Completed sources survive even when the corpus export never finishes."""
     root = _corpus(tmp_path, names=("a.csv", "b.csv", "c.csv"))
     out = str(tmp_path / "work")
     script = textwrap.dedent(f'''
@@ -331,8 +277,6 @@ def test_a_hard_exit_mid_corpus_keeps_the_sources_that_committed(tmp_path):
 
     workspace = open_workspace(out)
     assert len(workspace.source_ids()) == 2
-    # No aggregate: the run never reached the point of building one, and a
-    # partial merge is not something that can be inferred later.
     assert workspace.aggregate_dir() is None
     assert not workspace.publication_grade()
 
@@ -343,16 +287,7 @@ def test_a_hard_exit_mid_corpus_keeps_the_sources_that_committed(tmp_path):
     assert open_workspace(out).publication_grade()
 
 
-# ------------------------------------------------------------- concurrency
-
-
 def test_two_writers_over_one_workspace_cannot_interleave(tmp_path):
-    """Covers the concurrency half of R2.
-
-    Two processes each commit a manifest; interleaved, the second replaces the
-    first's entry with a document that never saw it. One is accepted, the
-    other is refused, and NEITHER committed generation is destroyed.
-    """
     root = _corpus(tmp_path, names=("a.csv",))
     out = str(tmp_path / "work")
     run_corpus(root, CFG, CAT, ScriptedClient(), out)
@@ -373,14 +308,7 @@ def test_two_writers_over_one_workspace_cannot_interleave(tmp_path):
 
 def test_the_manifest_is_replaced_last_and_after_the_generation_is_durable(
         tmp_path, monkeypatch):
-    """The commit protocol, observed as a sequence.
-
-    Renaming a directory whose contents are still in the page cache publishes
-    a name that, after a power cut, can point at files shorter than they were
-    written. And replacing the manifest before that rename would name a
-    directory that is not there yet. Both are invisible in a healthy run,
-    which is why this asserts the ORDER rather than the outcome.
-    """
+    """Check that both files and their directory entries are durable before publication."""
     import ftmap.fsutil as fsutil
     import ftmap.workspace as workspace_module
 
@@ -413,11 +341,7 @@ def test_the_manifest_is_replaced_last_and_after_the_generation_is_durable(
     # Every staged file is synchronized before the rename that publishes them.
     rename = events.index("rename-generation")
     assert "sync-file" in events[:rename]
-    # The parent directory is synchronized after the rename, so the rename
-    # itself is durable and not merely the bytes it exposes.
+    # The parent directory sync makes the rename durable.
     assert "sync-parent" in events[rename:]
-    # And the manifest — the only thing that makes any of it visible — is
-    # replaced after all of it. The FIRST manifest write in this list is
-    # `create_workspace` writing an empty one, which is why the last is what
-    # matters.
+    # Readers switch generations only when the manifest changes.
     assert len(events) - 1 - events[::-1].index("replace-manifest") > rename

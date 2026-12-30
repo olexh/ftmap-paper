@@ -1,8 +1,11 @@
 # Reproducing the study
 
+[Check the paper](#configuration-comparisons) · [Run without a model](#environment) · [Run with a model](#local-model) · [Three additional registers](#additional-public-registers) · [Column matchers](#published-column-matchers)
+
 ## Configuration comparisons
 
-The main comparison in the revised paper uses [evidence/repeat](evidence/repeat) throughout. Each success contributes once to a count. Start with the following checks at the repository root. They need only the Python standard library. The second command is silent when the recalculated file agrees byte for byte.
+Use Python 3.13 at the repository root. A ZIP download is enough for these
+checks. No extra packages are needed. The second command is silent on a match.
 
 ```sh
 python3 tools/paper_results.py
@@ -10,100 +13,138 @@ python3 tools/revision_stats.py evidence/repeat/items.json | cmp - evidence/repe
 python3 analyses/wording/compare.py
 ```
 
-Use `python3 tools/paper_results.py --json` for details. The [item records](evidence/repeat/items.json) identify each decision by source and local ID. The [statistics](evidence/repeat/statistics.json) include Tables 1, 3 and 4, the paired outcomes for A and E in Table S2a, the common sources in Table S2c and all 18 comparisons in Table S3. The [execution counts](evidence/repeat/execution.json) give the numbers of records, cells, values, instances and statements by source in A. The [histogram](evidence/repeat/checks.json) counts admissible pairs before repair. The [one-choice comparison](evidence/repeat/matching.json) supplies Table 5. See the [protocol](configs/PROTOCOL.md) for the planned comparisons.
+Expect **156 of 215 columns for A** and **83 for E**. Add `--json` to the
+first command for details. The last command checks Table S7.
 
-The [earlier A–F analysis](evidence/initial) is retained for provenance. Its 162 matches in A came from a different set of generated responses. The seven-configuration study uses the run with 156 matches and complete item records for A–G. In that study C, D and F reuse specified responses from A. Generating responses afresh can change the results even with the same settings. Strict replay checks whether the same saved responses give the same plans and scores. The repository omits raw responses because they may contain personal data.
+| What to check | Evidence |
+|---|---|
+| Source and item decisions | [Items](evidence/repeat/items.json) · [Scores](evidence/repeat/score.json) · [Reference format](docs/measurements/etalon/SCHEMA.md) |
+| Tables 1, 3, 4, S2a, S2c and S3 | [Statistics](evidence/repeat/statistics.json) · [Comparison protocol](configs/PROTOCOL.md) |
+| Table 5 and Table S5 | [First property per column](evidence/repeat/matching.json) |
+| Execution totals and candidate counts | [Execution](evidence/repeat/execution.json) · [Checksums and histogram](evidence/repeat/checks.json) · [Shortlists](evidence/repeat/shortlist.json) |
+
+Use [the A–G results](evidence/repeat) for the paper. The [earlier A–F runs](evidence/initial)
+used different model responses. A fresh run can give different answers. Raw
+responses stay private because they may contain personal data.
 
 ## Environment
 
-The comparison used Python 3.13.2 on Apple M3 Max hardware with 48 GB of unified memory. Use the supplied `uv.lock` with the default dependency groups. A standalone pip installation of this revision also needs `jsonschema>=4`, which is in the development group. The main environment used FollowTheMoney 4.10.2, rigour 2.3.1, RapidFuzz 3.14.5, PyICU 2.16.2, openpyxl 3.1.5, xlrd 2.0.2 and httpx 0.28.1. The isolated Valentine environment for COMA installed RapidFuzz 3.14.7. Its full set of package versions is listed in tools/requirements-coma.txt.
+Use a **Git clone** for the test suite. One test checks Git’s ignore rules.
+Run the commands below in a POSIX shell with Python 3.13 and `uv`. See the
+[run records](evidence/repeat/runs.json) for package versions. The study used
+Python 3.13.2 on an Apple M3 Max with 48 GB of memory.
 
-Run commands from the repository root in a POSIX shell. If PyICU needs a local build, install the platform ICU development headers, pkg-config and a C++ compiler. For the keg-only Homebrew ICU used in the repeat, run this first.
+If PyICU needs compiling, install ICU headers, `pkg-config` and a C++ compiler.
+For Homebrew ICU 78, run this first.
 
 ```sh
 export PKG_CONFIG_PATH="$(brew --prefix icu4c@78)/lib/pkgconfig:$PKG_CONFIG_PATH"
 ```
 
+Install the [locked dependencies](uv.lock) with the default development group,
+which includes `jsonschema`. Run the tests and create a private directory beside
+the repository. Keep this terminal open.
+
 ```sh
 umask 077
 uv sync --frozen --python 3.13
 . .venv/bin/activate
-python -c "import ftmap.pipeline, ftmap.build.execute, ftmap.build.emit"
 python -m pytest -q
 python -m pytest -q -m corpus
-export NO_PROXY=127.0.0.1,localhost
-export no_proxy="$NO_PROXY"
-root="$(pwd)"
-work="$(dirname "$root")/work-reproduction"
-mkdir -m 700 "$work"
+root="$PWD"
+work=$(mktemp -d "$(dirname "$root")/work-ftmap.XXXXXXXX")
+echo "$work"
 ```
 
-Choose a fresh, private work directory outside the repository. Budget space for several copies of normalized data, statements and logs, plus the approximately 17 GB model. The runner checks every file against the SHA-256 digest in the reference, refuses unexpected inputs or an existing run directory and requires free space. For a quick end-to-end check run E first. It makes no generation requests.
+Allow at least 10 GB of free space before each configuration. Use a new
+directory for each series. It may contain personal data.
+
+### Run E without a model
+
+The runner verifies the [16 files](corpus-external/SOURCES.md)
+and scores 19 sources. Two empty worksheets are excluded.
 
 ```sh
 python tools/run_revision.py --out "$work" E
 ```
 
-The verification expects 19 scored sources from 16 files plus two empty worksheets. Verify the actual inputs against `evidence/repeat/checks.json`. The implementation fingerprint covers source files, lexical resources, configurations A–G, the primary protocol, lock, project file, baseline fixture and all 19 scored references. It is a content digest, separate from a Git commit or a release DOI.
+Expect 83 columns, 24 roles, 4 relations and 9 row schemas in
+`$work/work-E/validated.json`. See `score.json` alongside it for each source.
 
 ## Local model
 
-Obtain [the pinned Unsloth GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/blob/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf) under its applicable terms. Retain the original name `gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf`. The file has 17,010,980,576 bytes and SHA-256 `ef728c8e0c337fd1067b947af006e38a9ef2419e56feced4fd29b4bf0636e30c`. We verified the weights against this digest.
-
-In a second terminal at the repository root, activate the environment and use [llama.cpp build b10360](https://github.com/ggml-org/llama.cpp/tree/48d22e295). Pass the path to the GGUF as the sole argument. The script checks the digest and server build, then binds one slot to 127.0.0.1 on port 8080 with 32,768 tokens. Keep the terminal open. Use the same deployment for all live variants. Do not expose it to a network.
+Download the [Gemma 4 26B-A4B GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/blob/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf)
+(17 GB). Keep the filename and put [llama-server b10360](https://github.com/ggml-org/llama.cpp/tree/48d22e295)
+on your `PATH`. In a **second terminal** at the repository root, substitute
+the local model path.
 
 ```sh
 . .venv/bin/activate
 bash tools/serve_revision.sh /path/to/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf
 ```
 
+The [launcher](tools/serve_revision.sh) checks the model checksum and server
+version. Leave it running on `127.0.0.1:8080` with one slot and a 32,768-token
+context. Keep this endpoint private.
+
 ## Main series and scoring
 
-Use the first terminal after the local server is ready. The order below matches the repeat. The [protocol](configs/PROTOCOL.md) defines each arm, comparison and failure policy. A and B start empty. C and F take only the structure, split and edge entries from A. D also takes A’s initial binding responses. G uses the heuristic upstream policy with a fresh model binder. A trial with a genuinely failed source is a result. Keep its failure record. An interruption or invalid ledger requires investigation before resuming with remaining configurations.
+Return to the **first terminal** after running E. Start with A because C, D
+and F reuse its responses. Keep failed trials in the results. A failed
+source scores zero on its eligible items.
 
 ```sh
+export NO_PROXY=127.0.0.1,localhost
+export no_proxy="$NO_PROXY"
 python tools/run_revision.py --out "$work" A B F G C D
 python tools/revision_evidence.py "$work" --out "$work/repeat"
 python tools/audit_lexicon.py "$work/work-E" "$work/repeat/lexical-overlap.json"
 python tools/revision_stats.py "$work/repeat/items.json" | cmp - "$work/repeat/statistics.json"
 ```
 
-After exporting the seven configurations, compare your decisions and execution counts with the paper. This command reads your completed workspace without contacting the model. It exits with an error if the fresh run differs in any decision or execution count. A difference needs inspection and does not by itself indicate an installation failure.
-
-```sh
-python tools/paper_results.py --work "$work"
-```
-
-To inspect only the aggregate counts of a new run of A, use `python tools/paper_results.py --export-execution "$work"`. The export reads numeric counters from the profiles and summaries and uses the published source labels. It omits cell samples, generated text and private paths.
-
-See `work-X/validated.json` for run identity, failures, counts, cache hits, model generation and checksums. `score.json` contains per-source evaluator totals. `items.json` preserves outcomes by source and item. A failed source receives no successful items. `statistics.json` shows raw and Holm-adjusted p-values from exact conditional McNemar tests and sign flips within sources and files. The three families of 18 tests are adjusted separately. The common A–B subset is descriptive. For A, F, G and E, `conditional_coverage` partitions the 215 columns by whether the model and heuristic structures offered an acceptable property. It reports final coverage for each policy within those same sets. The partition is omitted if any of these four trials failed on a source. `shortlist.json` recalculates candidate availability using A’s structure, with an exact check at 24. `runs.json` and `checks.json` report the environment and the input checks.
+To compare your decisions and counts with the paper, run
+`python tools/paper_results.py --work "$work"`. It exits with an error on a
+difference. Inspect `$work/repeat/items.json` and the individual
+`validated.json` files. To export only A’s execution counts, run
+`python tools/paper_results.py --export-execution "$work"`.
 
 ## Additional public registers
 
-The [selection rule](evidence/pilot/selection.json), screening, [source record](evidence/pilot/sources.json), input hashes and provisional reference files were fixed before any pilot predictions. The [freeze record](evidence/pilot/freeze.json) preserves the hashes of the inputs, the provisional annotations and the original preparation script. The reference files are the scoring inputs. The pilot has no independent human validation and uses separate denominators. Section 3.5 describes how the labels were prepared. No pilot rows are distributed here.
+The pilot uses [three downloads](evidence/pilot/sources.json) and
+[provisional references](evidence/pilot/reference) fixed [before either run](evidence/pilot/freeze.json).
+Its 24 eligible columns are scored separately. The annotations have no
+independent human validation.
 
 ```sh
 python tools/prepare_pilot.py "$work/pilot" --fetch
+```
+
+Use an unmodified checkout. The helper verifies the [code, inputs and
+references](evidence/pilot/freeze.json) by checksum. If a publisher updates a file, replace `--fetch` with
+`--local /path/to/inputs` and supply the exact [study copies](evidence/pilot/sources.json).
+
+The loop runs E and A with the [local server](#local-model) available. To run
+only E without a server, replace `for variant in E A` with `for variant in E`.
+
+```sh
 (
     set -e
-    cd "$work/pilot" || exit 1
+    cd "$work/pilot"
     for variant in E A
     do
         python -m ftmap.cli run inputs --config "$root/configs/$variant.toml" --out "work-$variant"
-        python -m ftmap.cli etalon reference --out "work-$variant" --json > "score-$variant.json"
+        python "$root/tools/score_pilot.py" "$work/pilot" "$variant" > "pilot-$variant.json"
     done
 )
-python tools/score_pilot.py "$work/pilot" E > "$work/pilot/pilot-E.json"
-python tools/score_pilot.py "$work/pilot" A > "$work/pilot/pilot-A.json"
 ```
 
-Compare the `tables` field with [pilot E](evidence/pilot/pilot-E.json) and [pilot A](evidence/pilot/pilot-A.json). Each run has its own identifier and start time. The exporter reads the recorded start of the run. The original pilot recorded the time the launcher started. Fresh model responses can change the scores for A.
-
-The portal can replace or withdraw resources. With locally retained exact files substitute `--local /path/to/inputs` for `--fetch`. Never substitute a newer resource while retaining the same reference or run label. The helper verifies the sizes, hashes, three input paths and annotations before staging.
+Compare `tables` in the resulting files with [E](evidence/pilot/pilot-E.json)
+and [A](evidence/pilot/pilot-A.json). Run IDs and timestamps will differ.
 
 ## Published column matchers
 
-The [matching protocol](configs/MATCHING.md) records the target space, ordering, ties, abstentions, thresholds and adaptation of the one-to-many prompt. The matching input generator reads the same header positions as E. No gold role, gold shortlist or cell sample is supplied to these matchers. COMA uses an isolated environment to avoid changing the pipeline dependencies. The prompt baseline uses the main environment and local server.
+Both [matchers](configs/MATCHING.md) use the headers from E. Run COMA in a
+separate environment.
 
 ```sh
 mkdir -m 700 "$work/matching"
@@ -111,39 +152,35 @@ python tools/matching_inputs.py "$work/work-E" "$work/matching/inputs.json"
 uv venv --python 3.13 "$work/valenv"
 uv pip install --python "$work/valenv/bin/python" -r tools/requirements-coma.txt
 "$work/valenv/bin/python" -B tools/match_coma.py "$work/matching"
+```
+
+After exporting the main series, use A’s server for the prompt comparison
+and score both matchers.
+
+```sh
 python tools/match_prompt.py "$work/matching"
 python tools/score_matching.py "$work/matching" "$work/repeat/items.json" "$work/repeat/matching.json"
 ```
 
-COMA uses Valentine’s Python implementation of COMA 3.0. The second comparator is an adaptation of the published prompt design. A single positive decision is evaluated per input position. Outputs for integrated policies are also evaluated after projection to the schema defining the property. The standard integrated score separately allows any acceptable binding per column. Avoid comparing these task-specific counts to F1 on unrelated benchmarks.
-
 ## Worked example and wording check
 
-The [example](analyses/example/trace.json) traces the name of the enforcement officer in Sections 3.2–3.5. In A the model chose `Person:name` for column `c6`. A later rule checked the key, so the last decision is recorded as `rule`. The trace also records six rejected links and the two final links. To inspect your own runs of A and D, use `python analyses/example/trace.py "$work"`.
+The [worked example](analyses/example/trace.json) shows how A assigned
+`Person:name` to column `c6`. A later rule checked the key. Inspect your
+own A and D runs with `python analyses/example/trace.py "$work"`.
 
-Configuration C covered 137 columns. A post hoc check used the same inputs and asked for a property alone during binding and repair. It covered 143 columns, gaining nine and losing three. The number of recovered relations fell from 24 to 23. The paired tests use the 137-column result. Run `python3 analyses/wording/compare.py` to recalculate Table S7 from the [paired outcomes](analyses/wording/comparison.json), with no model or source files.
-
-For a fresh wording check, keep the local server running after the main series. Run these commands in the first terminal. They reuse the upstream responses from A and compare the two runs of C. Choose a new output directory each time.
+The [alternative wording](analyses/wording/comparison.json) for C matched 143
+columns. The main analysis uses the original 137. To repeat this exploratory
+check with the local server, run the following after A and C.
 
 ```sh
 python analyses/wording/cwording.py "$work/check-C" "$work/work-A" &&
     python analyses/wording/compare.py "$work" "$work/check-C" > "$work/check-C/paired.json"
 ```
 
-## Sensitivity and strict replay
-
-The [additional protocol](configs/SENSITIVITY.md) fixes the comparison at 12 and 48 candidates against the 24-candidate A. Keep the model running for the first command. It regenerates only model binding and repair. Stop the server before the second command for a strict replay with generation disabled. Run the commands in the first terminal.
-
-```sh
-python tools/replay_variants.py "$work" --out "$work/sensitivity" 12 48
-python tools/replay_variants.py "$work" --out "$work/sensitivity" 24
-```
-
-For a strict replay, keep the responses from the corresponding run of A. The check requires identical source scores, intermediate plans and final structures.
-
 ## Optional deployment and memory checks
 
-The three live client tests need the same local server. Run them after the experiments that generate new responses and before stopping the server for strict replay. An isolated working directory supplies the model identity without changing the packaged defaults.
+To test the running server without changing the project defaults, use a
+separate directory.
 
 ```sh
 mkdir -m 700 "$work/live-test"
@@ -154,14 +191,27 @@ cp configs/A.toml "$work/live-test/ftmap.toml"
 )
 ```
 
-The upstream synthetic test for a birth date asked the model to select a participant–property pair but accepted only a bare property or abstention in its JSON schema. The model abstained. We kept the same synthetic prompt and the same required property, supplied the production binding schema and checked both the column and the selected pair. All three live tests then passed. This correction is confined to the test. It did not change the pipeline or any experimental result.
+Run memory benchmarks separately with `python -m pytest -q -m slow -rxXs`.
+The million-row test exceeds the 600 MB memory limit. This is an expected failure.
 
-The resource checks are separate from the scoring experiment. Run `python -m pytest -q -m slow -rxXs` from the project root on a machine with adequate free memory and temporary space. These checks generate large synthetic files and load two public workbooks. The upstream suite marks the 600 MB total-memory ceiling on the million-row test as an expected failure. This limit applies to the entire process, including the input table.
+## Sensitivity and strict replay
 
-## Reading the original source comments
+For the [shortlist comparison](configs/SENSITIVITY.md), keep the server
+running. Only binding and repair generate new responses.
 
-The source snapshot retains historical references to development notes and local run labels. The files needed for this study are listed in [the input checks](evidence/repeat/checks.json). Use the commands above for the current test suite and resource checks. The same team evaluated both sets of configurations on the development sources.
+```sh
+python tools/replay_variants.py "$work" --out "$work/sensitivity" 12 48
+```
+
+**Stop the server** before replaying your own run of A. This requires its
+saved responses. The check compares plans, final structures and scores at
+the original limit of 24 candidates.
+
+```sh
+python tools/replay_variants.py "$work" --out "$work/sensitivity" 24
+```
 
 ## Distribution boundary
 
-Never archive a complete workspace, `prompts.jsonl`, profile, normalized file, statement log, derived graph or full model response. The evidence exports are limited to input identifiers, checksums, configuration, counts, ontology choices and scoring decisions. Public input files may include personal data. Reuse rights for inputs, reference data and vocabularies require separate consideration from the [software license](NOTICE.md).
+Keep prompts, raw responses, cell samples, normalized tables and graphs in
+the private workspace. Review exports and [reuse terms](NOTICE.md) before sharing.

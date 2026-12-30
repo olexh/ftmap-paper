@@ -1,4 +1,4 @@
-"""Export source names and ontology terms only, never rows or reference labels."""
+"""Export headers and ontology terms without rows or reference labels."""
 from __future__ import annotations
 import json
 from pathlib import Path

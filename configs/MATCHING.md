@@ -1,10 +1,48 @@
-# Published matching baselines
+# Published column matchers
 
-This is a transfer of two schema-matching methods to a property-prediction task. No inferred or gold role, shortlist, example cell, score, key, edge or target instance is provided to either matcher. Use the public source profiles to take the header and distinct secondary label in column order. Whitespace is collapsed. Missing names abstain and repeated names within a table share COMA results. Keep all 337 positions, including blanks. The source name is the public filename and sheet. Evaluate top-1 by the first emitted property in the saved structure for ftmap, before any gold matching. Also report the usual any-acceptable ftmap measure. The different input budgets (a table and examples for ftmap) preclude an architecture-only conclusion.
+[Run the comparison](../REPRODUCING.md#published-column-matchers) · [View the results](../evidence/repeat/matching.json)
 
-The target is the complete vocabulary of bindable literal properties on concrete FtM schemata, collapsed at the schema that declares each inherited property. Use alphabetical qualified names and English labels with the packaged Ukrainian label where available. This exposes no gold role. An ancestor spelling counts when accepted under evaluator v6. Report the number of feasible gold columns for this catalogue and a separate sensitivity check with the same canonicalisation of ftmap outputs. Do not tune thresholds on any labels.
+## Inputs
 
-1. **Valentine COMA** (https://github.com/delftdata/valentine), version 1.1.1. For each table, schema-only matching against one table of qualified properties. Both tables have headers only. Use the package defaults (schema on, instances off, delta 0.15, threshold 0, max_n 0). Choose the highest returned positive score and break exact ties lexicographically by qualified name. No returned match means abstention. Use bilingual targets as the main comparison and English only as a language sensitivity check.
-2. **1-to-N prompt adaptation** of Parciak et al., *Schema Matching with Large Language Models: an Experimental Study*, TaDA 2024 (https://vldb.org/workshops/2024/proceedings/TaDA/TaDA.8.pdf), §2. One source attribute per call versus the entire target. The original uses table and attribute descriptions and three-way decisions. Here there are no source data dictionaries. Use file and sheet names plus the observed column name, the same target names as COMA, and short ontology descriptions. Preserve the entire target in a common prefix. Request an ordered list of positive property IDs, treating the rest as unspecified negatives or unknown. Keep only the first listed identifier, without falling back to a later one. Invalid JSON, unlisted first choice or an empty answer means abstention. No retry on a model failure. Same pinned Gemma deployment, greedy decoding, no ftmap grammar, no reasoning channel or external service. This is an adaptation, not a reproduction of the paper's clinical benchmark.
+Use all 337 column positions in source order. Combine each header with its
+secondary label if distinct, collapse whitespace and abstain on blanks.
+Both matchers receive table and column names. Neither receives cell values,
+reference roles, shortlists, keys or links.
 
-The estimands are accepted first bindings over 215 property columns, accepted among bound property columns, abstentions and any assignment on 122 other columns. Report a separate evaluator-v6 error count on those 122. Show only descriptive results. Do not assign graph or executable-mapping scores to schema matchers.
+The catalogue contains 426 bindable literal properties of concrete
+FollowTheMoney schemas. List inherited properties once under the declaring
+schema. Sort by qualified name and include English labels and available
+Ukrainian translations. Every eligible column has an accepted target.
+
+## COMA
+
+Run [Valentine 1.1.1](https://github.com/delftdata/valentine) on two empty
+tables with headers only. Match each source table against the catalogue.
+Repeated headers within a table share a result.
+
+- Use `use_schema=True`, `use_instances=False`, `delta=0.15`, `threshold=0` and `max_n=0`.
+- Take the highest positive score. Break ties alphabetically by qualified name.
+  Abstain if there is no positive score.
+- Run once with bilingual labels and once with English labels only.
+
+## One-to-many prompt
+
+We adapted [Parciak et al. (TaDA 2024, section 2)](https://vldb.org/workshops/2024/proceedings/TaDA/TaDA.8.pdf).
+Each request pairs a single header and its file and sheet names with the
+entire bilingual catalogue and short property descriptions. The model ranks
+positive matches. Only the first ID counts. An empty list, invalid first ID
+or malformed response counts as abstention.
+
+Use A’s local model with greedy decoding, no grammar and reasoning disabled.
+Do not retry failed calls or tune thresholds on the references.
+
+## Scoring
+
+Compare the first choice with evaluator v6 on 215 property columns. Report
+coverage, precision among assigned columns and abstentions. Count assignments
+and errors separately on the other 122 positions.
+
+For ftmap, take the first emitted property before consulting the reference.
+Also score its declaring-schema form and report coverage with any accepted
+binding. The comparison is descriptive. Only ftmap sees examples and produces
+an executable mapping.

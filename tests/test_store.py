@@ -1,4 +1,3 @@
-# tests/test_store.py
 import json
 import os
 import pathlib
@@ -10,13 +9,7 @@ from ftmap.workspace import create_workspace, open_workspace
 
 
 def _fixture(tmp_path):
-    """A real committed generation, built the way the pipeline builds one.
-
-    Hand-laying files under `<out>/<safe_id>/` used to be enough, and it is
-    exactly the shape the manifest replaced: that layout is a LEGACY workspace
-    now, readable and read-only, so a store test that wrote into one would be
-    testing a path production no longer takes.
-    """
+    """Commit a source through the same workspace API the pipeline uses."""
     workspace = create_workspace(str(tmp_path / "work"))
     d = pathlib.Path(workspace.staging_dir(label="sid__s"))
     (d / "summary.json").write_text(json.dumps({
@@ -57,14 +50,7 @@ def _fixture(tmp_path):
 
 
 def test_lists_sources_with_their_counts(tmp_path):
-    """`summaries()` is the one read the API's rows are built from.
-
-    There was a second, narrower projection — `list_sources` — whose `reviewed`
-    field was `bool(overrides)`, the answer `review_state`'s own docstring calls
-    wrong in both directions. No dashboard read it; only these tests did, which
-    is the whole reason it survived. Review state is asserted through
-    `review_state` below, which is what the contract actually publishes.
-    """
+    """The source list and the detailed view should agree on counts."""
     s = DecisionStore(_fixture(tmp_path))
     assert s.source_ids() == ["sid__s"]
     summaries = s.summaries()
@@ -91,7 +77,6 @@ def test_an_override_wins_and_survives_a_restart(tmp_path):
     card = {c["column"]: c for c in fresh.source("sid__s")["cards"]}["c1"]
     assert card["prop"] == "Person:position"
     assert card["decided_by"] == "analyst"
-    # And the row's own count of it moves, which is what the review app reads.
     assert fresh.override_revision("sid__s") == 1
 
 
@@ -115,9 +100,7 @@ def test_clear_removes_the_override(tmp_path):
 
 
 def test_an_uncommitted_tail_is_ignored_rather_than_read(tmp_path):
-    """A process killed between the write and the manifest replacement leaves
-    a line nobody finished making. The manifest records how many BYTES the
-    workspace stands behind, so the tail is invisible rather than half-read."""
+    """A crash can leave extra bytes beyond the committed prefix."""
     out = _fixture(tmp_path)
     store = DecisionStore(out)
     store.record("sid__s", "c0", "Person:name", "person", "committed")
@@ -132,10 +115,7 @@ def test_an_uncommitted_tail_is_ignored_rather_than_read(tmp_path):
 
 
 def test_an_edited_committed_prefix_is_refused(tmp_path):
-    """Append-only means append-only. Bytes changing underneath the committed
-    prefix means something other than this program edited an analyst's
-    record, and reading it as if nothing happened is the one response that
-    cannot be right."""
+    """A changed prefix indicates that an earlier decision was rewritten."""
     from ftmap.review.store import DecisionLogCorrupt
 
     out = _fixture(tmp_path)
@@ -153,8 +133,7 @@ def test_an_edited_committed_prefix_is_refused(tmp_path):
 
 
 def test_approval_and_override_are_independent_projections(tmp_path):
-    """R7. Neither can be inferred from the other, and the single `reviewed`
-    boolean they replaced was wrong in both directions."""
+    """Approval and correction are independent parts of the review history."""
     out = _fixture(tmp_path)
     store = DecisionStore(out)
 
@@ -173,8 +152,7 @@ def test_approval_and_override_are_independent_projections(tmp_path):
 
 
 def test_an_approval_only_event_does_not_advance_the_override_revision(tmp_path):
-    """Otherwise approving a source would make it stale against itself, and
-    the analyst would be sent to rerun output nothing had changed."""
+    """Approval alone should leave the current mapping up to date."""
     out = _fixture(tmp_path)
     store = DecisionStore(out)
     store.approve("sid__s")

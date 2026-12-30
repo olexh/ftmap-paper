@@ -1,13 +1,4 @@
-# tests/test_fsutil.py
-"""The durable-write primitive and the input snapshot store.
-
-Both are about a claim that cannot be checked after the fact: that the bytes a
-run reports on are the bytes it read, and that a workspace interrupted at any
-moment holds whole artefacts rather than halves of two. The tests are written
-against the SEQUENCE of syscalls where the outcome is otherwise invisible —
-a write that skipped the parent-directory sync looks identical to one that did
-not, right up until the machine loses power.
-"""
+"""Check atomic writes, permissions and immutable copies of input files."""
 
 import errno
 import hashlib
@@ -30,8 +21,6 @@ def test_a_durable_write_replaces_the_file_whole(tmp_path):
 
 
 def test_a_failed_write_leaves_the_previous_file_and_no_debris(tmp_path):
-    """The destination name is never opened for writing, so there is no
-    half-file to recover from — only a temp file to remove."""
     target = tmp_path / "manifest.json"
     target.write_text("old", encoding="utf-8")
     with pytest.raises(RuntimeError):
@@ -43,8 +32,7 @@ def test_a_failed_write_leaves_the_previous_file_and_no_debris(tmp_path):
 
 
 def test_a_keyboard_interrupt_is_cleaned_up_like_any_other_failure(tmp_path):
-    """`except Exception` would not have caught this, and Ctrl-C mid-run is
-    the case the whole module exists for."""
+    """KeyboardInterrupt bypasses handlers that catch only Exception."""
     target = tmp_path / "manifest.json"
     with pytest.raises(KeyboardInterrupt):
         with durable_write(str(target), text=True) as fh:
@@ -55,8 +43,7 @@ def test_a_keyboard_interrupt_is_cleaned_up_like_any_other_failure(tmp_path):
 
 
 def test_the_file_is_created_at_its_final_mode_not_chmod_ed_after(tmp_path):
-    """The window between `open` and `chmod` is a window in which an artefact
-    carrying real cell values is world readable."""
+    """Set permissions at creation to avoid a window of public access."""
     modes: list[int] = []
     private, published = tmp_path / "p.json", tmp_path / "q.json"
     with durable_write(str(private), text=True) as fh:
@@ -71,10 +58,7 @@ def test_the_file_is_created_at_its_final_mode_not_chmod_ed_after(tmp_path):
 
 
 def test_the_temp_file_is_made_in_the_destination_directory(tmp_path):
-    """`os.replace` is atomic only WITHIN a filesystem, and the system temp
-    directory is routinely a different one — on this machine `/tmp` and a
-    workspace under `$HOME` can be two volumes. A cross-device staging file
-    turns the atomic rename into a copy with a window in it."""
+    """Atomic replacement requires both paths on the same filesystem."""
     target = tmp_path / "deep" / "manifest.json"
     seen: list[str] = []
     with durable_write(str(target), text=True) as fh:
@@ -85,14 +69,7 @@ def test_the_temp_file_is_made_in_the_destination_directory(tmp_path):
 
 def test_the_syscall_order_is_data_then_replace_then_parent_directory(
         tmp_path, monkeypatch):
-    """The step that is easiest to omit and hardest to notice.
-
-    Without the parent-directory sync the file's CONTENT is durable and the
-    directory entry naming it is not, so a crash can leave the old name
-    pointing at the old inode with the new data stranded. Nothing about the
-    resulting workspace looks wrong until it is read after a power cut, which
-    is why this is asserted as a sequence rather than as an outcome.
-    """
+    """Synchronize the parent directory after replacing the file."""
     import ftmap.fsutil as fsutil
 
     events: list[str] = []
@@ -116,10 +93,7 @@ def test_the_syscall_order_is_data_then_replace_then_parent_directory(
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="F_FULLFSYNC is Darwin's")
 def test_on_darwin_a_data_file_gets_f_fullfsync(tmp_path, monkeypatch):
-    """macOS's `fsync(2)` returns once the data reaches the DRIVE'S CACHE —
-    its own manual page says so and points at `F_FULLFSYNC` for a flush to
-    permanent storage. A durability claim resting on `fsync` alone here is a
-    claim about a buffer."""
+    """macOS needs F_FULLFSYNC to flush the drive cache."""
     import ftmap.fsutil as fsutil
 
     calls: list[int] = []
@@ -134,9 +108,6 @@ def test_on_darwin_a_data_file_gets_f_fullfsync(tmp_path, monkeypatch):
 
 def test_a_filesystem_that_refuses_full_fsync_falls_back_rather_than_failing(
         tmp_path, monkeypatch):
-    """The documented fallback, which is also every non-Darwin platform's
-    only path. Exercised here on whatever this is, so the branch is covered
-    on both."""
     import ftmap.fsutil as fsutil
 
     fell_back: list[int] = []
@@ -152,8 +123,7 @@ def test_a_filesystem_that_refuses_full_fsync_falls_back_rather_than_failing(
 
 
 def test_an_unexpected_fcntl_error_is_not_swallowed(tmp_path, monkeypatch):
-    """ENOTSUP means "this filesystem cannot"; EIO means the write failed.
-    Treating them alike would turn a real durability failure into silence."""
+    """An unsupported operation allows fallback. An I/O error must propagate."""
     import ftmap.fsutil as fsutil
 
     monkeypatch.setattr(fsutil, "_DARWIN", True)
@@ -163,9 +133,6 @@ def test_an_unexpected_fcntl_error_is_not_swallowed(tmp_path, monkeypatch):
     with pytest.raises(OSError):
         with fsutil.durable_write(str(tmp_path / "m.json"), text=True) as fh:
             fh.write("{}")
-
-
-# ---------------------------------------------------------------- snapshots
 
 
 def _input(tmp_path, name, content=b"col\n1\n"):
@@ -183,15 +150,11 @@ def test_a_snapshot_is_hashed_and_copied_in_one_pass(tmp_path):
     assert digest == hashlib.sha256(raw).hexdigest()
     assert pathlib.Path(path).read_bytes() == raw
     assert oct(os.stat(path).st_mode)[-3:] == "600"
-    # The extension is kept because `io.tabular.read_source` dispatches on it;
-    # a digest alone would make every input a CSV.
+    # The reader selects its parser from the extension.
     assert path.endswith(".csv")
 
 
 def test_one_snapshot_serves_every_sheet_rerun_and_generation(tmp_path):
-    """Content-addressed, so the eleven duplicate-content pairs measured in
-    `raw_835` are eleven files rather than twenty-two — and a rerun of the
-    same source rewrites nothing that another reader is already open on."""
     store = SnapshotStore(str(tmp_path / "work"))
     source = _input(tmp_path, "a.csv")
     copy = _input(tmp_path, "b_copy.csv")
@@ -206,8 +169,7 @@ def test_one_snapshot_serves_every_sheet_rerun_and_generation(tmp_path):
 
 
 def test_mutating_the_original_input_does_not_reach_the_snapshot(tmp_path):
-    """The failure this whole class is for: a digest recorded once at
-    inventory, while every later stage re-opened the ORIGINAL path."""
+    """Every pass should read the bytes seen at inventory time."""
     store = SnapshotStore(str(tmp_path / "work"))
     source = _input(tmp_path, "a.csv", b"before\n")
     digest, path = store.capture(source, ".csv")
@@ -218,9 +180,7 @@ def test_mutating_the_original_input_does_not_reach_the_snapshot(tmp_path):
 
 
 def test_a_corrupted_snapshot_fails_closed_rather_than_being_read(tmp_path):
-    """Immutable by contract, not by permission. The owner can still write to
-    it, a filesystem can still corrupt it, and a backup restore can still put
-    an older one back — so the bytes are re-hashed before they are trusted."""
+    """Even a read-only snapshot can be changed by its owner."""
     store = SnapshotStore(str(tmp_path / "work"))
     digest, path = store.capture(_input(tmp_path, "a.csv"), ".csv")
     pathlib.Path(path).write_bytes(b"tampered\n")

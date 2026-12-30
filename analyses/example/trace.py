@@ -1,8 +1,6 @@
-"""Read only the item and metadata fields needed for the example in Sections 3.2–3.5.
+"""Trace the worked example in A and D without exporting cell values.
 
-python trace.py /path/to/main-experiments
-Workspaces produced by a fresh generation can give different answers. Do not distribute
-the workspaces. This script exports no cell contents, model explanations or local paths.
+    python analyses/example/trace.py WORK
 """
 import csv
 import hashlib

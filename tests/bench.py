@@ -1,22 +1,7 @@
-# tests/bench.py
-"""Peak RSS and wall clock, measured in a subprocess that does one thing.
+"""Measure peak memory and elapsed time in a fresh process.
 
-WHY A SUBPROCESS. `ru_maxrss` is a high-water mark for the whole process and it
-never goes down. Measured in the pytest process it reports the largest thing any
-test has done since the session started, which is a number about test ordering.
-A fresh interpreter per measurement is the only way the figure means what it
-says.
-
-WHY A WARM-UP. Importing openpyxl, followthemoney and the ftmap modules costs
-about 50 MB before a single byte of data is read, and that cost belongs to the
-interpreter rather than to the thing under test. The warm-up read pays it inside
-the measured process, so the reported peak is the floor plus the work — not a
-number that would look different on a machine with a different import graph.
-
-The ceilings themselves are NOT here. They are in
-`docs/measurements/2026-08-25-scale-ceilings.md`, registered before the code
-they grade was touched, and imported by the tests that enforce them so the two
-cannot drift.
+Warm up the reader before timing. Each process has its own peak RSS, so earlier tests
+cannot inflate the measurement.
 """
 
 from __future__ import annotations
@@ -72,11 +57,7 @@ _HARNESS = textwrap.dedent('''
 
 
 def measure(body: str, timeout: float = 900) -> Measurement:
-    """Run `body` in a fresh interpreter and report what it cost.
-
-    `body` is Python source. Assign to `result` for anything the caller needs
-    back; it is round-tripped through JSON, so it has to be plain data.
-    """
+    """Run a Python snippet and return its JSON-compatible result with resource usage."""
     script = _HARNESS.format(repo=REPO, body=body)
     proc = subprocess.run([sys.executable, "-c", script], cwd=REPO,
                           capture_output=True, text=True, timeout=timeout)

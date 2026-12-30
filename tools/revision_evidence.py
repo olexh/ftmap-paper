@@ -1,4 +1,4 @@
-"""Export value-free, source-aligned evidence and verify the comparison design."""
+"""Check the seven runs and export scores and decisions without cell values."""
 from __future__ import annotations
 import argparse
 from collections import Counter

@@ -1,18 +1,4 @@
-# tests/test_etalon_corpus.py
-"""The gold standard, checked against the bytes it was written from.
-
-An etalon is the measuring instrument, and until now nothing verified that it
-still described its source. `sha256` was recorded and only ever used to FIND a
-run's summary; the headers, the key columns and — since 2026-08-29 — the
-instance counts were assertions no test could contradict. A number mistyped
-into a reference file scores every run against it for as long as it stands.
-
-Marked `corpus` and deselected by default: these read the real files under
-`corpus-external/`, which are hundreds of megabytes and are not in a clean
-checkout. `scripts/verify.sh` runs them. A source the machine does not have is
-skipped BY NAME, and `test_the_corpus_is_present` fails when none is there at
-all, so a green run cannot mean "checked nothing".
-"""
+"""Check the references against the included registers with pytest -m corpus."""
 
 from __future__ import annotations
 
@@ -54,39 +40,26 @@ def _frame(doc, source):
 
 
 def _instances(frame, entity) -> int:
-    """What the source holds, computed the way the etalon means it.
-
-    Distinct values of the key columns, over the rows the entity is built
-    from — `rows` names those for a bloc of a polymorphic table, and every
-    row otherwise.
-    """
+    """Count distinct complete keys on the rows selected for this entity."""
     picked = range(len(frame.rows))
     if entity.rows:
         selector = column_values(frame, entity.rows[0])
         picked = [i for i in picked if selector[i] == entity.rows[1]]
     columns = [column_values(frame, c) for c in entity.keys]
     seen = {tuple(col[i] or "" for col in columns) for i in picked}
-    # Every part filled. A composite key with a part empty builds no entity
-    # — followthemoney computes no id and skips the row — so a count that
-    # admitted partial tuples was a count of something no run can emit.
+    # FollowTheMoney cannot form an ID from a partial composite key.
     return len({s for s in seen if all(s)})
 
 
 def test_the_corpus_is_present():
-    """A file every other test here skips on is a suite that proves nothing."""
     present = [p for p in ETALONS
                if os.path.exists(os.path.join(ROOT, load(p, CAT).path))]
-    assert present, ("no etalon's source is on this machine; these tests would "
-                     "all skip and report green")
+    assert present, "Missing study inputs. Restore corpus-external/ from the repository."
 
 
 @pytest.mark.parametrize("path", ETALONS, ids=os.path.basename)
 def test_the_source_is_the_bytes_the_etalon_was_written_from(path):
-    """The one fact the etalon already recorded and nothing checked.
-
-    A publisher reissuing a file under the same name is the case this exists
-    for: every answer below it was written about different bytes.
-    """
+    """A publisher can replace a file without changing its name."""
     doc, source = _doc(path)
     digest = hashlib.sha256()
     with open(source, "rb") as fh:
@@ -97,33 +70,19 @@ def test_the_source_is_the_bytes_the_etalon_was_written_from(path):
 
 @pytest.mark.parametrize("path", ETALONS, ids=os.path.basename)
 def test_every_declared_column_is_the_column_the_file_has(path):
-    """Column ids are positional, so a shifted file silently re-targets every
-    answer in the etalon onto its neighbour."""
+    """Column IDs are positional, so a shift would change the meaning of every answer."""
     doc, source = _doc(path)
     frame = _frame(doc, source)
-    # THE HEADER OR THE LABEL. A two-row header gives a column both — the ship
-    # register's `№ з/п` is on the first line and its own header on the second
-    # — and an etalon quotes whichever names the column for a reader. Either
-    # satisfies this check; what it is really asking is that the etalon's `c7`
-    # is still the file's `c7`.
+    # Either header row can supply the label in a reference.
     headers = {c.id: [h for h in (c.header, c.label) if h] for c in frame.columns}
     for column in doc.columns:
         assert column.id in headers, f"{column.id} is not a column of {doc.path}"
         if column.header is None:
             continue
         if not headers[column.id]:
-            # THE READER RECOVERS NO HEADER FOR THIS COLUMN, so there is
-            # nothing to compare the etalon's quotation against. One column
-            # in each of the three shape-stress sources is like this — the
-            # padded sheet's `Примітка`, the lease register's `№ з/п`, a
-            # header that is a single space — and that they read as empty is
-            # a fact about the file the etalon exists to record, not a drift
-            # between the two.
+            # The position is known even when the reader found no label.
             continue
-        # THE ANNOTATOR ELIDES A LONG HEADER. Several etalons write
-        # `Дата видачі… / термін дії` for a header of eighty characters,
-        # because the file is quoted for a reader as well as for a machine.
-        # An elision is checked on the parts either side of it.
+        # An ellipsis in the reference preserves both ends of a long header.
         if "…" in column.header:
             head, _, tail = column.header.partition("…")
             matched = any(a.startswith(head.rstrip()) and a.endswith(tail.lstrip())
@@ -137,13 +96,6 @@ def test_every_declared_column_is_the_column_the_file_has(path):
 
 @pytest.mark.parametrize("path", ETALONS, ids=os.path.basename)
 def test_every_instance_count_is_what_the_source_holds(path):
-    """The counts written on 2026-08-29, recomputed.
-
-    They were derived from the bytes and cross-checked against the
-    annotator's prose; this is what keeps them true afterwards. An etalon
-    whose count no longer matches its file is scoring every run against a
-    number nobody can reach.
-    """
     doc, source = _doc(path)
     counted = [e for e in doc.entities if e.instances is not None]
     if not counted:
@@ -157,8 +109,6 @@ def test_every_instance_count_is_what_the_source_holds(path):
 
 @pytest.mark.parametrize("path", ETALONS, ids=os.path.basename)
 def test_a_row_selector_selects_some_rows_and_not_all_of_them(path):
-    """A bloc that selects nothing is an entity no run can produce; a bloc
-    that selects everything is not a bloc."""
     doc, source = _doc(path)
     selected = [e for e in doc.entities if e.rows]
     if not selected:

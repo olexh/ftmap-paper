@@ -43,12 +43,7 @@ def test_excel_sheets_become_separate_grids_and_merges_are_reported(tmp_path):
 
 
 def test_an_integral_float_cell_is_read_as_the_integer_it_is():
-    """xlrd hands every numeric cell over as a float, so a year typed as 2006
-    arrives as `2006.0` — and a date canonicalizer refuses it, an identifier
-    canonicalizer keeps the `.0`, and the model, shown `2006.0`, declines
-    `buildDate` for a column of years. Measured on the aircraft register: 872
-    of 872 build years shaped `dddd.d`, acceptance 0.00. A float that IS an
-    integer is written as one; a real fraction is left alone."""
+    """xlrd returns floats even for whole numbers such as years."""
     assert _cell(2006.0) == "2006"
     assert _cell(-3.0) == "-3"
     assert _cell(3.5) == "3.5"
@@ -65,9 +60,7 @@ def test_sha256_is_stable(tmp_path):
 
 
 def test_xls_named_file_that_is_really_xlsx_falls_back(tmp_path):
-    # Common in the real corpus: a workbook saved as XLSX but named .xls.
-    # xlrd 2.x cannot open it (XLSX support was dropped), so read_source
-    # must catch that failure and retry with the openpyxl-based reader.
+    # The file extension can disagree with the workbook format.
     p = tmp_path / "e.xls"
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -81,9 +74,7 @@ def test_xls_named_file_that_is_really_xlsx_falls_back(tmp_path):
 
 
 def test_blank_row_is_not_dropped(tmp_path):
-    # A reader that silently skipped a blank row would shift every later row
-    # index, and provenance in the final output would then point at the
-    # wrong cell. The blank line must survive as a row of its own.
+    # Dropping an empty row would shift every later provenance reference.
     p = tmp_path / "f.csv"
     p.write_text("a,b\n1,2\n\n3,4\n", encoding="utf-8")
     grids = read_source(str(p))
@@ -93,12 +84,7 @@ def test_blank_row_is_not_dropped(tmp_path):
 
 
 def test_formatting_only_columns_past_the_data_are_not_read_as_columns(tmp_path):
-    """A style applied to an unused column extends openpyxl's `max_column`, and
-    `iter_rows` pads every row out to it. Measured on `data/files`: one sheet
-    reports 2 575 columns where 34 hold anything, another reports Excel's full
-    16 384 where 30 do — 39 million cells built, held and profiled for thirty
-    real ones. Trailing padding is not data the file has, and dropping it moves
-    no surviving column, because every one of them is to its left."""
+    """Formatting alone can extend a worksheet to Excel’s full width."""
     p = tmp_path / "padded.xlsx"
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -113,10 +99,7 @@ def test_formatting_only_columns_past_the_data_are_not_read_as_columns(tmp_path)
 
 
 def test_an_empty_column_between_two_populated_ones_is_kept(tmp_path):
-    """Only TRAILING padding goes. An empty column inside the data is a column
-    the file really has, and dropping it would shift every column to its right
-    — which is the provenance the row-keeping contract above exists to
-    protect, one axis over."""
+    """Keep gaps between columns so later IDs retain their positions."""
     p = tmp_path / "gap.xlsx"
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -129,9 +112,7 @@ def test_an_empty_column_between_two_populated_ones_is_kept(tmp_path):
 
 
 def test_a_trailing_column_that_holds_only_a_header_is_kept(tmp_path):
-    """A header with no values under it is a column the source declares and
-    `profile` reports as unfilled. Only a column with nothing anywhere in it,
-    header included, is padding."""
+    """A header alone is enough to declare a column."""
     p = tmp_path / "header-only.xlsx"
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -144,9 +125,7 @@ def test_a_trailing_column_that_holds_only_a_header_is_kept(tmp_path):
 
 
 def test_a_merge_reaching_past_the_trimmed_width_is_clamped(tmp_path):
-    """A title merged across the formatted extent must not survive as a merge
-    over columns that no longer exist: `layout` fills merged cells forward, and
-    a merge past the last column would fill nothing at an index no row has."""
+    """Clamp merged title cells to the retained grid."""
     p = tmp_path / "wide-merge.xlsx"
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -161,22 +140,10 @@ def test_a_merge_reaching_past_the_trimmed_width_is_clamped(tmp_path):
 
 
 def test_a_utf8_file_cut_mid_character_by_the_sampler_is_still_utf8(tmp_path):
-    """The sampler reads a fixed 200 000 bytes, and a Cyrillic file whose cut
-    lands inside a two-byte character raised `UnicodeDecodeError` for the
-    TRUNCATION rather than for the file. cp1251 decodes any byte sequence, so
-    it won the fallback and every value came out as mojibake — silently,
-    because nothing after this ever sees the bytes again.
-
-    Measured on `corpus-external/person-graph/ua_land_valuers_register.csv`
-    on 2026-08-29: a clean UTF-8 file, read as cp1251, 2 892 rows of names
-    like `Антипенко Ірина Вікторівна` emitted as
-    `РђРЅС‚РёРїРµРЅРєРѕ Р†СЂРёРЅР° Р’С–РєС‚РѕСЂС–РІРЅР°`.
-    """
+    """The byte limit can split a multibyte character in an otherwise valid file."""
     p = tmp_path / "big.csv"
     row = "Коваленко Іван Петрович,Сумська область\n"
-    # THE CUT HAS TO LAND INSIDE A CHARACTER or the test proves nothing, and
-    # where it lands depends on the header's length — so the header is padded
-    # until it does.
+    # Force the sample boundary into the middle of a character.
     for pad in range(4):
         text = "ім'я,область" + "x" * pad + "\n" + row * 12_000
         raw = text.encode("utf-8")[:200_000]
@@ -187,19 +154,13 @@ def test_a_utf8_file_cut_mid_character_by_the_sampler_is_still_utf8(tmp_path):
     else:
         raise AssertionError("no padding put a character across the 200 000th byte")
     p.write_text(text, encoding="utf-8")
-    # Either UTF-8 spelling is right — `utf-8-sig` differs only in stripping a
-    # BOM this file does not have. What must not happen is cp1251, which
-    # decodes the same bytes into mojibake without failing.
     encoding = sniff_encoding(str(p))
     assert encoding in ("utf-8", "utf-8-sig")
     assert p.read_text(encoding=encoding).startswith("ім'я")
 
 
 def test_a_small_file_cut_mid_character_is_readable_with_its_answer(tmp_path):
-    """The whole file fits in the sniffer's sample, so a trailing half
-    character is the FILE's truncation, not the sampler's. `final=False`
-    treated it as the sampler's: the file sniffed as UTF-8 and the strict
-    full read then raised where the old cp1251 fallback had processed it."""
+    """A truncated character at the actual end of a file differs from a sample cutoff."""
     p = tmp_path / "cut.csv"
     p.write_bytes("ПІБ\nКоваленко Іван".encode("utf-8")[:-1])
     enc = sniff_encoding(str(p))
@@ -208,9 +169,7 @@ def test_a_small_file_cut_mid_character_is_readable_with_its_answer(tmp_path):
 
 
 def test_a_header_delimited_unlike_its_body_is_split_on_its_own_delimiter(tmp_path):
-    """The Ministry of Justice debtors register: `A;B;C` over comma-delimited
-    quoted rows. The sniffer picks the body's comma and the header came
-    through as one cell, which the layout then read as a title."""
+    """The header can use semicolons even when the data rows use commas."""
     from ftmap.io.tabular import read_source
     p = tmp_path / "erb.csv"
     p.write_text('DEBTOR_NAME;DEBTOR_CODE;VD_CAT\r\n'

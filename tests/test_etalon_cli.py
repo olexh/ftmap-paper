@@ -1,11 +1,4 @@
-"""`ftmap etalon` as automation sees it: exit status and stderr.
-
-The 2026-08-31 follow-up review's P1: the command printed that an invalid
-ledger was not eligible for publication and then exited 0, so any script
-checking `$?` published it anyway. And its P2: an archived version-1 summary
-scored with no visible marker, reading exactly like a vouched evaluator-2
-report.
-"""
+"""Check exit status for invalid ledgers and warnings for older summaries."""
 
 import json
 
@@ -39,7 +32,7 @@ edges: []
 
 
 def _workspace(tmp_path, coverage_totals):
-    """A legacy-scan workspace holding one summary for the etalon's bytes."""
+    """Build an older workspace with one matching summary."""
     out = tmp_path / "out"
     (out / "src1").mkdir(parents=True)
     summary = {

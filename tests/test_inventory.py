@@ -1,9 +1,4 @@
-# tests/test_inventory.py
-"""`source_id` is `sha256[:12]/<sheet>` precisely so identical content is one
-source (see `inventory.py`'s module docstring). These tests are the guard on
-that claim: C2 found that the code built one `SourceRef` per PATH and never
-deduplicated, so the same file under two paths — a copy, a symlink target
-walked twice — was counted as two sources."""
+"""Identify sources by content and sheet, with collision checks for directory names."""
 
 import openpyxl
 import pytest
@@ -12,9 +7,6 @@ from ftmap.inventory import SourceRef, _path_prefix, inventory
 
 
 def test_two_copies_of_one_file_share_a_source_id_and_only_one_is_kept(tmp_path):
-    """Measured on `article-1/01-data/raw_835`: 11 duplicate-content pairs
-    among 355 files. Every ref is still returned — this is a reported fact,
-    not a silent merge — but only one of them is unmarked."""
     d = tmp_path / "corpus"
     d.mkdir()
     content = "ПІБ,Дата\nКоваленко Іван,17.09.1980\n"
@@ -45,8 +37,7 @@ def test_distinct_content_is_never_marked_duplicate(tmp_path):
 
 
 def test_a_workbook_with_two_sheets_is_two_sources_not_a_duplicate(tmp_path):
-    """Two sheets of one file describe different things and must never be
-    folded together, even though they share one `sha256`."""
+    """Worksheets share the workbook digest but represent distinct inputs."""
     import openpyxl
 
     d = tmp_path / "corpus"
@@ -74,14 +65,7 @@ def _workbook(path, sheets):
 
 
 def test_sheet_names_that_sanitize_alike_still_get_different_paths(tmp_path):
-    """`safe_id` was a lossy rewrite of `source_id`, and lossy means colliding.
-
-    It replaced `/` with `__` and a space with `_` and nothing else, so a
-    workbook with sheets `a b` and `a_b` produced ONE directory for two
-    sources: the second run overwrote the first's profile, plan, entities and
-    summary, and the corpus roll-up counted one of them twice. Excel allows
-    both names in one file, which is all it takes.
-    """
+    """Distinct sheet names can collapse to the same filesystem prefix."""
     path = str(tmp_path / "w.xlsx")
     _workbook(path, ["a b", "a_b"])
     refs = [r for r in inventory(path) if r.duplicate_of is None]
@@ -90,26 +74,13 @@ def test_sheet_names_that_sanitize_alike_still_get_different_paths(tmp_path):
 
 
 def test_a_hostile_sheet_name_becomes_a_readable_path(tmp_path):
-    """Sanitized for the filesystem AND for followthemoney's mapping loader.
-
-    `#`, `?` and `$` each make that loader read a different file than the
-    mapping names — see `plan/compile.UNSAFE_URL_CHARS` for the measurement —
-    and a sheet name is attacker-supplied in exactly the way a workbook
-    downloaded from an open-data portal is attacker-supplied.
-
-    Excel's own rules forbid `? / \\ : * [ ]` in a sheet title and openpyxl
-    enforces them, so a name carrying one cannot be WRITTEN here — which is
-    exactly why the sanitizer is tested against the raw string as well as
-    through a workbook. A crafted file is not obliged to obey Excel.
-    """
+    """Paths also have to survive FollowTheMoney’s mapping parser."""
     hostile = "Звіт #1 $HOME? a/b\tc:d"
     prefix = _path_prefix(f"abc123def456/{hostile}")
     assert not (set(prefix) & set("#?$/\\:\t\r\n")), prefix
-    # Readable, not opaque: the point of a prefix is that an operator can find
-    # the directory for the sheet they are looking at.
     assert "Звіт" in prefix
 
-    # And through a real workbook, with the subset Excel actually permits.
+    # Excel restricts the characters that can occur in actual sheet names.
     path = str(tmp_path / "w.xlsx")
     _workbook(path, ["Звіт #1 $HOME"])
     ref = inventory(path)[0]
@@ -118,12 +89,7 @@ def test_a_hostile_sheet_name_becomes_a_readable_path(tmp_path):
 
 
 def test_a_long_sheet_name_is_cut_without_losing_identity(tmp_path):
-    """A path component is 255 bytes, and Cyrillic is two bytes a character.
-
-    Truncation is safe only because identity lives in the suffix, so this
-    asserts both halves: the name fits, and two names that differ only past
-    the cut still get two directories.
-    """
+    """Limit UTF-8 bytes per path component and retain the digest suffix."""
     long_a = "Ф" * 200 + "A"
     long_b = "Ф" * 200 + "B"
     ids = {SourceRef(path="/x.xlsx", sheet_index=i, sheet=name, sha256="0" * 64,
@@ -135,13 +101,7 @@ def test_a_long_sheet_name_is_cut_without_losing_identity(tmp_path):
 
 def test_the_inventory_refuses_to_run_if_two_sources_share_a_path(
         tmp_path, monkeypatch):
-    """The assertion that makes the encoding's injectivity checkable.
-
-    A digest suffix makes a collision vanishingly unlikely rather than
-    impossible, and "unlikely" is not a property a run can rely on when the
-    consequence is one directory holding two sources. Forced here by making
-    the suffix constant, which is the only way to reach the branch.
-    """
+    """Force a collision to test the final uniqueness check."""
     import ftmap.inventory as inv
 
     path = str(tmp_path / "w.xlsx")
