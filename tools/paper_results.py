@@ -89,6 +89,35 @@ def matching_scores(methods, labels):
     return scores
 
 
+def totals(rows):
+    return [sum(sum(row[key].values()) for row in rows.values()) for key in METRICS[:3]] + [
+        sum(row["schema_ok"] for row in rows.values())
+    ]
+
+
+def sensitivity_checks(evidence, items, inputs):
+    history = read(evidence / "initial/ablations.json")
+    first = totals(read(evidence / "initial/items.json")["A"])
+    fresh = history["all"]["A_cold"]
+    require(first == history["all"]["A"] and fresh == totals(items["A"])
+            and len(set(history["cold"]["same_totals_across_seeds"])) == 3,
+            "Initial run or fresh-run summary differs")
+    withheld = {}
+    for arm in "AE":
+        masked = read(evidence / "sensitivity" / f"withhold-{arm}.json")
+        rows = masked["items"]
+        require(masked["arm"] == arm and set(rows) == set(items[arm])
+                and set(masked["removed_per_file"]) == set(inputs.values()),
+                "Header-withholding inputs differ")
+        for label, row in rows.items():
+            require(all(row[key].keys() == items[arm][label][key].keys() for key in METRICS[:3]),
+                    "Header-withholding denominators differ")
+        counts = dict(zip(METRICS, totals(rows)))
+        require(counts == masked["totals"], "Inconsistent header-withholding counts")
+        withheld[arm] = counts
+    return {"original": first, "fresh": fresh}, withheld
+
+
 def results(evidence=EVIDENCE, work=None):
     base = evidence / "repeat"
     items = read(base / "items.json")
@@ -144,9 +173,19 @@ def results(evidence=EVIDENCE, work=None):
         require(trial["parent"] == runs["A"]["run_id"], "Different parent run")
         caps[k] = summarize(trial["items"])
         require(caps[k] == trial["summary"], "Inconsistent shortlist results")
+    history, withheld = sensitivity_checks(evidence, items, checks["inputs"])
     pilot = {}
+    reviewed = evidence / "pilot/reviewed"
+    review = read(reviewed / "review.json")
     for arm in "AE":
-        tables = read(evidence / "pilot" / f"pilot-{arm}.json")["tables"]
+        before = read(evidence / "pilot" / f"pilot-{arm}.json")
+        after = read(reviewed / f"pilot-{arm}.json")
+        tables = after["tables"]
+        require(after["human_review"] and after["reviewed_reference_hashes"] == review["hashes"]
+                and after["run_id"] == before["run_id"] and tables == before["tables"]
+                and sum(len(t["items"]) for t in tables.values()) == review["columns_reviewed"]
+                and sum(t["n"]["columns"] for t in tables.values()) == review["eligible_columns"],
+                "Review record and pilot evaluations disagree")
         pilot[arm] = [sum(row["correct"] for row in tables.values()),
                       sum(row["n"]["columns"] for row in tables.values())]
     return {
@@ -157,7 +196,7 @@ def results(evidence=EVIDENCE, work=None):
         "table_4": stats["conditional_coverage"], "table_5_and_S5": methods,
         "table_S2c": stats["common_AB"]["cells"], "table_S3": stats["paired"],
         "sensitivity": {k: caps[k]["columns"]["x"] for k in sorted(caps)},
-        "pilot": pilot,
+        "pilot": pilot, "run_history": history, "withheld_headers": withheld,
     }
 
 
@@ -191,6 +230,8 @@ def main():
     for method in ("ftmap-A-first", "ftmap-E-first", "prompt", "coma-bilingual", "coma-en"):
         print(method, data["table_5_and_S5"][method]["accepted"])
     print("Shortlist limits and matches", data["sensitivity"])
+    print("Original A and three fresh runs (columns, roles, relations, schemas)", data["run_history"])
+    print("With exact file header matches withheld", data["withheld_headers"])
     print("Additional registers (matches, eligible columns)", data["pilot"])
     print("Recalculated all 18 paired comparisons. The checks passed.")
     if args.work:

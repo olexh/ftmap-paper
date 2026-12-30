@@ -20,6 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 import baseline_report as br
+from prepare_debtors import SAMPLE
 from ftmap.config import Config
 from ftmap.plan.client import stage_of, server_fingerprint
 from ftmap.workspace import open_workspace
@@ -55,6 +56,13 @@ def snapshot():
         json.dumps(hashes, sort_keys=True).encode()).hexdigest()}
 
 
+def verify_distribution(study_digest):
+    """Keep the original run hashes and check the documented distribution separately."""
+    info = json.loads((ROOT / "evidence/distribution.json").read_bytes())
+    need(study_digest == info["study_sha256"] and snapshot()["sha256"] == info["checkout_sha256"],
+         "Implementation differs from the recorded release")
+
+
 def preflight():
     """A run must not accidentally include any file outside the frozen corpus."""
     fixture = br.load_fixture()
@@ -69,6 +77,7 @@ def preflight():
         need(path.resolve().is_relative_to(ROOT / "corpus-external"), "Unexpected input path")
         need(files.setdefault(source["path"], source["sha256"]) == source["sha256"],
              "Different hashes for sheets of one file")
+    need(SAMPLE.is_file(), "Missing local input. Run python tools/prepare_debtors.py --download")
     actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / "corpus-external").rglob("*")
               if p.is_file() and p.name not in {".DS_Store", "SOURCES.md"}}
     need(len(labels) == 19 and len(files) == 16 and set(files) == actual,

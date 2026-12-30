@@ -21,7 +21,7 @@ from ftmap.workspace import open_workspace
 import baseline_report as br
 from revision_evidence import documents, item_record, write
 from revision_stats import summarize
-from run_revision import ROOT, GOLD, UPSTREAM, check, digest, need, preflight, seed, snapshot
+from run_revision import ROOT, GOLD, UPSTREAM, check, digest, need, preflight, seed, snapshot, verify_distribution
 
 
 def variant_config(a_path, dest, k):
@@ -69,7 +69,9 @@ def run(parent, k, export):
     frozen = snapshot()["sha256"]
     a = parent / "work-A"
     ref = json.loads((a / "validated.json").read_bytes())
-    need(not ref["failed"] and frozen == ref["snapshot"] and
+    if frozen != ref["snapshot"]:
+        verify_distribution(ref["snapshot"])
+    need(not ref["failed"] and
          ref["cache_sha256"] == digest(a / "prompts.jsonl") and
          ref["score_sha256"] == digest(a / "score.json"), "A has changed")
     replay = k == 24

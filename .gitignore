@@ -36,3 +36,9 @@ rejects.jsonl
 overrides.jsonl
 prompts.jsonl
 failures.jsonl
+
+# Rebuild this personal-data sample locally with tools/prepare_debtors.py.
+ua_enforcement_debtors_*.csv
+29-ex_csv_erb.*
+masked-A/
+masked-E/

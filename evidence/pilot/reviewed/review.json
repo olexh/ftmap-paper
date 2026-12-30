@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-30",
+  "reviewer": "First author",
+  "columns_reviewed": 35,
+  "eligible_columns": 24,
+  "independent_second_annotation": false,
+  "timing": "Initial labels were prepared with AI assistance and fixed before prediction. The first author reviewed all 35 columns after both runs and approved the corrections below. We rescored the saved plans without changing predictions.",
+  "original_freeze_sha256": "f9e64ca5a811bcaebed5da7bfbf8dd3a2d77e2ac7b66be2d6ab38293b756fb78",
+  "changes": [
+    {
+      "file": "dnipro_preschools.csv",
+      "id": "c6",
+      "header": "Holder",
+      "from": "property",
+      "to": "key+property",
+      "reason": "The name identifies the same public body throughout and is also its name property."
+    },
+    {
+      "file": "odesa_libraries.csv",
+      "id": "c3",
+      "header": "ownershipType",
+      "from": [
+        "Organization:classification",
+        "Organization:legalForm"
+      ],
+      "to": [
+        "Organization:classification"
+      ],
+      "reason": "Municipal ownership describes ownership class. It does not establish a legal form."
+    }
+  ],
+  "notes": "All primary properties remain unchanged. A free-text notes field does not count as a dedicated mapping. Property names inherited by related schemas follow the main scoring rule. Neither a founder name nor an administrative department by itself establishes an ownership or parent link.",
+  "clarifications": "We clarified missing phone numbers, distinct founder codes and missing building-condition entries. No additional scoring labels changed.",
+  "hashes": {
+    "reference/culture_accessibility.etalon.yaml": "9fc5e83df51f1cd9c98891acbf4e41cf1cb956333f6f97141fb5d6407b3c943d",
+    "reference/dnipro_preschools.etalon.yaml": "ff8c50d1bd49e58964c58fd167fe90073d3068afc3939d3bc7dbd2bf73279cf4",
+    "reference/odesa_libraries.etalon.yaml": "f9bd5dc97688cc5fbc5c6acbc6622bd547b08fbb2e1b4a60265ad09e46ca5e8d"
+  }
+}

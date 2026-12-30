@@ -1,0 +1,157 @@
+etalon: 2
+source:
+  path: inputs/odesa_libraries.csv
+  sha256: 04b7902937cabf4539192e8e1960b86be31ff4e5a5e2ff1dc29fa967d6da37d7
+  sheet: ''
+subject:
+  answer: Organization
+  accept:
+  - PublicBody
+  - LegalEntity
+  why: Each record describes one municipal institution, not a natural person.
+entities:
+- key: library
+  schema: Organization
+  keys:
+  - c0
+  why: The publisher assigns one distinct local record ID per library. Some names recur.
+  instances: 671
+  accept:
+  - PublicBody
+- key: founder
+  schema: PublicBody
+  keys:
+  - c6
+  why: The 109 distinct source strings include a code written with and without a leading zero.
+    They give 108 codes after padding. These are counts of codes, not verified authorities.
+  instances: 109
+  accept:
+  - Organization
+- key: address
+  schema: Address
+  keys:
+  - c11
+  - c12
+  - c13
+  - c14
+  why: Locality, street, building and postal code identify a location within this source. Missing building
+    numbers reduce certainty.
+  instances: 658
+edges:
+- key: located_at
+  source: library
+  target: address
+  kind: property
+  prop: Organization:addressEntity
+  why: The source supplies components of a structured address of the institution.
+columns:
+- id: c0
+  header: recordId
+  role: key
+  why: The publisher's row identifier is not a company number or an external authority identifier.
+- id: c1
+  header: libraryName
+  role: property
+  answer: Organization:name
+  why: The institution's reported name.
+- id: c2
+  header: libraryType
+  role: property
+  answer: Organization:classification
+  why: Institution category, constant for this extract.
+- id: c3
+  header: ownershipType
+  role: property
+  answer: Organization:classification
+  why: Municipal ownership is a classification. It does not establish legal form.
+- id: c4
+  header: administrationType
+  role: property
+  answer: Organization:classification
+  why: Administrative category such as branch status.
+- id: c5
+  header: founderName
+  role: property
+  answer: PublicBody:name
+  why: Name of the founding authority. Foundership alone does not establish ownership.
+- id: c6
+  header: founderId
+  role: key+property
+  answer: PublicBody:registrationNumber
+  why: Authority identifier, including short codes with possible leading-zero loss.
+- id: c7
+  header: addressAdminUnitL1
+  role: property
+  answer: Address:region
+  why: Province in this export.
+  accept:
+  - Address:state
+- id: c8
+  header: addressAdminUnitL2
+  role: property
+  answer: Address:region
+  why: District or administrative area below the province.
+- id: c9
+  header: addressAdminUnitL3
+  role: property
+  answer: Address:region
+  why: Territorial community, distinct from the settlement named below.
+- id: c10
+  header: addressPostName
+  role: unmappable
+  why: Settlement type only. It is neither a locality name nor a postal code.
+- id: c11
+  header: addressObjectName
+  role: key+property
+  answer: Address:city
+  why: Name of a city, town or village.
+- id: c12
+  header: addressThoroughfare
+  role: key+property
+  answer: Address:street
+  why: Street component of the postal address.
+- id: c13
+  header: addressLocatorDesignator
+  role: key+property
+  answer: Address:street2
+  why: Building number is a continuation of the street line.
+- id: c14
+  header: postalCode
+  role: key+property
+  answer: Address:postalCode
+  why: Postal delivery code.
+- id: c15
+  header: status
+  role: property
+  answer: Organization:status
+  why: Operating status of the library.
+- id: c16
+  header: buildingCondition
+  role: unmappable
+  why: No dedicated property for the condition of the premises. This and the next two fields
+    each contain 84 entries marked null.
+- id: c17
+  header: needsCapitalRepair
+  role: unmappable
+  why: Repair indicator is not operating status.
+- id: c18
+  header: isEmergencyCondition
+  role: unmappable
+  why: A building-condition indicator, not an attribute of institutional activity.
+- id: c19
+  header: staffCount
+  role: unmappable
+  why: An employee count is not a person, position or monetary amount.
+- id: c20
+  header: readersCount
+  role: unmappable
+  why: Annual readership statistic.
+- id: c21
+  header: documentLoansCount
+  role: unmappable
+  why: Circulation count, not a debt or monetary value.
+- id: c22
+  header: libraryCollectionCopies
+  role: unmappable
+  why: Holdings count has no specific property on the declared entities.
+notes: Reviewed by the first author after prediction. See the review record for changes.

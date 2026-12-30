@@ -1,0 +1,15 @@
+{
+  "study_sha256": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+  "checkout_sha256": "eda51c2110f5802e30e0c983e3877a6c25a1f15b2cdf1f23072238c267b2620b",
+  "description": "The release changes documentation in three modules, metadata in three dictionaries and an example in an annotation rationale, with its checksum in baseline_sources.json. The rules, spellings, level order, scoring labels and evaluation code are unchanged. Substituting these eight hashes into the study manifest in evidence/repeat/checks.json gives the checkout manifest.",
+  "replacements": {
+    "docs/measurements/etalon/ua_enforcement_debtors.etalon.yaml": "c817463a652ece106c03f23fc2c06e7c9590331be3fa70bfae865d511cc7a4e9",
+    "src/ftmap/plan/hierarchy.py": "92d9f50904564a19a6e76431b127252a21469ee14244090daef7de5c7910b3e7",
+    "src/ftmap/plan/roles.py": "b5d4a6bcad64cdec712c31eaa499ccda86943bf11879545f9aa469ab9dff322e",
+    "src/ftmap/plan/validate.py": "60c4739b7eba4b68d46ab62a21bf11564aef3d4590355f4d67b6311b1ba92a6d",
+    "src/ftmap/vocab/labels_uk.json": "eae7eb79b0b78b847a19d02b3030515402298b4589f0dee9b79a66a75c29ce25",
+    "src/ftmap/vocab/lexicon_uk.json": "202d7bc3aefc78e701f8f90142a5e854b3c795421be27b8806ad3655a7a241b5",
+    "src/ftmap/vocab/roles_uk.json": "2dcfa1fef9b20f498336601575d58c00fd27ad9eaeb0a840d421abf819f8422d",
+    "tools/baseline_sources.json": "659db2a485c58eabbaf59270c23481517c74957eddf93a3badcfafda90310577"
+  }
+}

@@ -5,7 +5,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from run_revision import ROOT, digest, need, snapshot
+from run_revision import ROOT, digest, need, verify_distribution
 
 from ftmap.config import Config
 from ftmap.etalon import load
@@ -16,7 +16,7 @@ from ftmap.workspace import open_workspace
 
 def frozen_files(folder):
     frozen = json.loads((ROOT / "evidence/pilot/freeze.json").read_bytes())
-    need(snapshot()["sha256"] == frozen["snapshot"], "Implementation changed")
+    verify_distribution(frozen["snapshot"])
     expected = {
         k: h for k, h in frozen["hashes"].items() if k.startswith(("inputs/", "reference/"))
     }
@@ -73,7 +73,20 @@ def table_result(doc, catalog, workspace, out, failures):
     )
 
 
-def evidence(folder, arm):
+def reviewed_files(frozen):
+    pilot = ROOT / "evidence/pilot"
+    reviewed = pilot / "reviewed"
+    review = json.loads((reviewed / "review.json").read_bytes())
+    need(review["original_freeze_sha256"] == digest(pilot / "freeze.json"),
+         "Unexpected pilot freeze")
+    files = sorted((reviewed / "reference").glob("*.etalon.yaml"))
+    hashes = {f"reference/{p.name}": digest(p) for p in files}
+    need(hashes == review["hashes"] and hashes.keys() ==
+         {k for k in frozen["hashes"] if k.startswith("reference/")}, "Reviewed labels changed")
+    return files, review
+
+
+def evidence(folder, arm, *, original=False):
     frozen = frozen_files(folder)
     out = folder / ("work-" + arm)
     workspace = open_workspace(str(out))
@@ -94,7 +107,11 @@ def evidence(folder, arm):
     failures = {(Path(row["path"]).name, row.get("sheet") or "") for row in report["failures"]}
     catalog = Catalogue.load()
     tables = {}
-    for ref in sorted((folder / "reference").glob("*.etalon.yaml")):
+    if original:
+        refs = sorted((folder / "reference").glob("*.etalon.yaml"))
+    else:
+        refs, review = reviewed_files(frozen)
+    for ref in refs:
         doc = load(str(ref), catalog)
         tables[_label(doc)] = table_result(doc, catalog, workspace, out, failures)
     need(
@@ -111,7 +128,9 @@ def evidence(folder, arm):
         failed_sources=report["failed"],
         declined=report["declined"],
         tables=tables,
-        human_review=frozen["human_review"],
+        human_review=not original,
+        **({} if original else {"reviewed_on": review["date"],
+                                "reviewed_reference_hashes": review["hashes"]}),
     )
 
 
@@ -119,5 +138,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("arm", choices=["A", "E"])
+    parser.add_argument("--original", action="store_true", help="Use the original pre-prediction labels")
     args = parser.parse_args()
-    print(json.dumps(evidence(args.folder.resolve(), args.arm), ensure_ascii=False, indent=2))
+    print(json.dumps(evidence(args.folder.resolve(), args.arm, original=args.original), ensure_ascii=False, indent=2))

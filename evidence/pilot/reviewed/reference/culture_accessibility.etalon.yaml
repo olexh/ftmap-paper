@@ -1,0 +1,47 @@
+etalon: 2
+source:
+  path: inputs/culture_accessibility.xlsx
+  sha256: 59feb95114fb257c6256b52b9729f3e04563f61572f5390bcdd19a11f0973bf2
+  sheet: Аркуш1
+subject:
+  answer: RealEstate
+  accept:
+  - Organization
+  - PublicBody
+  why: The resource lists premises by the name of the cultural institution occupying them. An institutional
+    reading is also defensible.
+entities:
+- key: facility
+  schema: RealEstate
+  keys:
+  - c1
+  why: Names distinguish facilities even where two have the same postal address.
+  instances: 10
+  accept:
+  - Organization
+  - PublicBody
+edges: []
+columns:
+- id: c0
+  header: №п/п
+  role: not-data
+  why: Export row ordinal.
+- id: c1
+  header: Найменування
+  role: key+property
+  answer: RealEstate:name
+  why: Name of the facility or institution.
+  accept:
+  - Organization:name
+- id: c2
+  header: Адреса
+  role: property
+  answer: RealEstate:address
+  why: Single unparsed postal address of the facility.
+  accept:
+  - Organization:address
+- id: c3
+  header: Стан
+  role: unmappable
+  why: The publisher describes ramp accessibility, not the operating status of an organisation.
+notes: Reviewed by the first author after prediction. See the review record for changes.

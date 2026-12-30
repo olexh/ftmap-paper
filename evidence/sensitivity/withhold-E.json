@@ -1,0 +1,516 @@
+{
+  "arm": "E",
+  "calls": 0,
+  "items": {
+    "corpus-external/person-graph/ua_aircraft_register_2026-08-20.xls#Sheet1": {
+      "columns": {
+        "c1": false,
+        "c10": true,
+        "c11": false,
+        "c2": true,
+        "c3": true,
+        "c4": false,
+        "c6": true,
+        "c7": false
+      },
+      "relations": {
+        "held_by": false,
+        "operated_by": true,
+        "ownership": false
+      },
+      "roles": {
+        "airplane": true,
+        "certificate": true,
+        "operator": true,
+        "owner": false
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_annual_procurement_plan_2023q3.xlsx#Лист1": {
+      "columns": {
+        "c0": false,
+        "c1": false,
+        "c2": true,
+        "c3": false,
+        "c4": true,
+        "c5": true
+      },
+      "relations": {
+        "award": true
+      },
+      "roles": {
+        "contract": true,
+        "supplier": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_court_decisions_2026_every250th.csv": {
+      "columns": {
+        "c1": false,
+        "c11": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "c8": false,
+        "c9": false
+      },
+      "relations": {
+        "documents_case": false,
+        "judge_of_case": false
+      },
+      "roles": {
+        "case": false,
+        "decision": false,
+        "judge": false
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_court_procurement_2020-12.csv": {
+      "columns": {
+        "c0": false,
+        "c1": false,
+        "c15": true,
+        "c16": false,
+        "c17": false,
+        "c18": false,
+        "c19": false,
+        "c2": true,
+        "c3": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "c8": false
+      },
+      "relations": {
+        "authority_of": false,
+        "award": false
+      },
+      "roles": {
+        "authority": true,
+        "contract": false,
+        "supplier": false
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_courts_register.csv": {
+      "columns": {
+        "c0": false,
+        "c1": false,
+        "c2": false
+      },
+      "relations": {},
+      "roles": {
+        "court": false
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_enforcement_debtors_2026-09-02_every200th.csv": {
+      "columns": {
+        "c0": true,
+        "c1": true,
+        "c10": false,
+        "c2": true,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": true,
+        "c7": true,
+        "c8": true,
+        "c9": false
+      },
+      "relations": {
+        "employment": false,
+        "owes": false
+      },
+      "roles": {
+        "debtor": true,
+        "issuer": false,
+        "office": false,
+        "officer": true,
+        "proceeding": false
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_land_valuers_register.csv": {
+      "columns": {
+        "c1": false,
+        "c2": false,
+        "c3": true,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "c8": false,
+        "c9": false
+      },
+      "relations": {
+        "held_by": false,
+        "works_at": false
+      },
+      "roles": {
+        "certificate": true,
+        "valuer": false,
+        "workplace": false
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_local_deputies_boiarka.csv": {
+      "columns": {
+        "c1": false,
+        "c11": true,
+        "c12": true,
+        "c15": false,
+        "c16": false,
+        "c17": false,
+        "c18": false,
+        "c2": false,
+        "c21": true,
+        "c22": true,
+        "c23": true,
+        "c26": true,
+        "c27": true,
+        "c28": true,
+        "c3": false,
+        "c30": true,
+        "c4": false,
+        "c5": true,
+        "c6": true,
+        "c8": false,
+        "c9": false
+      },
+      "relations": {
+        "commission_member": false,
+        "faction_member": false,
+        "party_member": false,
+        "receives_at": true,
+        "seat": false
+      },
+      "roles": {
+        "commission": true,
+        "council": false,
+        "deputy": true,
+        "faction": false,
+        "party": false,
+        "reception": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_local_deputies_ivano-frankivsk.csv": {
+      "columns": {
+        "c10": false,
+        "c12": true,
+        "c13": true,
+        "c14": false,
+        "c15": false,
+        "c16": false,
+        "c17": false,
+        "c18": false,
+        "c2": false,
+        "c23": true,
+        "c24": true,
+        "c27": true,
+        "c28": true,
+        "c29": true,
+        "c3": false,
+        "c31": true,
+        "c4": false,
+        "c6": true,
+        "c7": true,
+        "c9": true
+      },
+      "relations": {
+        "commission_member": false,
+        "faction_member": false,
+        "party_member": false,
+        "receives_at": true
+      },
+      "roles": {
+        "commission": true,
+        "deputy": true,
+        "faction": false,
+        "party": false,
+        "reception": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#COURT_SENTENCE": {
+      "columns": {
+        "c0": false,
+        "c1": false,
+        "c10": false,
+        "c11": false,
+        "c13": false,
+        "c14": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c6": false,
+        "c7": false,
+        "c8": false,
+        "c9": false
+      },
+      "relations": {
+        "employment": false,
+        "party": false
+      },
+      "roles": {
+        "case": false,
+        "employer": true,
+        "person": false
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_nazk_corruption_register_2026-09-04.xlsx#DISCIPLINARY_P": {
+      "columns": {
+        "c0": false,
+        "c1": false,
+        "c2": false,
+        "c3": true,
+        "c4": false,
+        "c6": false,
+        "c7": false,
+        "c8": false,
+        "c9": false
+      },
+      "relations": {
+        "employment": false
+      },
+      "roles": {
+        "employer": true,
+        "person": false
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_rada_mps_ix_2026-09-03.csv": {
+      "columns": {
+        "c0": false,
+        "c10": false,
+        "c11": false,
+        "c17": false,
+        "c18": false,
+        "c19": false,
+        "c21": false,
+        "c22": false,
+        "c25": false,
+        "c26": false,
+        "c27": false,
+        "c28": false,
+        "c30": false,
+        "c34": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "c9": false
+      },
+      "relations": {
+        "member_of": false,
+        "nominated_by": false
+      },
+      "roles": {
+        "mp": false,
+        "nominator": false,
+        "party": false
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_state_owned_enterprises_2026-04-01.csv": {
+      "columns": {
+        "c1": true,
+        "c2": false,
+        "c3": false,
+        "c4": true
+      },
+      "relations": {
+        "state_control": false
+      },
+      "roles": {
+        "enterprise": true,
+        "manager": false
+      },
+      "schema_ok": true
+    },
+    "corpus-external/person-graph/ua_tax_debtors_2022-02-23_every40th.csv": {
+      "columns": {
+        "c0": false,
+        "c1": false,
+        "c10": false,
+        "c11": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "c8": false
+      },
+      "relations": {
+        "debt_org": false,
+        "debt_person": false,
+        "directorship": false,
+        "office_directorship": false,
+        "subunit_parent": false
+      },
+      "roles": {
+        "chief": false,
+        "debtor_org": false,
+        "debtor_person": false,
+        "office_chief": false,
+        "subunit": false,
+        "tax_office": false
+      },
+      "schema_ok": false
+    },
+    "corpus-external/person-graph/ua_transport_licences_2024-08-02.xlsx#Аркуш1": {
+      "columns": {
+        "c0": false,
+        "c1": false,
+        "c2": false,
+        "c3": false
+      },
+      "relations": {
+        "holding": false
+      },
+      "roles": {
+        "carrier": false,
+        "licence": false
+      },
+      "schema_ok": false
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ": {
+      "columns": {
+        "c0": false,
+        "c1": false,
+        "c10": false,
+        "c11": false,
+        "c13": true,
+        "c14": false,
+        "c15": false,
+        "c16": false,
+        "c17": false,
+        "c21": true,
+        "c29": false,
+        "c3": true,
+        "c30": true,
+        "c34": false,
+        "c35": true,
+        "c36": false,
+        "c38": false,
+        "c39": true,
+        "c4": false,
+        "c5": true,
+        "c7": false,
+        "c8": false,
+        "c9": false
+      },
+      "relations": {
+        "chartered_by": false,
+        "chartered_by_person": false,
+        "ownership_legal": false,
+        "ownership_person": false
+      },
+      "roles": {
+        "charterer_legal": false,
+        "charterer_person": false,
+        "owner_legal": false,
+        "owner_person": false,
+        "vessel": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#ДРСУ 2020": {
+      "columns": {
+        "c0": false,
+        "c1": false,
+        "c10": false,
+        "c12": true,
+        "c13": false,
+        "c14": false,
+        "c16": false,
+        "c20": true,
+        "c28": false,
+        "c29": true,
+        "c3": true,
+        "c4": false,
+        "c45": false,
+        "c46": true,
+        "c47": false,
+        "c5": true,
+        "c6": false,
+        "c7": false,
+        "c8": false,
+        "c9": false
+      },
+      "relations": {
+        "chartered_to": false,
+        "ownership_legal": false,
+        "ownership_person": false
+      },
+      "roles": {
+        "charterer": false,
+        "owner_legal": false,
+        "owner_person": false,
+        "vessel": true
+      },
+      "schema_ok": true
+    },
+    "corpus-external/shape-stress/ua_ship_register_2026-07-01.xlsx#Значення": {
+      "columns": {},
+      "relations": {},
+      "roles": {},
+      "schema_ok": false
+    },
+    "corpus-external/shape-stress/ua_state_property_for_lease_2020-01-31.csv": {
+      "columns": {
+        "c1": false,
+        "c11": false,
+        "c12": false,
+        "c13": false,
+        "c14": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c8": false,
+        "c9": false
+      },
+      "relations": {
+        "balance": false
+      },
+      "roles": {
+        "holder": true,
+        "manager": false,
+        "object": false
+      },
+      "schema_ok": false
+    }
+  },
+  "removed_per_file": {
+    "2000a6d46c86f0445397c2a301e63580c37900468139e18148653e6f997588d5": 4,
+    "2b910bae50307f15b1c593aad71a74223d74de2e4622afba8e74cc68b8fbf581": 13,
+    "3a6551e12422beb18c38d5a6e341225514b9f55db4344c1b4e9d4dd71bc47f7c": 3,
+    "4a5789993d6d84781e2da8525a905dbddb39a5d69634817265b4f4fbd07f15f0": 2,
+    "4c1068dd186593efd906b94aa8594d67af85957df40a18a0848c5f60f7245642": 5,
+    "50562a64134ef007c959eb08a82f94f162b16d11d78c542754b4ff2005f360d2": 1,
+    "5811f3e83beea143705466b5790f42c22c0672561969a63e138074f411099383": 2,
+    "62b1cbc901d19b7dc2dfb1244e085e2c0ab6a0bf15a93c2e6192a7d822a1617b": 7,
+    "93552a1c5ffda5756c6c61f9d9c7c17c964be155b321b00aba27be0c0b58651f": 1,
+    "93cd1c4f376ee9b791c32c9fd3cb3d04ed48c1ca2ed2182236082abd6a85bb81": 9,
+    "b7d7a0a8c01d4ecfea796432a5d3794394e5a9f6d3519f0d1ea973d2290da456": 5,
+    "c0f1ec7236e158715750dd34eaf4e024cbcd90ea663b7eedaa34b4ff0507678c": 1,
+    "c483638b1db336ad5e85569972079f618adea9ca44b333b6cb2e356d509ea9ed": 12,
+    "cd1a1b111c338683502ba5eb8731547b951ad6c722c624ff74a67667f0488079": 3,
+    "f23e4d0a6e42af640b7ef18b3d76dd4ac744b0fd79e65cb35bfb23f0144eb486": 4,
+    "feeed95804b5cbc5691f703b957a9e86b8ff379b7d332126de6d8157356dc891": 0
+  },
+  "reused": 0,
+  "totals": {
+    "columns": 54,
+    "relations": 4,
+    "roles": 21,
+    "schemas": 9
+  }
+}

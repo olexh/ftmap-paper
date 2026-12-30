@@ -32,6 +32,10 @@ def test_reported_counts():
         "ftmap-A-first", "ftmap-E-first", "prompt", "coma-bilingual", "coma-en"
     )] == [156, 82, 96, 38, 18]
     assert report["pilot"] == {"A": [15, 24], "E": [4, 24]}
+    assert report["run_history"] == {"original": [162, 58, 31, 17], "fresh": [156, 56, 30, 15]}
+    assert [list(row.values()) for row in report["withheld_headers"].values()] == [
+        [139, 55, 29, 15], [54, 21, 4, 9],
+    ]
     assert report["sensitivity"] == {12: 153, 24: 156, 48: 152}
     assert len(report["table_S3"]) == 18
 

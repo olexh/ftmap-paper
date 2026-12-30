@@ -1,0 +1,187 @@
+{
+  "arm": "A",
+  "run_id": "inputs-20261227T195757Z-d309efd7",
+  "started_utc": "2026-12-27T19:57:57.401681+00:00",
+  "reference_frozen": "2026-12-27T19:00:16.544176+00:00",
+  "snapshot": "aff995a3c471e88252efe98ad90d5c845296d00914fcafbf6efe96529e0b8379",
+  "model_calls": 11,
+  "failed_sources": 0,
+  "declined": 2,
+  "tables": {
+    "inputs/culture_accessibility.xlsx#Аркуш1": {
+      "n": {
+        "columns": 2,
+        "other_columns": 2,
+        "roles": 1,
+        "relations": 0
+      },
+      "failed": false,
+      "header_alignment": true,
+      "records": 10,
+      "correct": 2,
+      "bound": 2,
+      "stretched": 1,
+      "roles": 1,
+      "extra_roles": 1,
+      "keys": 1,
+      "relations": 0,
+      "extra_relations": 0,
+      "subject": true,
+      "items": {
+        "c0": "AGREE",
+        "c1": "BOTH-DEFENSIBLE",
+        "c2": "BOTH-DEFENSIBLE",
+        "c3": "STRETCHED"
+      },
+      "subject_verdict": "SUBJECT-ACCEPTABLE",
+      "entity_verdicts": [
+        [
+          "facility",
+          "ENTITY-GENERALISED",
+          "KEYS-AGREE"
+        ],
+        [
+          null,
+          "ENTITY-EXTRA",
+          null
+        ]
+      ],
+      "edge_verdicts": []
+    },
+    "inputs/dnipro_preschools.csv": {
+      "n": {
+        "columns": 8,
+        "other_columns": 0,
+        "roles": 3,
+        "relations": 1
+      },
+      "failed": false,
+      "header_alignment": true,
+      "records": 175,
+      "correct": 7,
+      "bound": 7,
+      "stretched": 0,
+      "roles": 3,
+      "extra_roles": 0,
+      "keys": 3,
+      "relations": 0,
+      "extra_relations": 0,
+      "subject": true,
+      "items": {
+        "c0": "AGREE",
+        "c1": "AGREE",
+        "c2": "KEY-ONLY",
+        "c3": "AGREE",
+        "c4": "AGREE",
+        "c5": "AGREE",
+        "c6": "AGREE",
+        "c7": "AGREE"
+      },
+      "subject_verdict": "SUBJECT-AGREE",
+      "entity_verdicts": [
+        [
+          "preschool",
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        [
+          "address",
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        [
+          "holder",
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ]
+      ],
+      "edge_verdicts": [
+        [
+          "located_at",
+          "EDGE-MISSING"
+        ]
+      ]
+    },
+    "inputs/odesa_libraries.csv": {
+      "n": {
+        "columns": 14,
+        "other_columns": 9,
+        "roles": 3,
+        "relations": 1
+      },
+      "failed": false,
+      "header_alignment": true,
+      "records": 671,
+      "correct": 6,
+      "bound": 10,
+      "stretched": 2,
+      "roles": 2,
+      "extra_roles": 1,
+      "keys": 1,
+      "relations": 0,
+      "extra_relations": 0,
+      "subject": true,
+      "items": {
+        "c0": "STRETCHED",
+        "c1": "AGREE",
+        "c2": "MISSED",
+        "c3": "MISSED",
+        "c4": "PIPELINE-WRONG",
+        "c5": "AGREE",
+        "c6": "PIPELINE-WRONG",
+        "c7": "MISSED",
+        "c8": "AGREE",
+        "c9": "MISSED",
+        "c10": "STRETCHED",
+        "c11": "PIPELINE-WRONG",
+        "c12": "AGREE",
+        "c13": "PIPELINE-WRONG",
+        "c14": "AGREE",
+        "c15": "AGREE",
+        "c16": "AGREE",
+        "c17": "AGREE",
+        "c18": "AGREE",
+        "c19": "AGREE",
+        "c20": "AGREE",
+        "c21": "AGREE",
+        "c22": "AGREE"
+      },
+      "subject_verdict": "SUBJECT-AGREE",
+      "entity_verdicts": [
+        [
+          "library",
+          "ENTITY-MISSING",
+          null
+        ],
+        [
+          "founder",
+          "ENTITY-AGREE",
+          "KEYS-AGREE"
+        ],
+        [
+          "address",
+          "ENTITY-AGREE",
+          "KEYS-DIFFER"
+        ],
+        [
+          null,
+          "ENTITY-EXTRA",
+          null
+        ]
+      ],
+      "edge_verdicts": [
+        [
+          "located_at",
+          "EDGE-MISSING"
+        ]
+      ]
+    }
+  },
+  "human_review": true,
+  "reviewed_on": "2026-12-30",
+  "reviewed_reference_hashes": {
+    "reference/culture_accessibility.etalon.yaml": "9fc5e83df51f1cd9c98891acbf4e41cf1cb956333f6f97141fb5d6407b3c943d",
+    "reference/dnipro_preschools.etalon.yaml": "ff8c50d1bd49e58964c58fd167fe90073d3068afc3939d3bc7dbd2bf73279cf4",
+    "reference/odesa_libraries.etalon.yaml": "f9bd5dc97688cc5fbc5c6acbc6622bd547b08fbb2e1b4a60265ad09e46ca5e8d"
+  }
+}

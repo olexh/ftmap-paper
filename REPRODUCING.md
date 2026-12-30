@@ -23,9 +23,15 @@ first command for details. The last command checks Table S7.
 | Table 5 and Table S5 | [First property per column](evidence/repeat/matching.json) |
 | Execution totals and candidate counts | [Execution](evidence/repeat/execution.json) · [Checksums and histogram](evidence/repeat/checks.json) · [Shortlists](evidence/repeat/shortlist.json) |
 
-Use [the A–G results](evidence/repeat) for the paper. The [earlier A–F runs](evidence/initial)
-used different model responses. A fresh run can give different answers. Raw
-responses stay private because they may contain personal data.
+The [original run of A](evidence/initial/items.json) matched 162 columns, 58 roles,
+31 relations and 17 row schemas. [Three fresh runs](evidence/initial/ablations.json)
+each yielded 156, 56, 30 and 15. The [A–G comparison](evidence/repeat) uses a
+single series in which A gave the latter counts. Fresh responses can vary.
+We keep raw prompts and responses private because they can contain personal data.
+
+The [distribution manifest](evidence/distribution.json) records the changes to documentation,
+vocabulary metadata, a reference explanation and its checksum. The original file
+hashes remain in [the study manifest](evidence/repeat/checks.json).
 
 ## Environment
 
@@ -50,11 +56,18 @@ umask 077
 uv sync --frozen --python 3.13
 . .venv/bin/activate
 python -m pytest -q
+python tools/prepare_debtors.py --download
 python -m pytest -q -m corpus
 root="$PWD"
 work=$(mktemp -d "$(dirname "$root")/work-ftmap.XXXXXXXX")
 echo "$work"
 ```
+
+The [sampling script](tools/prepare_debtors.py) downloads a 738 MB archive
+from the publisher and checks both the ZIP and the resulting 52,737 rows.
+If you already have [version 1016](corpus-external/SOURCES.md#slice-rules),
+use `--archive /path/to/29-ex_csv_erb.zip` instead of `--download`. The
+sample stays local. The offline checks above need no register files.
 
 Allow at least 10 GB of free space before each configuration. Use a new
 directory for each series. It may contain personal data.
@@ -110,10 +123,12 @@ difference. Inspect `$work/repeat/items.json` and the individual
 
 ## Additional public registers
 
-The pilot uses [three downloads](evidence/pilot/sources.json) and
-[provisional references](evidence/pilot/reference) fixed [before either run](evidence/pilot/freeze.json).
-Its 24 eligible columns are scored separately. The annotations have no
-independent human validation.
+For these [three registers](evidence/pilot/sources.json), we fixed the
+[original labels](evidence/pilot/reference) [before prediction](evidence/pilot/freeze.json).
+The first author then reviewed all 35 columns and approved two
+[corrections](evidence/pilot/reviewed/review.json). Rescoring the saved plans
+left both totals unchanged at 15/24 for A and 4/24 for E.
+There was no independent second annotation.
 
 ```sh
 python tools/prepare_pilot.py "$work/pilot" --fetch
@@ -138,8 +153,9 @@ only E without a server, replace `for variant in E A` with `for variant in E`.
 )
 ```
 
-Compare `tables` in the resulting files with [E](evidence/pilot/pilot-E.json)
-and [A](evidence/pilot/pilot-A.json). Run IDs and timestamps will differ.
+Compare `tables` with [E](evidence/pilot/reviewed/pilot-E.json) and
+[A](evidence/pilot/reviewed/pilot-A.json). Add `--original` to the scoring
+command to use the initial references. Run IDs and timestamps will differ.
 
 ## Published column matchers
 
@@ -193,6 +209,25 @@ cp configs/A.toml "$work/live-test/ftmap.toml"
 
 Run memory benchmarks separately with `python -m pytest -q -m slow -rxXs`.
 The million-row test exceeds the 600 MB memory limit. This is an expected failure.
+
+## Header matches
+
+For each input file, the script withholds property spellings matching a
+normalised header on any sheet of that file. It leaves the ontology labels,
+other spellings and role rules available. E needs no model. A reuses its
+saved structure and relation responses, then runs binding and repair with
+the local server. Run each command once per workspace.
+
+```sh
+python tools/withhold_headers.py E --work "$work"
+python tools/withhold_headers.py A --work "$work"
+```
+
+Compare `$work/masked-E/results.json` and `$work/masked-A/results.json`
+with the [E](evidence/sensitivity/withhold-E.json) and
+[A](evidence/sensitivity/withhold-A.json) records. This measures the
+contribution of exact matches on the original files. It does not remove
+all knowledge of the sources.
 
 ## Sensitivity and strict replay
 

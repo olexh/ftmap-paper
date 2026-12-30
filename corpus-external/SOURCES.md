@@ -1,6 +1,6 @@
 # Public register files
 
-Use the copies in this directory to reproduce the study. Publishers may
+Fifteen inputs are included. Recreate the enforcement sample locally before running the study. Publishers may
 update the downloads below. The [checksums](../evidence/repeat/checks.json)
 identify the 16 files used for the [19 references](../docs/measurements/etalon).
 Each populated worksheet counts as a separate source.
@@ -11,7 +11,7 @@ personal data. See [license scope](../NOTICE.md).
 
 ## person-graph/
 
-[These 14 files](person-graph) describe people and their relationships.
+This group contains [13 files](person-graph) and the locally generated debtor sample.
 
 | Study file | Dataset | Publisher | Original |
 |---|---|---|---|
@@ -20,7 +20,7 @@ personal data. See [license scope](../NOTICE.md).
 | `ua_court_decisions_2026_every250th.csv` | Єдиний державний реєстр судових рішень, `documents.csv` (sample) | Державна судова адміністрація України | [ZIP](https://data.gov.ua/dataset/16ab7f06-7414-405f-8354-0a492475272d/resource/b1a4ac1c-b17a-4988-8e6d-dedae8b2dd63/download/edrsr_data_2026.zip) |
 | `ua_court_procurement_2020-12.csv` | Список закупівель Сьомого апеляційного адміністративного суду за грудень 2020 | Сьомий апеляційний адміністративний суд | [CSV](https://data.gov.ua/dataset/ff02f458-b9de-461e-ac94-09f121511896/resource/bb5035ef-7d11-4b95-bbd4-e1468f36a6e4/download/tender_december_2020.csv) |
 | `ua_courts_register.csv` | Єдиний державний реєстр судових рішень, `courts.csv` (all courts) | Державна судова адміністрація України | [ZIP](https://data.gov.ua/dataset/16ab7f06-7414-405f-8354-0a492475272d/resource/b1a4ac1c-b17a-4988-8e6d-dedae8b2dd63/download/edrsr_data_2026.zip) |
-| `ua_enforcement_debtors_2026-09-02_every200th.csv` | Єдиний реєстр боржників (sample, retrieved 2026-09-04) | Міністерство юстиції України | [ZIP](https://data.gov.ua/dataset/783b9b50-faba-4cc9-a393-60485e395b1d/resource/e6ea76c1-01f4-4bd0-a282-7d92d6ecc2a1/download/29-ex_csv_erb.zip) |
+| `ua_enforcement_debtors_2026-09-02_every200th.csv` | Єдиний реєстр боржників (sample, retrieved 2026-09-04) | Міністерство юстиції України | [ZIP](https://data.gov.ua/dataset/783b9b50-faba-4cc9-a393-60485e395b1d/resource/e6ea76c1-01f4-4bd0-a282-7d92d6ecc2a1/versions/1016/download) |
 | `ua_land_valuers_register.csv` | Державний реєстр оцінювачів з експертної грошової оцінки земельних ділянок | Державна служба України з питань геодезії, картографії та кадастру | [CSV](https://data.gov.ua/dataset/c4ff2b66-5694-4f91-aec2-ff47b82446f8/resource/bea30be9-a8e0-45b9-ad5d-210202a051db/download/register.csv) |
 | `ua_local_deputies_ivano-frankivsk.csv` | Дані про депутатів місцевих рад (CC BY 4.0) | Івано-Франківська міська рада | [CSV](https://data.gov.ua/dataset/c08c11a8-1a1f-4547-8aaf-401c2f8d5d99/resource/93381a29-7a6b-4333-9bb7-5c2703872c01/download/deputies.csv) |
 | `ua_local_deputies_boiarka.csv` | Дані про депутатів місцевих рад (CC BY 4.0) | Боярська міська рада | [CSV](https://data.gov.ua/dataset/599c51d2-8c6e-42e6-b73c-7b087ef012b7/resource/df15fd25-5a90-4d8d-b424-f727eca3c3a6/download/deputies_2025_.csv) |
@@ -41,8 +41,7 @@ personal data. See [license scope](../NOTICE.md).
 
 ## Slice rules
 
-Three large registers retain the header and every nth data row in source
-order. Field values are unchanged.
+Three large registers were sampled at fixed intervals in source order. All three retain the header.
 
 | Register | File in publisher archive | Sampling interval | Rows used |
 |---|---|---:|---:|
@@ -51,8 +50,13 @@ order. Field values are unchanged.
 | Enforcement debtors | CSV dated 2026-09-02 | 200 | 52,737 |
 
 Python’s `csv.QUOTE_ALL` normalized the quoting in the 14-column tax file.
-The 11-column enforcement sample preserves the original Windows-1251 bytes
-and semicolon delimiters.
+For enforcement debtors we retained the header and lines 200, 400, 600 and
+so on, counting the header as line 1. The [script](../tools/prepare_debtors.py)
+copies the original Windows-1251 bytes and line endings. It never adds
+records to Git. Use the [archived ZIP](https://data.gov.ua/dataset/783b9b50-faba-4cc9-a393-60485e395b1d/resource/e6ea76c1-01f4-4bd0-a282-7d92d6ecc2a1/versions/1016/download) because the publisher updates the current download.
+
+- ZIP SHA-256 `64f61394a4a9029f2b93485e49e856c72bc46d4f4b11176bbceda2197a799cd0`
+- Sample SHA-256 `50562a64134ef007c959eb08a82f94f162b16d11d78c542754b4ff2005f360d2`
 
 The [three pilot registers](../REPRODUCING.md#additional-public-registers)
 are downloaded separately.

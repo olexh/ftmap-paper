@@ -10,7 +10,7 @@ import shutil
 from urllib.parse import urljoin, urlparse
 
 import httpx
-from run_revision import ROOT, digest, need, snapshot
+from run_revision import ROOT, digest, need, verify_distribution
 
 PILOT = ROOT / "evidence/pilot"
 MAX_BYTES = 5_000_000
@@ -37,7 +37,7 @@ def download(url):
 
 def stage(out, local=None):
     freeze = json.loads((PILOT / "freeze.json").read_bytes())
-    need(freeze["snapshot"] == snapshot()["sha256"], "Implementation has changed")
+    verify_distribution(freeze["snapshot"])
     for file in ("selection.json", "screening.json", "sources.json"):
         need(digest(PILOT / file) == freeze["hashes"][file], "Pilot metadata has changed")
     need(not out.is_relative_to(ROOT), "Choose an output directory outside this repository")
@@ -60,7 +60,7 @@ def stage(out, local=None):
     for fn, (raw, ref) in staged.items():
         (out / "inputs" / fn).write_bytes(raw)
         shutil.copyfile(ref, out / "reference" / ref.name)
-    print("Staged three verified sources and provisional reference files")
+    print("Staged three verified sources and the original references")
 
 
 if __name__ == "__main__":

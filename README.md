@@ -40,10 +40,13 @@ method (E) matched 38.6%.
 Table 5 compares [column matchers](configs/MATCHING.md) using only the first
 property. Under that rule A matches 156 columns and E matches 82.
 
+When we withheld dictionary spellings that exactly matched the headers in each file,
+A matched 139 columns and E matched 54. See the [sensitivity check](REPRODUCING.md#header-matches).
+
 ## Run the study
 
 - [Run E without a model](REPRODUCING.md#environment) and [run the other six configurations](REPRODUCING.md#local-model).
-- Use the [16 input files](corpus-external/SOURCES.md) and [19 reference annotations](docs/measurements/etalon) from this repository. Publishers may update their copies.
+- The [16 inputs](corpus-external/SOURCES.md) cover [19 sources](docs/measurements/etalon). Fifteen files are included. [Recreate the debtor sample locally](REPRODUCING.md#environment) before running the pipeline.
 - [Download the three additional registers](REPRODUCING.md#additional-public-registers) for the separate pilot.
 
 The registers contain personal data. Keep workspaces private. The [MIT license](LICENSE)
