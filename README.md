@@ -8,34 +8,33 @@ This repository accompanies *Grammar-constrained planning with a local language 
 
 ## Results on the development registers
 
-The 19 sources come from 16 public files. Each column counts once if any final binding matches an accepted reference property. Table 3 of the paper reports the counts for each configuration. Each result below lists columns (out of 215), roles (62), relations (41) and row schemas (19), in that order.
+The revised paper reports all seven configurations on the same 19 sources from 16 public files. The results come from [evidence/repeat](evidence/repeat). In Table 3 each column counts once if any final binding matches an accepted reference property.
 
-| Configuration | Initial analysis | Extended comparison |
-|---|---:|---:|
-| A · Full method | 162, 58, 31, 17 | 156, 56, 30, 15 |
-| B · No decoding grammar | 137, 50, 19, 16 | 137, 50, 19, 16 |
-| C · Property choice only | 142, 49, 24, 16 | 137, 49, 24, 15 |
-| D · No optional refinement | 137, 52, 5, 15 | 134, 52, 5, 14 |
-| E · Model-free | 83, 24, 4, 9 | 83, 24, 4, 9 |
-| F · Model structure, heuristic binding | 94, 49, 25, 14 | 93, 49, 24, 14 |
-| G · Heuristic structure, model binding | — | 104, 30, 8, 9 |
+| Configuration | Columns / 215 | Roles / 62 | Relations / 41 | Row schemas / 19 |
+|---|---:|---:|---:|---:|
+| A · Full method | 156 | 56 | 30 | 15 |
+| B · No decoding grammar | 137 | 50 | 19 | 16 |
+| C · Property choice only | 137 | 49 | 24 | 15 |
+| D · No optional refinement | 134 | 52 | 5 | 14 |
+| E · Model-free | 83 | 24 | 4 | 9 |
+| F · Model structure, heuristic binding | 93 | 49 | 24 | 14 |
+| G · Heuristic structure, model binding | 104 | 30 | 8 | 9 |
 
-The extended comparison adds G and evaluates all seven configurations on the same references. The full method covered 162 of 215 columns in the initial analysis and 156 in each of four runs with fresh responses. The 18 paired tests compare A with B–G within the extended comparison. [Table 4 inputs](evidence/repeat/statistics.json) group columns by which proposed structures offered an acceptable property.
+The full method matched 156 of 215 eligible columns (72.6%). The model-free method matched 83 (38.6%). For the comparison with published matchers, Table 5 counts only the first assigned property, giving 156 and 82 matches respectively. The [earlier study records](evidence/initial) remain available separately.
 
-## Check the reported comparisons without running a model
+## Check the results without running a model
 
-The statistical recalculation uses the Python standard library. The input records identify columns, roles and relations by source and local ID. They contain no cell samples.
+Run this command at the repository root with Python 3.13. It uses only the standard library and the public evidence files. It reads no register rows and makes no network requests.
 
 ```sh
-python3 tools/revision_stats.py --initial evidence/initial/items.json | cmp - evidence/initial/paired.json
-python3 tools/revision_stats.py evidence/repeat/items.json | cmp - evidence/repeat/statistics.json
+python3 tools/paper_results.py
 ```
 
-Both commands finish silently on agreement. The [worked example](analyses/example/trace.json) follows a binding through validation. The [separate wording check](REPRODUCING.md#worked-example-and-wording-check) for variant C can also be checked offline with `python3 analyses/wording/compare.py` (Supplementary Table S7).
+The report prints Table 3 and the one-choice comparison. It recalculates all 18 paired tests and checks the execution totals. Use `python3 tools/paper_results.py --json` for the underlying counts, intervals and histogram. See [reproduction instructions](REPRODUCING.md#configuration-comparisons) for independent checks, a fresh run and replay.
 
 ## Install and run
 
-Use Python 3.13 and uv. Building PyICU may require a C++ compiler, ICU headers and pkg-config. The [reproduction notes](REPRODUCING.md) include the macOS setting for the extended comparison.
+Use Python 3.13 and uv. Building PyICU may require a C++ compiler, ICU headers and pkg-config. The [reproduction notes](REPRODUCING.md) include the macOS setting used in the paper.
 
 ```sh
 uv sync --frozen --python 3.13
